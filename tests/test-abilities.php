@@ -75,4 +75,60 @@ class Test_CASCR_Abilities extends WP_UnitTestCase {
 		$this->assertSame( array( 'wp_debug' ), wp_list_pluck( $out['run']['open'], 'id' ) );
 		$this->assertStringNotContainsString( 'secret-admin', wp_json_encode( $out ) );
 	}
+
+	public function test_every_ability_is_offered_to_the_mcp_adapter() {
+		foreach ( array( CASCR_Abilities::GET_REPORT, CASCR_Abilities::GET_FIX_PROMPT, CASCR_Abilities::RUN_CHECKS, CASCR_Abilities::RECHECK ) as $name ) {
+			$ability = wp_get_ability( $name );
+
+			$this->assertInstanceOf( 'WP_Ability', $ability, $name );
+			$this->assertTrue( $ability->get_meta()['mcp']['public'], $name );
+			$this->assertFalse( $ability->get_meta()['annotations']['destructive'], $name );
+		}
+
+		$this->assertFalse( wp_get_ability( CASCR_Abilities::RUN_CHECKS )->get_meta()['annotations']['readonly'] );
+	}
+
+	public function test_a_subscriber_may_not_run_the_checks() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+
+		$this->assertInstanceOf( 'WP_Error', wp_get_ability( CASCR_Abilities::RUN_CHECKS )->execute() );
+	}
+
+	public function test_the_checks_do_not_run_without_the_agreement() {
+		$this->admin();
+
+		$out = wp_get_ability( CASCR_Abilities::RUN_CHECKS )->execute();
+
+		$this->assertInstanceOf( 'WP_Error', $out );
+		$this->assertSame( 'cascr_no_consent', $out->get_error_code() );
+		$this->assertEmpty( CASCR_Store::last_run() );
+	}
+
+	public function test_the_fix_prompt_matches_the_button() {
+		$this->store_run();
+		$this->admin();
+
+		$out = wp_get_ability( CASCR_Abilities::GET_FIX_PROMPT )->execute();
+
+		$this->assertSame( CASCR_Prompt::build(), $out['prompt'] );
+	}
+
+	public function test_a_recheck_of_an_unknown_check_is_refused() {
+		$this->store_run();
+		$this->admin();
+
+		$this->assertInstanceOf( 'WP_Error', wp_get_ability( CASCR_Abilities::RECHECK )->execute( array( 'id' => 'no_such_check' ) ) );
+	}
+
+	public function test_a_recheck_returns_the_finding_without_raw_items() {
+		$this->store_run();
+		$this->admin();
+
+		$out = wp_get_ability( CASCR_Abilities::RECHECK )->execute( array( 'id' => 'admin_username' ) );
+
+		$this->assertNotInstanceOf( 'WP_Error', $out );
+		$this->assertSame( 'admin_username', $out['check']['id'] );
+		$this->assertArrayNotHasKey( 'items', $out['check'] );
+		$this->assertSame( CASCR_Store::last_run()['grade'], $out['grade'] );
+	}
 }

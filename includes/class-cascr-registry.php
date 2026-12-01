@@ -154,6 +154,7 @@ class CASCR_Registry {
 				'category' => $test['category'],
 				'severity' => $test['severity'],
 				'doc'      => self::doc( $id ),
+				'icon'     => CASCR_Icons::path( $id ),
 			);
 		}
 

@@ -25,6 +25,30 @@
 
     const priorities = Array.isArray(config.priorities) ? config.priorities : [];
 
+    const ARRIVE = 'cascr-arrive';
+
+    const motion = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    /**
+     * Stores a flag for the next page view, or reads and clears it when value
+     * is null. Private windows may refuse storage; the page works without it.
+     */
+    const remember = (key, value) => {
+        try {
+            if (value === null) {
+                const found = window.sessionStorage.getItem(key);
+                window.sessionStorage.removeItem(key);
+                return found;
+            }
+            window.sessionStorage.setItem(key, value);
+        } catch (error) {
+            // Nothing to fade then.
+        }
+        return null;
+    };
+
     const statusLabel = (status) => ({
         pass: i18n.statusPass,
         warn: i18n.statusWarn,
@@ -184,7 +208,7 @@
                     results[id] = result;
                     done += 1;
 
-                    onProgress(done, total, id);
+                    onProgress(done, total, id, result);
                 }
             };
 
@@ -531,7 +555,24 @@
             const exportButton = event.target.closest('[data-cascr-export]');
             if (exportButton) {
                 this.#export(exportButton);
+                return;
             }
+
+            const prompt = event.target.closest('[data-cascr-prompt]');
+            if (prompt) {
+                this.#copyPrompt(prompt);
+            }
+        }
+
+        /**
+         * The prompt is rendered with the page, so copying needs no request.
+         */
+        async #copyPrompt(button) {
+            const area = document.getElementById(button.dataset.cascrPrompt);
+            const ok = area ? await copyText(area.value) : false;
+
+            announce(ok ? i18n.promptCopied : i18n.promptFailed);
+            notify(ok ? i18n.promptCopied : i18n.promptFailed, ok ? 'success' : 'error');
         }
 
         /**
@@ -661,6 +702,223 @@
     }
 
     /**
+     * A line icon from the plugin's set, built as nodes so no markup is parsed.
+     */
+    const icon = (path, size) => {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        const shape = document.createElementNS(ns, 'path');
+
+        svg.setAttribute('class', 'cascr-icon');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('aria-hidden', 'true');
+        shape.setAttribute('d', path || '');
+        svg.appendChild(shape);
+
+        return svg;
+    };
+
+    /**
+     * The picture of a running pass: the check that just answered, the areas,
+     * the last results and one tile per check. Screen readers get the label
+     * and the bar next to it, this part is hidden from them.
+     */
+    class ScanView {
+        constructor(ids, onShow) {
+            this.ids = ids;
+            this.onShow = onShow || (() => {});
+            this.shown = 0;
+            this.disc = document.getElementById('cascr-scan-disc');
+            this.area = document.getElementById('cascr-scan-area');
+            this.test = document.getElementById('cascr-scan-test');
+            this.feed = document.getElementById('cascr-scan-feed');
+            this.strip = document.getElementById('cascr-scan-strip');
+            this.areas = document.querySelectorAll('[data-cascr-area]');
+            this.warm = document.getElementById('cascr-scan-warmup');
+            this.tiles = {};
+            this.finished = {};
+            this.queue = [];
+            this.timer = null;
+            this.idle = [];
+
+            if (!this.strip) {
+                return;
+            }
+
+            this.strip.textContent = '';
+            if (this.feed) {
+                this.feed.textContent = '';
+            }
+
+            ids.forEach((id) => {
+                const tile = el('span', 'cascr-scan__tile');
+                tile.appendChild(icon((tests[id] || {}).icon, 16));
+                this.strip.appendChild(tile);
+                this.tiles[id] = tile;
+            });
+
+            this.areas.forEach((node) => this.#area(node));
+        }
+
+        /**
+         * A few lines before the first check, so the run starts with a breath
+         * instead of a burst. Skipped for anyone who asked for less motion.
+         */
+        async warmup() {
+            if (!this.warm || !motion()) {
+                return;
+            }
+
+            const areas = new Set(this.ids.map((id) => (tests[id] || {}).category)).size;
+            const lines = [
+                sprintf(i18n.scanLoaded, this.ids.length, areas),
+                i18n.scanReadOnly,
+                i18n.scanGo,
+            ];
+
+            this.disc.classList.add('is-warming');
+            this.area.textContent = '';
+            this.test.textContent = i18n.scanReady;
+            this.warm.textContent = '';
+            this.warm.hidden = false;
+
+            for (const text of lines) {
+                const row = el('li', 'cascr-scan__warm');
+                row.append(icon((config.icons || {}).check, 16), el('span', '', text));
+                this.warm.appendChild(row);
+                await wait(550);
+                row.classList.add('is-done');
+            }
+
+            await wait(350);
+            this.warm.hidden = true;
+            this.disc.classList.remove('is-warming');
+        }
+
+        /**
+         * Results arrive in bursts of three. Showing each one for a moment
+         * keeps the icons readable; the queue catches up on its own.
+         */
+        update(id, result) {
+            if (!this.strip || !id) {
+                return;
+            }
+
+            this.queue.push([id, result]);
+            if (!this.timer) {
+                this.#pump();
+            }
+        }
+
+        /**
+         * Resolves once every queued result has been shown.
+         */
+        drained() {
+            return this.queue.length || this.timer
+                ? new Promise((resolve) => this.idle.push(resolve))
+                : Promise.resolve();
+        }
+
+        #pump() {
+            const next = this.queue.shift();
+
+            if (!next) {
+                this.timer = null;
+                this.idle.splice(0).forEach((resolve) => resolve());
+                return;
+            }
+
+            this.#show(...next);
+            this.shown += 1;
+            this.onShow(this.shown, next[0]);
+            this.timer = setTimeout(() => this.#pump(), motion() ? 90 : 0);
+        }
+
+        #show(id, result) {
+            const test = tests[id] || {};
+            const status = (result && result.status) || STATUS.inconclusive;
+
+            this.finished[id] = true;
+            this.tiles[id].className = `cascr-scan__tile is-${status}`;
+
+            // The disc is replaced rather than changed, so its entry animation runs again.
+            const disc = this.disc.cloneNode(false);
+            disc.appendChild(icon(test.icon, 52));
+            this.disc.replaceWith(disc);
+            this.disc = disc;
+            this.area.textContent = categories[test.category] || '';
+            this.test.textContent = test.label || id;
+
+            const row = el('li', 'cascr-scan__item');
+            const tile = el('span', `cascr-scan__item-icon is-${status}`);
+            tile.appendChild(icon(test.icon, 18));
+            row.append(tile, el('span', 'cascr-scan__item-label', test.label || id), el('span', `cascr-status cascr-status--${status}`, statusLabel(status)));
+            this.feed.prepend(row);
+            while (this.feed.children.length > 5) {
+                this.feed.lastChild.remove();
+            }
+
+            this.areas.forEach((node) => this.#area(node));
+        }
+
+        /**
+         * The last picture before the page reloads: every check has answered,
+         * the report is on its way to the server.
+         */
+        finish() {
+            if (!this.disc) {
+                return;
+            }
+
+            const disc = this.disc.cloneNode(false);
+            disc.classList.add('is-done');
+            disc.appendChild(icon((config.icons || {}).done, 52));
+            this.disc.replaceWith(disc);
+            this.disc = disc;
+            this.area.textContent = '';
+            this.test.textContent = i18n.scanSaving;
+        }
+
+        /**
+         * The grade the server just worked out, held for a moment before the
+         * page reloads into the full report.
+         */
+        reveal(grade) {
+            if (!this.disc || !grade || !grade.letter) {
+                return;
+            }
+
+            const tone = { A: 'pass', B: 'pass', C: 'warn' }[grade.letter] || 'fail';
+            const disc = this.disc.cloneNode(false);
+            disc.className = `cascr-scan__disc is-grade is-${tone}`;
+            disc.appendChild(el('span', 'cascr-scan__letter', grade.letter));
+            this.disc.replaceWith(disc);
+            this.disc = disc;
+            this.area.textContent = i18n.scanGrade;
+            this.test.textContent = grade.label || '';
+        }
+
+        #area(node) {
+            const category = node.dataset.cascrArea;
+            const ids = this.ids.filter((id) => (tests[id] || {}).category === category);
+            const done = ids.filter((id) => this.finished[id]).length;
+            const state = node.querySelector('.cascr-scan__area-state');
+
+            node.classList.toggle('is-done', ids.length > 0 && done === ids.length);
+            node.classList.toggle('is-active', done > 0 && done < ids.length);
+            node.hidden = ids.length === 0;
+
+            if (state) {
+                state.textContent = done === ids.length
+                    ? i18n.scanDone
+                    : (done > 0 ? sprintf(i18n.scanArea, done, ids.length) : i18n.scanWaiting);
+            }
+        }
+    }
+
+    /**
      * The full pass.
      */
     class Runner {
@@ -699,16 +957,24 @@
             }
             this.setProgress(0, ids.length, '');
 
-            if (this.consent && this.consent.checked) {
-                await Api.consent().catch(() => {});
-            }
+            const view = new ScanView(ids, (done, id) => this.setProgress(done, ids.length, id));
+            this.progress.scrollIntoView({ behavior: motion() ? 'smooth' : 'auto', block: 'start' });
+
+            await Promise.all([
+                view.warmup(),
+                this.consent && this.consent.checked ? Api.consent().catch(() => {}) : null,
+            ]);
 
             const results = await new TestRunner(ids, config.concurrency).run({
-                onProgress: (done, total, id) => this.setProgress(done, total, id),
+                onProgress: (done, total, id, result) => view.update(id, result),
             });
 
+            await view.drained();
+            view.finish();
+
+            let saved;
             try {
-                await Api.saveReport(results);
+                saved = await Api.saveReport(results);
             } catch (error) {
                 this.progress.hidden = true;
                 this.button.disabled = false;
@@ -720,6 +986,14 @@
             // run. Reloading is cheaper than a second renderer in here. An
             // announcement made now would die with the page, so the reloaded
             // page moves focus to the grade instead (see focusAnchor).
+            // The fade on both sides of the reload keeps the new page from
+            // landing as a hard jump (see arrive).
+            view.reveal(saved && saved.grade);
+            await wait(motion() ? 1600 : 0);
+
+            remember(ARRIVE, '1');
+            document.getElementById('cascr-app').classList.add('is-leaving');
+            await wait(motion() ? 300 : 0);
             reloadTo('cascr-summary');
         }
 
@@ -750,7 +1024,17 @@
         target.focus();
     };
 
+    /**
+     * Fades the page in when it comes back from a full run.
+     */
+    const arrive = () => {
+        if (remember(ARRIVE, null) && motion()) {
+            document.getElementById('cascr-app')?.classList.add('is-arriving');
+        }
+    };
+
     const boot = () => {
+        arrive();
         focusAnchor();
         new DocSearch();
         new Dashboard();

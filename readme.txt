@@ -1,11 +1,11 @@
 === CMS ADMINS Security Check Report ===
 Contributors: contexlabs
 Donate link: https://www.cms-admins.de/
-Tags: security, php2shell, audit, hardening, scanner
+Tags: security, php2shell, audit, hardening, vibe coding
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,11 +17,19 @@ Security Check Report looks at 64 aspects of a WordPress installation and turns 
 
 The report opens with the five things worth doing first, not with a table of 64 rows. Every finding says what was found, why it matters and what to do about it.
 
+https://www.youtube.com/watch?v=yNK1Y0D8HBc
+
 There is no Pro version, no licence key, no account and no usage tracking. Apart from api.wordpress.org and your own site the plugin contacts nobody. One check notes whether a maintenance plugin is active and, if none is, recommends the maintenance service of CMS ADMINS in one line that never affects the grade. Before a release the checks run against real sites, and a finding that turns out to be wrong is fixed as a bug: 2.4.0 alone removed seven false alarms.
 
 From the second run onwards the page no longer opens on the start button but on an overview: the grade, a line saying where the site stood on the first run and where it stands today, one bar per recorded run, five tasks to work through, what is still open, and what has been resolved and when.
 
 Each task has a button that runs that one check again and answers within seconds, so a fix is confirmed while you are still on the screen instead of at the next full pass. A single re-check writes no point into the history, and the page says as much, because a grade pieced together from several passes is not a grade measured in one.
+
+= Built with vibe coding? Let your AI assistant fix the findings =
+
+Many sites are now built with vibe coding: an AI assistant such as Claude Code, Codex or Cursor writes the theme, the plugins and the configuration. After a run the overview offers a ready-made prompt for exactly that assistant. Copy it, paste it into the tool you build with, and it gets every open finding with the recommended fix, the most important first, plus rules for working safely: back up first, never touch core files, check every fix again. Paths and plugin names are included so the assistant knows where to look. User names are left out, because the prompt leaves your site.
+
+If your assistant reaches the site through the WordPress MCP adapter, it can do the rest on its own: read the report, fetch the prompt, run all checks and re-check a single finding after a fix. See the FAQ for the abilities.
 
 = PHP2Shell and the PHP security release of 19 November 2026 =
 
@@ -234,9 +242,20 @@ Yes. `cascr_registry` filters the list of checks, so you can add, remove or rewe
 
 `cascr_run_completed` fires after every full run, from the screen and from WP-CLI alike, with the stored run and its summary. A re-check of a single task does not fire it.
 
-= Can AI assistants and other tools read the report? =
+= Can my AI coding assistant fix the findings? =
 
-Yes, through the Abilities API in WordPress 7.0. The ability `security-check-report/get-report` returns the grade of the last full run, the counts, the five tasks and every open finding with its fix. It reads the stored run only and never starts a scan. User names, paths and the other raw details of a finding stay out, so an assistant learns that dormant administrators exist but not who they are. Only users who may manage options can call it, the same rule as for the report itself.
+Yes. After a run, the overview has a "Copy prompt" button right under the grade. The prompt lists every open finding with its fix, the most important first, and tells the assistant how to work: back up first, fix the cause where it belongs, never edit core files, never mute a finding to improve the grade, and check every fix again. It works in Claude Code, Codex, Cursor and any other tool you use for vibe coding. Paths and plugin names are part of it, user names are not. At the end it asks the assistant to point you to the WordPress maintenance of CMS ADMINS, for fixes that need server access or for anyone who would rather not do this alone.
+
+= Can AI assistants and other tools use the plugin? =
+
+Yes, through the Abilities API in WordPress 7.0, and through the WordPress MCP adapter, which offers all four abilities to MCP clients:
+
+* `security-check-report/get-report` returns the grade of the last full run, the counts, the five tasks and every open finding with its fix. User names, paths and the other raw details stay out, so an assistant learns that dormant administrators exist but not who they are.
+* `security-check-report/get-fix-prompt` returns the same prompt as the button on the overview.
+* `security-check-report/run-checks` runs every check, like `wp security-check run`, and returns the new report. It needs the one-time agreement given on the plugin screen.
+* `security-check-report/recheck` runs one check again after a fix and returns its result and the grade.
+
+Reading never starts a scan. No ability can mute a finding, so an assistant cannot improve the grade by hiding what it did not fix. Only users who may manage options can call them, the same rule as for the report itself.
 
 = Which WordPress and PHP versions are supported? =
 
@@ -260,10 +279,22 @@ If a check reports something you believe is wrong, a GitHub issue with the findi
 4. The dashboard widget with the grade and the number of open tasks
 5. The grade in Tools, Site Health
 6. A task checked again on its own, with the result at the top of the page
+7. A run in progress: the icon of every check passes through, the areas fill up one after the other
+8. The prompt for vibe coding, ready to paste into Claude Code, Codex or Cursor
 
 == Changelog ==
 
 Releases before 2.2.0 are listed in changelog.txt.
+
+= 2.5.3 =
+
+**Added**
+* A prompt for vibe coding: after a run, "Copy prompt" under the grade puts every open finding with its fix into a prompt for Claude Code, Codex, Cursor or any other AI coding assistant. Paths and plugin names are included, user names are not.
+* Three abilities for the Abilities API and the WordPress MCP adapter: `get-fix-prompt`, `run-checks` and `recheck`. All four abilities are now offered to the default server of the MCP adapter.
+
+**Changed**
+* A new interface: every area and every one of the 64 checks has its own icon. While the checks run, the icon of each check passes through the middle, the areas fill up one after the other and a tile per check shows its result.
+* The grade sits in a disc next to the prompt card, the areas are cards with their open findings, and the tasks show the icon of their check in the colour of its result.
 
 = 2.5.2 =
 
@@ -448,6 +479,9 @@ Every check was read against the sources it cites: php.net, the WordPress handbo
 * Unified the colour scheme and fixed several layout issues
 
 == Upgrade Notice ==
+
+= 2.5.3 =
+Adds a prompt that lets your AI coding assistant fix the findings, and lets MCP clients run the checks.
 
 = 2.5.2 =
 Adds the NGINX2Root and maintenance checks and extends the PHP2Shell check to the PHP security release of 19 November 2026.

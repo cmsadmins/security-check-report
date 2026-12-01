@@ -167,4 +167,15 @@ class Test_CASCR_Admin_Dashboard extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'Grade up from D to A.', $this->render() );
 	}
+
+	public function test_the_head_carries_the_prompt_card_and_the_area_cards() {
+		$this->store( array( 'wp_debug' => CASCR_Result::fail( 'debug is on', 8 ) ) );
+
+		$html = $this->render();
+
+		$this->assertStringContainsString( 'class="cascr-prompt"', $html );
+		$this->assertStringContainsString( 'd="' . CASCR_Icons::PATHS['prompt'] . '"', $html );
+		$this->assertStringContainsString( 'd="' . CASCR_Icons::PATHS['category:configuration'] . '"', $html );
+		$this->assertStringContainsString( 'cascr-task__icon cascr-tile--fail', $html );
+	}
 }

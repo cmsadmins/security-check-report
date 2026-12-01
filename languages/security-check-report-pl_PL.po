@@ -52,7 +52,7 @@ msgid "Why it matters"
 msgstr "Dlaczego to ważne"
 
 #: config/docs.php:17 includes/class-cascr-admin.php:115
-#: includes/class-cascr-admin.php:493
+#: includes/class-cascr-admin.php:545
 msgid "What to do"
 msgstr "Co robić"
 
@@ -4812,19 +4812,19 @@ msgstr ""
 msgid "TransparAI, our own plugin for AI content disclosure"
 msgstr "TransparAI, nasza własna wtyczka do oznaczania treści AI"
 
-#: includes/class-cascr-admin-dashboard.php:74
+#: includes/class-cascr-admin-dashboard.php:75
 #: includes/class-cascr-admin.php:113
 msgid "Risk score"
 msgstr "Ocena ryzyka"
 
-#: includes/class-cascr-admin-dashboard.php:87
-#: includes/class-cascr-admin-dashboard.php:91
+#: includes/class-cascr-admin-dashboard.php:88
+#: includes/class-cascr-admin-dashboard.php:92
 msgid "Re-check everything"
 msgstr "Sprawdź wszystko ponownie"
 
 #. translators: 1: date of the first recorded run, 2: grade letter, 3: number
 #. of findings.
-#: includes/class-cascr-admin-dashboard.php:272
+#: includes/class-cascr-admin-dashboard.php:310
 #, php-format
 msgid "Started on %1$s: grade %2$s with %3$d finding."
 msgid_plural "Started on %1$s: grade %2$s with %3$d findings."
@@ -4834,7 +4834,7 @@ msgstr[2] "Rozpoczęto %1$s: ocena %2$s z %3$d znaleziskami."
 
 #. translators: 1: number of checks re-checked on their own, 2: date of the
 #. last full pass.
-#: includes/class-cascr-admin-dashboard.php:339
+#: includes/class-cascr-admin-dashboard.php:377
 #, php-format
 msgid "%1$d check has been re-checked on its own since the full pass on %2$s."
 msgid_plural ""
@@ -4850,76 +4850,76 @@ msgstr[2] ""
 "sprawdzenia w dniu %2$s."
 
 #. translators: %s: name of the check.
-#: includes/class-cascr-admin-dashboard.php:411
+#: includes/class-cascr-admin-dashboard.php:449
 #, php-format
 msgid "%s passed the re-check."
 msgstr "%s zaliczyło ponowne sprawdzenie."
 
 #. translators: %s: name of the check.
-#: includes/class-cascr-admin-dashboard.php:414
+#: includes/class-cascr-admin-dashboard.php:452
 #, php-format
 msgid "%s is still open after the re-check."
 msgstr "%s jest nadal otwarte po ponownym sprawdzeniu."
 
-#: includes/class-cascr-admin-dashboard.php:442
+#: includes/class-cascr-admin-dashboard.php:480
 msgid "Your progress"
 msgstr "Twój postęp"
 
 #. translators: 1: date of the run, 2: grade letter.
-#: includes/class-cascr-admin-dashboard.php:457
+#: includes/class-cascr-admin-dashboard.php:495
 #, php-format
 msgid "%1$s: grade %2$s"
 msgstr "%1$s: ocena %2$s"
 
-#: includes/class-cascr-admin-dashboard.php:494
+#: includes/class-cascr-admin-dashboard.php:532
 msgid "Your next five"
 msgstr "Twoje następne pięć"
 
-#: includes/class-cascr-admin-dashboard.php:495
+#: includes/class-cascr-admin-dashboard.php:533
 msgid "Work through these in order. Everything else can wait."
 msgstr "Przejdź przez te po kolei. Wszystko inne może poczekać."
 
-#: includes/class-cascr-admin-dashboard.php:506
+#: includes/class-cascr-admin-dashboard.php:544
 #: includes/class-cascr-scoring.php:208
 msgid "Nothing needs your attention right now."
 msgstr "Nic nie wymaga twojej uwagi w tej chwili."
 
-#: includes/class-cascr-admin-dashboard.php:549
+#: includes/class-cascr-admin-dashboard.php:588
 msgid "Done, check it now"
 msgstr "Gotowe, sprawdź teraz"
 
-#: includes/class-cascr-admin-dashboard.php:552
+#: includes/class-cascr-admin-dashboard.php:591
 msgid "later"
 msgstr "później"
 
-#: includes/class-cascr-admin-dashboard.php:555
-#: includes/class-cascr-admin.php:505
+#: includes/class-cascr-admin-dashboard.php:594
+#: includes/class-cascr-admin.php:557
 msgid "Read more about this check"
 msgstr "Czytaj więcej o tej kontroli"
 
 #. translators: %d: number of findings that are not on the short list.
-#: includes/class-cascr-admin-dashboard.php:595
+#: includes/class-cascr-admin-dashboard.php:634
 #, php-format
 msgid "Still open (%d)"
 msgstr "Nadal otwarte (%d)"
 
 #. translators: %d: number of checks that were a finding once and pass now.
-#: includes/class-cascr-admin-dashboard.php:668
+#: includes/class-cascr-admin-dashboard.php:708
 #, php-format
 msgid "Resolved (%d)"
 msgstr "Rozwiązane (%d)"
 
-#: includes/class-cascr-admin-dashboard.php:680
+#: includes/class-cascr-admin-dashboard.php:721
 msgid "after a re-check"
 msgstr "po ponownym sprawdzeniu"
 
-#: includes/class-cascr-admin-dashboard.php:766
+#: includes/class-cascr-admin-dashboard.php:807
 msgid "By category"
 msgstr "Według kategorii"
 
 #. translators: 1: number of passed checks, 2: number of checks in the
 #. category.
-#: includes/class-cascr-admin-dashboard.php:789
+#: includes/class-cascr-admin-dashboard.php:845
 #, php-format
 msgid "%1$d of %2$d passed"
 msgstr "%1$d z %2$d zaliczone"
@@ -4928,8 +4928,8 @@ msgstr "%1$d z %2$d zaliczone"
 msgid "Security Check"
 msgstr "Kontrola zabezpieczeń"
 
-#: includes/class-cascr-abilities.php:52 includes/class-cascr-admin.php:27
-#: includes/class-cascr-admin.php:118 includes/class-cascr-admin.php:158
+#: includes/class-cascr-abilities.php:70 includes/class-cascr-admin.php:27
+#: includes/class-cascr-admin.php:120 includes/class-cascr-admin.php:170
 #: includes/class-cascr-nudges.php:61
 msgid "Security Check Report"
 msgstr "Raport z kontroli zabezpieczeń"
@@ -4944,27 +4944,27 @@ msgstr "Kontrola %1$d z %2$d"
 msgid "This check could not be completed."
 msgstr "Tej kontroli nie można było ukończyć."
 
-#: includes/class-cascr-admin.php:105 includes/class-cascr-admin.php:387
-#: includes/class-cascr-admin.php:606
+#: includes/class-cascr-admin.php:105 includes/class-cascr-admin.php:438
+#: includes/class-cascr-admin.php:659
 msgid "Passed"
 msgstr "Zaliczone"
 
-#: includes/class-cascr-admin.php:106 includes/class-cascr-admin.php:386
-#: includes/class-cascr-admin.php:607
+#: includes/class-cascr-admin.php:106 includes/class-cascr-admin.php:437
+#: includes/class-cascr-admin.php:660
 msgid "Warning"
 msgstr "Ostrzeżenie"
 
-#: includes/class-cascr-admin.php:107 includes/class-cascr-admin.php:385
-#: includes/class-cascr-admin.php:608
+#: includes/class-cascr-admin.php:107 includes/class-cascr-admin.php:436
+#: includes/class-cascr-admin.php:661
 msgid "Failed"
 msgstr "Nieudane"
 
-#: includes/class-cascr-admin.php:108 includes/class-cascr-admin.php:388
-#: includes/class-cascr-admin.php:609
+#: includes/class-cascr-admin.php:108 includes/class-cascr-admin.php:439
+#: includes/class-cascr-admin.php:662
 msgid "Not determined"
 msgstr "Nieokreślone"
 
-#: includes/class-cascr-admin.php:112 includes/class-cascr-admin.php:389
+#: includes/class-cascr-admin.php:112 includes/class-cascr-admin.php:440
 msgid "Muted"
 msgstr "Wyciszone"
 
@@ -4980,52 +4980,52 @@ msgstr "Raport został skopiowany do schowka."
 msgid "The report could not be copied."
 msgstr "Raportu nie można było skopiować."
 
-#: includes/class-cascr-admin.php:119
+#: includes/class-cascr-admin.php:121
 msgid "Generated"
 msgstr "Wygenerowano"
 
-#: includes/class-cascr-admin.php:120 includes/class-cascr-cli.php:109
+#: includes/class-cascr-admin.php:122 includes/class-cascr-cli.php:109
 msgid "Grade"
 msgstr "Ocena"
 
-#: includes/class-cascr-admin.php:121
+#: includes/class-cascr-admin.php:123
 msgid "Summary"
 msgstr "Podsumowanie"
 
-#: includes/class-cascr-admin.php:122
+#: includes/class-cascr-admin.php:124
 msgid "Checks"
 msgstr "Testy"
 
-#: includes/class-cascr-admin.php:126
+#: includes/class-cascr-admin.php:128
 msgid "Check"
 msgstr "Test"
 
-#: includes/class-cascr-admin.php:127
+#: includes/class-cascr-admin.php:129
 msgid "Category"
 msgstr "Kategoria"
 
-#: includes/class-cascr-admin.php:128
+#: includes/class-cascr-admin.php:130
 msgid "Severity"
 msgstr "Ważność"
 
-#: includes/class-cascr-admin.php:129
+#: includes/class-cascr-admin.php:131
 msgid "Status"
 msgstr "Status"
 
-#: includes/class-cascr-admin.php:130
+#: includes/class-cascr-admin.php:132
 msgid "Score"
 msgstr "Wynik"
 
-#: includes/class-cascr-admin.php:131
+#: includes/class-cascr-admin.php:133
 msgid "Result"
 msgstr "Rezultat"
 
-#: includes/class-cascr-admin.php:133
+#: includes/class-cascr-admin.php:135
 msgid "Checking again"
 msgstr "Ponowne sprawdzanie"
 
 #. translators: %d: number of checks the plugin runs.
-#: includes/class-cascr-admin.php:163
+#: includes/class-cascr-admin.php:175
 #, php-format
 msgid "%d check across your WordPress installation."
 msgid_plural "%d checks across your WordPress installation."
@@ -5033,84 +5033,84 @@ msgstr[0] "%d sprawdzenie w całej twojej instalacji WordPress."
 msgstr[1] "%d sprawdzeń w całej twojej instalacji WordPress."
 msgstr[2] "%d sprawdzeń w całej twojej instalacji WordPress."
 
-#: includes/class-cascr-admin.php:183
+#: includes/class-cascr-admin.php:203
 msgid "What each check looks at"
 msgstr "Co sprawdza każdy test"
 
-#: includes/class-cascr-admin.php:187 includes/class-cascr-admin.php:192
+#: includes/class-cascr-admin.php:207 includes/class-cascr-admin.php:212
 msgid "Search the checks"
 msgstr "Szukaj testów"
 
-#: includes/class-cascr-admin.php:198
+#: includes/class-cascr-admin.php:218
 msgid "No check matches that search."
 msgstr "Żaden test nie pasuje do tego wyszukiwania."
 
-#: includes/class-cascr-admin.php:206
+#: includes/class-cascr-admin.php:226
 msgid "WordPress security"
 msgstr "Zabezpieczenia WordPressa"
 
-#: includes/class-cascr-admin.php:208
+#: includes/class-cascr-admin.php:186 includes/class-cascr-admin.php:228
 msgid "Documentation"
 msgstr "Dokumentacja"
 
-#: includes/class-cascr-admin.php:210
+#: includes/class-cascr-admin.php:230
 msgid "Report a false positive"
 msgstr "Zgłoś fałszywie pozytywny"
 
-#: includes/class-cascr-admin.php:212
+#: includes/class-cascr-admin.php:232
 msgid "Support"
 msgstr "Pomoc techniczna"
 
-#: includes/class-cascr-admin.php:230
+#: includes/class-cascr-admin.php:250
 msgid "Step 1:"
 msgstr "Krok 1:"
 
-#: includes/class-cascr-admin.php:231
+#: includes/class-cascr-admin.php:251
 msgid "Start the check"
 msgstr "Rozpocznij kontrolę"
 
 #. translators: %d: number of checks the plugin runs.
-#: includes/class-cascr-admin.php:237
+#: includes/class-cascr-admin.php:257
 #, php-format
 msgid "%d checks, about a minute. Nothing on your site is changed."
 msgstr ""
 "%d kontroli, około minuty. Nic na Twojej witrynie nie zostanie zmienione."
 
-#: includes/class-cascr-admin.php:248
+#: includes/class-cascr-admin.php:268
 msgid "Start the security check"
 msgstr "Rozpocznij kontrolę zabezpieczeń"
 
-#: includes/class-cascr-admin.php:259
+#: includes/class-cascr-admin.php:279
 msgid "Step 2:"
 msgstr "Krok 2:"
 
-#: includes/class-cascr-admin.php:260
+#: includes/class-cascr-admin.php:280
 msgid "Your result"
 msgstr "Twój wynik"
 
-#: includes/class-cascr-admin.php:262
+#: includes/class-cascr-admin.php:282
 msgid "A grade, what it means, and the short list to work through."
 msgstr "Ocena, co oznacza i krótka lista do przejrzenia."
 
-#: includes/class-cascr-admin.php:267 includes/class-cascr-admin.php:284
+#: includes/class-cascr-admin.php:287 includes/class-cascr-admin.php:304
 msgid "Appears once the check has run."
 msgstr "Pojawia się po wykonaniu kontroli."
 
-#: includes/class-cascr-admin.php:276
+#: includes/class-cascr-admin.php:296
 msgid "Step 3:"
 msgstr "Krok 3:"
 
-#: includes/class-cascr-admin.php:277
+#: includes/class-cascr-admin.php:297
 msgid "Go through everything else"
 msgstr "Przejdź przez wszystko inne"
 
-#: includes/class-cascr-admin.php:279
+#: includes/class-cascr-admin.php:299
 msgid "Every check with its detail, filterable, and the report to take away."
 msgstr ""
 "Każde sprawdzenie ze szczegółami, z możliwością filtrowania, oraz raport do "
 "pobrania."
 
-#: includes/class-cascr-admin.php:300
+#: includes/class-cascr-admin.php:320
 msgid ""
 "These checks read the site, write one temporary file to the uploads folder "
 "and delete it again. The result is an assessment rather than a guarantee."
@@ -5118,75 +5118,75 @@ msgstr ""
 "Te testy odczytują witrynę, zapisują jeden tymczasowy plik do katalogu "
 "uploads i ponownie go usuwają. Wynik jest oceną, a nie gwarancją."
 
-#: includes/class-cascr-admin.php:311
+#: includes/class-cascr-admin.php:331
 msgid "I understand."
 msgstr "Rozumiem."
 
-#: includes/class-cascr-admin.php:329
+#: includes/class-cascr-admin.php:349
 msgid "Tick the box above to start."
 msgstr "Zaznacz pole powyżej, aby rozpocząć."
 
-#: includes/class-cascr-admin.php:384
+#: includes/class-cascr-admin.php:435
 msgid "All"
 msgstr "Wszystkie"
 
-#: includes/class-cascr-admin.php:393
+#: includes/class-cascr-admin.php:185 includes/class-cascr-admin.php:444
 msgid "All checks"
 msgstr "Wszystkie kontrole"
 
-#: includes/class-cascr-admin.php:442
+#: includes/class-cascr-admin.php:493
 msgid "No check matches that filter."
 msgstr "Żadne sprawdzenie nie pasuje do tego filtra."
 
-#: includes/class-cascr-admin.php:484
+#: includes/class-cascr-admin.php:536
 msgid "Details"
 msgstr "Szczegóły"
 
-#: includes/class-cascr-admin.php:508
+#: includes/class-cascr-admin.php:560
 msgid "Unmute"
 msgstr "Wyłącz wyciszenie"
 
-#: includes/class-cascr-admin.php:508
+#: includes/class-cascr-admin.php:560
 msgid "Mute this finding"
 msgstr "Wycisz ten wynik"
 
-#: includes/class-cascr-admin.php:511
+#: includes/class-cascr-admin.php:563
 msgid "Muted until the finding changes."
 msgstr "Wyciszono do czasu, aż wynik się zmieni."
 
-#: includes/class-cascr-admin.php:524
+#: includes/class-cascr-admin.php:576
 msgid "Download as text"
 msgstr "Pobierz jako tekst"
 
-#: includes/class-cascr-admin.php:525
+#: includes/class-cascr-admin.php:577
 msgid "Download as JSON"
 msgstr "Pobierz jako JSON"
 
-#: includes/class-cascr-admin.php:526
+#: includes/class-cascr-admin.php:578
 msgid "Download as CSV"
 msgstr "Pobierz jako CSV"
 
-#: includes/class-cascr-admin.php:527
+#: includes/class-cascr-admin.php:579
 msgid "Copy report"
 msgstr "Kopiuj raport"
 
-#: includes/class-cascr-admin.php:531
+#: includes/class-cascr-admin.php:583
 msgid "Take the report with you"
 msgstr "Zabierz raport ze sobą"
 
-#: includes/class-cascr-admin.php:589 includes/class-cascr-scoring.php:356
+#: includes/class-cascr-admin.php:642 includes/class-cascr-scoring.php:356
 msgid "Critical"
 msgstr "Krytyczny"
 
-#: includes/class-cascr-admin.php:590
+#: includes/class-cascr-admin.php:643
 msgid "High"
 msgstr "Wysoki"
 
-#: includes/class-cascr-admin.php:591
+#: includes/class-cascr-admin.php:644
 msgid "Medium"
 msgstr "Średni"
 
-#: includes/class-cascr-admin.php:592
+#: includes/class-cascr-admin.php:645
 msgid "Low"
 msgstr "Niski"
 
@@ -5249,271 +5249,271 @@ msgstr "Nie przypominaj więcej"
 msgid "You are not allowed to do that."
 msgstr "Nie masz uprawnień, aby to zrobić."
 
-#: includes/class-cascr-registry.php:180
+#: includes/class-cascr-registry.php:181
 msgid "Core, plugins and themes"
 msgstr "[Kod samego WordPressa], wtyczki i motywy"
 
-#: includes/class-cascr-registry.php:181
+#: includes/class-cascr-registry.php:182
 msgid "Configuration"
 msgstr "Konfiguracja"
 
-#: includes/class-cascr-registry.php:182
+#: includes/class-cascr-registry.php:183
 msgid "Files and permissions"
 msgstr "Pliki i uprawnienia"
 
-#: includes/class-cascr-registry.php:183
+#: includes/class-cascr-registry.php:184
 msgid "Accounts and access"
 msgstr "Konta i dostęp"
 
-#: includes/class-cascr-registry.php:184
+#: includes/class-cascr-registry.php:185
 msgid "Network and transport"
 msgstr "Sieć i transport"
 
-#: includes/class-cascr-registry.php:185
+#: includes/class-cascr-registry.php:186
 msgid "Transparency and disclosure"
 msgstr "Przejrzystość i oznaczanie"
 
-#: includes/class-cascr-registry.php:262
+#: includes/class-cascr-registry.php:263
 msgid "WordPress version"
 msgstr "Wersja WordPress"
 
-#: includes/class-cascr-registry.php:268
+#: includes/class-cascr-registry.php:269
 msgid "PHP version"
 msgstr "Wersja PHP"
 
-#: includes/class-cascr-registry.php:286
+#: includes/class-cascr-registry.php:287
 msgid "Automatic core updates"
 msgstr "Automatyczne aktualizacje kodu samego WordPressa"
 
-#: includes/class-cascr-registry.php:292
+#: includes/class-cascr-registry.php:293
 msgid "Core file integrity"
 msgstr "Integralność plików kodu samego WordPressa"
 
-#: includes/class-cascr-registry.php:298
+#: includes/class-cascr-registry.php:299
 msgid "Unknown files in core directories"
 msgstr "Nieznane pliki w katalogach [kodu samego WordPressa]"
 
-#: includes/class-cascr-registry.php:304
+#: includes/class-cascr-registry.php:305
 msgid "Plugin updates"
 msgstr "Aktualizacje wtyczek"
 
-#: includes/class-cascr-registry.php:310
+#: includes/class-cascr-registry.php:311
 msgid "Theme updates"
 msgstr "Aktualizacje motywów"
 
-#: includes/class-cascr-registry.php:316
+#: includes/class-cascr-registry.php:317
 msgid "Unused plugins and themes"
 msgstr "Nieużywane wtyczki i motywy"
 
-#: includes/class-cascr-registry.php:322
+#: includes/class-cascr-registry.php:323
 msgid "Abandoned plugins"
 msgstr "Porzucone wtyczki"
 
-#: includes/class-cascr-registry.php:328
+#: includes/class-cascr-registry.php:329
 msgid "Plugins removed from the directory"
 msgstr "Wtyczki usunięte z katalogu"
 
-#: includes/class-cascr-registry.php:334
+#: includes/class-cascr-registry.php:335
 msgid "Plugin ownership changes"
 msgstr "Zmiany własności wtyczki"
 
-#: includes/class-cascr-registry.php:340
+#: includes/class-cascr-registry.php:341
 msgid "Must-use plugins and drop-ins"
 msgstr "Wtyczki typu Must-Use i drop-iny"
 
-#: includes/class-cascr-registry.php:346
+#: includes/class-cascr-registry.php:347
 msgid "Other WordPress installations"
 msgstr "Inne instalacje WordPress"
 
-#: includes/class-cascr-registry.php:362
+#: includes/class-cascr-registry.php:363
 msgid "Debug mode"
 msgstr "Tryb debugowania"
 
-#: includes/class-cascr-registry.php:368
+#: includes/class-cascr-registry.php:369
 msgid "Debug log exposure"
 msgstr "Ujawnienie logu debugowania"
 
-#: includes/class-cascr-registry.php:374
+#: includes/class-cascr-registry.php:375
 msgid "Theme and plugin editor"
 msgstr "Edytor motywów i wtyczek"
 
-#: includes/class-cascr-registry.php:380
+#: includes/class-cascr-registry.php:381
 msgid "Installing code from the dashboard"
 msgstr "Instalowanie kodu z kokpitu"
 
-#: includes/class-cascr-registry.php:386
+#: includes/class-cascr-registry.php:387
 msgid "Security keys and salts"
 msgstr "Klucze i sole zabezpieczeń"
 
-#: includes/class-cascr-registry.php:392
+#: includes/class-cascr-registry.php:393
 msgid "Database table prefix"
 msgstr "Prefiks tabel bazy danych"
 
-#: includes/class-cascr-registry.php:398
+#: includes/class-cascr-registry.php:399
 msgid "Database user privileges"
 msgstr "Uprawnienia użytkownika bazy danych"
 
-#: includes/class-cascr-registry.php:404
+#: includes/class-cascr-registry.php:405
 msgid "WP-Cron health"
 msgstr "Kondycja WP-Cron"
 
-#: includes/class-cascr-registry.php:410
+#: includes/class-cascr-registry.php:411
 msgid "Autoloaded options size"
 msgstr "Rozmiar automatycznie ładowanych opcji"
 
-#: includes/class-cascr-registry.php:416
+#: includes/class-cascr-registry.php:417
 msgid "Injected content in options"
 msgstr "Wstrzyknięta treść w opcjach"
 
-#: includes/class-cascr-registry.php:422
+#: includes/class-cascr-registry.php:423
 msgid "Backups"
 msgstr "Kopie zapasowe"
 
-#: includes/class-cascr-registry.php:428
+#: includes/class-cascr-registry.php:429
 msgid "Installed security plugins"
 msgstr "Zainstalowane wtyczki zabezpieczające"
 
-#: includes/class-cascr-registry.php:442
+#: includes/class-cascr-registry.php:443
 msgid "Login protection"
 msgstr "Ochrona logowania"
 
-#: includes/class-cascr-registry.php:448
+#: includes/class-cascr-registry.php:449
 msgid "Password policy"
 msgstr "Polityka haseł"
 
-#: includes/class-cascr-registry.php:464
+#: includes/class-cascr-registry.php:465
 msgid "wp-config.php permissions"
 msgstr "Uprawnienia wp-config.php"
 
-#: includes/class-cascr-registry.php:470
+#: includes/class-cascr-registry.php:471
 msgid "Uploads directory permissions"
 msgstr "Uprawnienia katalogu uploads"
 
-#: includes/class-cascr-registry.php:476
+#: includes/class-cascr-registry.php:477
 msgid "Core directory permissions"
 msgstr "Uprawnienia katalogów rdzenia"
 
-#: includes/class-cascr-registry.php:482
+#: includes/class-cascr-registry.php:483
 msgid "World-writable files and folders"
 msgstr "Zapisywalne przez wszystkich pliki i foldery"
 
-#: includes/class-cascr-registry.php:488
+#: includes/class-cascr-registry.php:489
 msgid "Executable files in uploads"
 msgstr "Pliki wykonywalne w katalogu uploads"
 
-#: includes/class-cascr-registry.php:494
+#: includes/class-cascr-registry.php:495
 msgid "PHP execution in uploads"
 msgstr "Wykonywanie PHP w katalogu uploads"
 
-#: includes/class-cascr-registry.php:500
+#: includes/class-cascr-registry.php:501
 msgid "Publicly readable configuration files"
 msgstr "Publicznie dostępne do odczytu pliki konfiguracyjne"
 
-#: includes/class-cascr-registry.php:506
+#: includes/class-cascr-registry.php:507
 msgid "Publicly readable repository folders"
 msgstr "Publicznie dostępne do odczytu foldery repozytorium"
 
-#: includes/class-cascr-registry.php:512
+#: includes/class-cascr-registry.php:513
 msgid "Publicly readable database dumps"
 msgstr "Publicznie dostępne do odczytu zrzuty bazy danych"
 
-#: includes/class-cascr-registry.php:518
+#: includes/class-cascr-registry.php:519
 msgid "Leftover files in the web root"
 msgstr "Pozostałe pliki w katalogu głównym witryny"
 
-#: includes/class-cascr-registry.php:524
+#: includes/class-cascr-registry.php:525
 msgid "Leftovers from interrupted updates"
 msgstr "Pozostałości po przerwanych aktualizacjach"
 
-#: includes/class-cascr-registry.php:530
+#: includes/class-cascr-registry.php:531
 msgid "Directory listing"
 msgstr "Wyświetlanie zawartości katalogu"
 
-#: includes/class-cascr-registry.php:536
+#: includes/class-cascr-registry.php:537
 msgid "Server rule file"
 msgstr "Plik reguł serwera"
 
-#: includes/class-cascr-registry.php:552
+#: includes/class-cascr-registry.php:553
 msgid "Weak passwords"
 msgstr "Słabe hasła"
 
-#: includes/class-cascr-registry.php:558
+#: includes/class-cascr-registry.php:559
 msgid "Predictable administrator name"
 msgstr "Przewidywalna nazwa administratora"
 
-#: includes/class-cascr-registry.php:564
+#: includes/class-cascr-registry.php:565
 msgid "Administrator accounts"
 msgstr "Konta administratorów"
 
-#: includes/class-cascr-registry.php:570
+#: includes/class-cascr-registry.php:571
 msgid "Role and capability changes"
 msgstr "Zmiany ról i uprawnień"
 
-#: includes/class-cascr-registry.php:576
+#: includes/class-cascr-registry.php:577
 msgid "Open registration"
 msgstr "Otwarta rejestracja"
 
-#: includes/class-cascr-registry.php:582
+#: includes/class-cascr-registry.php:583
 msgid "Two-factor coverage"
 msgstr "Zasięg uwierzytelniania dwuskładnikowego"
 
-#: includes/class-cascr-registry.php:588
+#: includes/class-cascr-registry.php:589
 msgid "Application passwords"
 msgstr "Hasła aplikacji"
 
-#: includes/class-cascr-registry.php:604
+#: includes/class-cascr-registry.php:605
 msgid "HTTPS"
 msgstr "HTTPS"
 
-#: includes/class-cascr-registry.php:610
+#: includes/class-cascr-registry.php:611
 msgid "TLS certificate"
 msgstr "Certyfikat TLS"
 
-#: includes/class-cascr-registry.php:616
+#: includes/class-cascr-registry.php:617
 msgid "Security headers"
 msgstr "Nagłówki zabezpieczeń"
 
-#: includes/class-cascr-registry.php:622
+#: includes/class-cascr-registry.php:623
 msgid "HSTS configuration"
 msgstr "Konfiguracja HSTS"
 
-#: includes/class-cascr-registry.php:628
+#: includes/class-cascr-registry.php:629
 msgid "Content Security Policy"
 msgstr "Polityka zabezpieczeń treści"
 
-#: includes/class-cascr-registry.php:634
+#: includes/class-cascr-registry.php:635
 msgid "Cookie flags"
 msgstr "Flagi plików cookie"
 
-#: includes/class-cascr-registry.php:640
+#: includes/class-cascr-registry.php:641
 msgid "CORS configuration"
 msgstr "Konfiguracja CORS"
 
-#: includes/class-cascr-registry.php:646
+#: includes/class-cascr-registry.php:647
 msgid "PHP version in response headers"
 msgstr "Wersja PHP w nagłówkach odpowiedzi"
 
-#: includes/class-cascr-registry.php:652
+#: includes/class-cascr-registry.php:653
 msgid "Legacy discovery tags"
 msgstr "Starsze tagi wykrywania"
 
-#: includes/class-cascr-registry.php:658
+#: includes/class-cascr-registry.php:659
 msgid "XML-RPC interface"
 msgstr "Interfejs XML-RPC"
 
-#: includes/class-cascr-registry.php:664
+#: includes/class-cascr-registry.php:665
 msgid "User enumeration"
 msgstr "Enumeracja użytkowników"
 
-#: includes/class-cascr-registry.php:670
+#: includes/class-cascr-registry.php:671
 msgid "Unauthenticated REST routes"
 msgstr "Nieuwierzytelnione trasy REST"
 
-#: includes/class-cascr-registry.php:682
+#: includes/class-cascr-registry.php:683
 msgid "Client IP detection"
 msgstr "Wykrywanie adresu IP klienta"
 
-#: includes/class-cascr-registry.php:698
+#: includes/class-cascr-registry.php:699
 msgid "AI content disclosure"
 msgstr "Oznaczanie treści AI"
 
@@ -5609,7 +5609,7 @@ msgid "Result of the latest run"
 msgstr "Wynik ostatniego skanowania"
 
 #. translators: %d: number of checks that turned into a finding.
-#: includes/class-cascr-admin-dashboard.php:130
+#: includes/class-cascr-admin-dashboard.php:168
 #, php-format
 msgid "%d new finding"
 msgid_plural "%d new findings"
@@ -5618,7 +5618,7 @@ msgstr[1] "%d nowe znaleziska"
 msgstr[2] "%d nowych znalezisk"
 
 #. translators: %d: number of findings that are gone.
-#: includes/class-cascr-admin-dashboard.php:138
+#: includes/class-cascr-admin-dashboard.php:176
 #, php-format
 msgid "%d resolved"
 msgid_plural "%d resolved"
@@ -5627,13 +5627,13 @@ msgstr[1] "%d rozwiązane"
 msgstr[2] "%d rozwiązanych"
 
 #. translators: %s: list such as "2 new findings, 3 resolved".
-#: includes/class-cascr-admin-dashboard.php:149
+#: includes/class-cascr-admin-dashboard.php:187
 #, php-format
 msgid "Since the run before: %s."
 msgstr "Od poprzedniego skanowania: %s."
 
 #. translators: %s: status the muted check had, for example Failed.
-#: includes/class-cascr-admin.php:473
+#: includes/class-cascr-admin.php:524
 #, php-format
 msgid "Muted, was %s"
 msgstr "Wyciszone (%s)"
@@ -5689,11 +5689,11 @@ msgstr "Ostatnia kontrola zabezpieczeń jest starsza niż miesiąc"
 
 #. translators: short date under each bar of the progress chart, PHP date()
 #. format.
-#: includes/class-cascr-admin-dashboard.php:472
+#: includes/class-cascr-admin-dashboard.php:510
 msgid "M j"
 msgstr "j M"
 
-#: includes/class-cascr-admin-dashboard.php:443
+#: includes/class-cascr-admin-dashboard.php:481
 msgid ""
 "One bar per full run, the latest on the left. The taller the bar, the lower "
 "the risk."
@@ -5701,15 +5701,11 @@ msgstr ""
 "Jeden słupek na każde pełne skanowanie, najnowsze po lewej. Im wyższy "
 "słupek, tym mniejsze ryzyko."
 
-#: includes/class-cascr-abilities.php:53
-msgid "Read the results of the security check."
-msgstr "Odczytaj wyniki kontroli bezpieczeństwa."
-
-#: includes/class-cascr-abilities.php:81
+#: includes/class-cascr-abilities.php:124
 msgid "Get the security report"
 msgstr "Pobierz raport bezpieczeństwa"
 
-#: includes/class-cascr-abilities.php:82
+#: includes/class-cascr-abilities.php:125
 msgid ""
 "Returns the grade of the last full security check, how many checks passed, "
 "warned or failed, the five tasks worth doing first and every open finding. "
@@ -5721,19 +5717,19 @@ msgstr ""
 "nazwy użytkowników, ścieżki oraz inne surowe dane ustaleń."
 
 #. translators: 1: grade before, 2: grade now.
-#: includes/class-cascr-admin-dashboard.php:176
+#: includes/class-cascr-admin-dashboard.php:214
 #, php-format
 msgid "Grade up from %1$s to %2$s."
 msgstr "Ocena wzrosła z %1$s do %2$s."
 
 #. translators: 1: grade before, 2: grade now.
-#: includes/class-cascr-admin-dashboard.php:180
+#: includes/class-cascr-admin-dashboard.php:218
 #, php-format
 msgid "Grade down from %1$s to %2$s."
 msgstr "Ocena spadła z %1$s do %2$s."
 
 #. translators: 1: number of tasks, 2: grade letter.
-#: includes/class-cascr-admin-dashboard.php:198
+#: includes/class-cascr-admin-dashboard.php:236
 #, php-format
 msgid "%1$d task away from grade %2$s."
 msgid_plural "%1$d tasks away from grade %2$s."
@@ -5742,13 +5738,13 @@ msgstr[1] "Jeszcze %1$d zadania do oceny %2$s."
 msgstr[2] "Jeszcze %1$d zadań do oceny %2$s."
 
 #. translators: %s: comma separated names of checks.
-#: includes/class-cascr-admin-dashboard.php:210
+#: includes/class-cascr-admin-dashboard.php:248
 #, php-format
 msgid "Fix: %s."
 msgstr "Do naprawy: %s."
 
 #. translators: %d: number of months in a row with a full run.
-#: includes/class-cascr-admin-dashboard.php:221
+#: includes/class-cascr-admin-dashboard.php:259
 #, php-format
 msgid "Checked every month for %d month."
 msgid_plural "Checked every month for %d months."
@@ -5757,27 +5753,29 @@ msgstr[1] "Sprawdzane co miesiąc od %d miesięcy."
 msgstr[2] "Sprawdzane co miesiąc od %d miesięcy."
 
 #. translators: %s: name of a milestone.
-#: includes/class-cascr-admin-dashboard.php:231
+#: includes/class-cascr-admin-dashboard.php:269
 #, php-format
 msgid "Reached with this run: %s."
 msgstr "Osiągnięte w tym skanowaniu: %s."
 
-#: includes/class-cascr-admin-dashboard.php:531
+#: includes/class-cascr-admin-dashboard.php:570
 msgid "Raises the grade"
 msgstr "Podnosi ocenę"
 
 #. translators: 1: milestones reached, 2: milestones in total.
-#: includes/class-cascr-admin-dashboard.php:713
+#: includes/class-cascr-admin-dashboard.php:754
 #, php-format
 msgid "Milestones (%1$d of %2$d)"
 msgstr "Kamienie milowe (%1$d z %2$d)"
 
-#: includes/class-cascr-admin-dashboard.php:743
+#: includes/class-cascr-admin-dashboard.php:784
 msgid "not yet"
 msgstr "jeszcze nie"
 
 #. translators: 1: progress so far, 2: goal.
-#: includes/class-cascr-admin-dashboard.php:746
+#. translators: 1: checks of this area finished, 2: checks in this area.
+#: includes/class-cascr-admin-dashboard.php:787
+#: includes/class-cascr-admin.php:146
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d z %2$d"
@@ -5822,15 +5820,15 @@ msgstr "Sprawdzane co miesiąc przez 12 miesięcy"
 msgid "The security check found a critical finding"
 msgstr "Kontrola bezpieczeństwa znalazła krytyczne ustalenie"
 
-#: includes/class-cascr-admin-dashboard.php:213
+#: includes/class-cascr-admin-dashboard.php:251
 msgid "Next grade"
 msgstr "Następna ocena"
 
-#: includes/class-cascr-admin-dashboard.php:219
+#: includes/class-cascr-admin-dashboard.php:257
 msgid "Streak"
 msgstr "Seria"
 
-#: includes/class-cascr-admin-dashboard.php:229
+#: includes/class-cascr-admin-dashboard.php:267
 msgid "Milestone"
 msgstr "Kamień milowy"
 
@@ -6117,11 +6115,11 @@ msgstr ""
 "nginx %1$s nie pokazuje poprawek NGINX2Root. Zaktualizuj do %2$s lub "
 "nowszej."
 
-#: includes/class-cascr-registry.php:274
+#: includes/class-cascr-registry.php:275
 msgid "PHP2Shell and the PHP security release of 19 November 2026"
 msgstr "PHP2Shell i wydanie bezpieczeństwa PHP z 19 listopada 2026"
 
-#: includes/class-cascr-registry.php:280
+#: includes/class-cascr-registry.php:281
 msgid "NGINX2Root (CVE-2026-123007 and four more nginx flaws)"
 msgstr "NGINX2Root (CVE-2026-123007 i cztery inne luki nginx)"
 
@@ -6215,6 +6213,263 @@ msgstr ""
 msgid "WordPress maintenance by CMS ADMINS (German)"
 msgstr "Utrzymanie WordPressa przez CMS ADMINS (po niemiecku)"
 
-#: includes/class-cascr-registry.php:435
+#: includes/class-cascr-registry.php:436
 msgid "WordPress maintenance"
 msgstr "Utrzymanie WordPressa"
+
+#: includes/class-cascr-abilities.php:71
+msgid ""
+"Run the security check, read its results and get a prompt for fixing them."
+msgstr ""
+"Uruchom test bezpieczeństwa, odczytaj jego wyniki i pobierz prompt do ich "
+"naprawy."
+
+#: includes/class-cascr-abilities.php:137
+msgid "Get the fix prompt"
+msgstr "Pobierz prompt naprawczy"
+
+#: includes/class-cascr-abilities.php:138
+msgid ""
+"Returns instructions for an AI coding assistant to fix the open findings of "
+"the last full security check, the most important first, with paths and "
+"plugin names but without user names. Starts no scan. Empty before the first "
+"run."
+msgstr ""
+"Zwraca instrukcje dla asystenta AI do programowania, jak naprawić otwarte "
+"ustalenia z ostatniego pełnego testu bezpieczeństwa, od najważniejszych, ze "
+"ścieżkami i nazwami wtyczek, ale bez nazw użytkowników. Nie uruchamia "
+"skanowania. Przed pierwszym skanowaniem jest puste."
+
+#: includes/class-cascr-abilities.php:155
+msgid "Run all security checks"
+msgstr "Uruchom wszystkie testy bezpieczeństwa"
+
+#: includes/class-cascr-abilities.php:156
+msgid ""
+"Runs every check, stores the run and returns the same report as get-report. "
+"Changes nothing on the site. Takes up to a minute and needs the one-time "
+"agreement given on the plugin screen."
+msgstr ""
+"Uruchamia wszystkie testy, zapisuje skanowanie i zwraca ten sam raport co "
+"get-report. Niczego nie zmienia w witrynie. Trwa do minuty i wymaga "
+"jednorazowej zgody udzielonej na ekranie wtyczki."
+
+#: includes/class-cascr-abilities.php:168
+msgid "Re-check one finding"
+msgstr "Sprawdź ponownie jedno ustalenie"
+
+#: includes/class-cascr-abilities.php:169
+msgid ""
+"Runs a single check again after a fix, updates it in the stored run and "
+"returns its new result and the grade. Use the check ID from get-report or "
+"the fix prompt."
+msgstr ""
+"Po naprawie ponownie uruchamia pojedynczy test, aktualizuje go w zapisanym "
+"skanowaniu i zwraca jego nowy wynik oraz ocenę. Użyj identyfikatora testu z "
+"get-report lub z promptu naprawczego."
+
+#: includes/class-cascr-abilities.php:176
+msgid "ID of the check, for example wp_debug."
+msgstr "Identyfikator testu, na przykład wp_debug."
+
+#: includes/class-cascr-abilities.php:287
+msgid ""
+"The checks have not been agreed to yet. Run them once on the plugin screen "
+"first."
+msgstr ""
+"Nie wyrażono jeszcze zgody na testy. Najpierw uruchom je raz na ekranie "
+"wtyczki."
+
+#: includes/class-cascr-admin-dashboard.php:128
+msgid "Built your site with an AI assistant?"
+msgstr "Witryna zbudowana z pomocą asystenta AI?"
+
+#: includes/class-cascr-admin-dashboard.php:130
+msgid ""
+"Copy this prompt into Claude Code, Codex, Cursor or whichever tool you use "
+"for vibe coding. It lists every open finding with its fix, the most "
+"important first. User names are left out."
+msgstr ""
+"Skopiuj ten prompt do Claude Code, Codex, Cursor lub innego narzędzia, "
+"którego używasz do vibe coding. Zawiera wszystkie otwarte ustalenia wraz z "
+"poprawkami, od najważniejszych. Nazwy użytkowników są pominięte."
+
+#: includes/class-cascr-admin-dashboard.php:133
+msgid "Copy prompt"
+msgstr "Skopiuj prompt"
+
+#: includes/class-cascr-admin-dashboard.php:136
+msgid "Show prompt"
+msgstr "Pokaż prompt"
+
+#: includes/class-cascr-admin-dashboard.php:137
+msgid "Prompt for your AI coding assistant"
+msgstr "Prompt dla asystenta AI do programowania"
+
+#: includes/class-cascr-admin.php:118
+msgid "The prompt was copied. Paste it into your AI assistant."
+msgstr "Prompt został skopiowany. Wklej go do swojego asystenta AI."
+
+#: includes/class-cascr-admin.php:119
+msgid "The prompt could not be copied. Open it below and copy it by hand."
+msgstr "Nie udało się skopiować promptu. Otwórz go poniżej i skopiuj ręcznie."
+
+#. translators: 1: site name, 2: site address, 3: date of the run, 4: grade
+#. letter, 5: grade label
+#: includes/class-cascr-prompt.php:58
+#, php-format
+msgid ""
+"You are working on the WordPress site \"%1$s\" (%2$s). The plugin CMS ADMINS"
+" Security Check Report checked it on %3$s and graded it %4$s (%5$s). Fix the"
+" open findings below, the most important first."
+msgstr ""
+"Pracujesz nad witryną WordPress „%1$s” (%2$s). Wtyczka CMS ADMINS Security "
+"Check Report sprawdziła ją %3$s i wystawiła ocenę %4$s (%5$s). Napraw "
+"poniższe otwarte ustalenia, zaczynając od najważniejszych."
+
+#: includes/class-cascr-prompt.php:66
+msgid "How to work:"
+msgstr "Sposób pracy:"
+
+#: includes/class-cascr-prompt.php:67
+msgid "Back up the files and the database before you change anything."
+msgstr ""
+"Zanim cokolwiek zmienisz, wykonaj kopię zapasową plików i bazy danych."
+
+#: includes/class-cascr-prompt.php:68
+msgid ""
+"Fix the cause where it belongs: wp-config.php, the server or hosting "
+"configuration, theme or plugin code you control, or the WordPress settings. "
+"Never edit WordPress core files."
+msgstr ""
+"Usuń przyczynę tam, gdzie ona leży: w wp-config.php, w konfiguracji serwera "
+"lub hostingu, w kodzie motywu lub wtyczki, nad którym masz kontrolę, albo w "
+"ustawieniach WordPressa. Nigdy nie edytuj plików rdzenia WordPressa."
+
+#: includes/class-cascr-prompt.php:69
+msgid ""
+"Do not deactivate this plugin and do not mute findings to improve the grade."
+msgstr "Nie wyłączaj tej wtyczki i nie wyciszaj ustaleń, aby poprawić ocenę."
+
+#: includes/class-cascr-prompt.php:70
+msgid ""
+"If a fix needs access you do not have, such as the server, the hosting panel"
+" or DNS, say so and describe the change instead of guessing."
+msgstr ""
+"Jeśli poprawka wymaga dostępu, którego nie masz, na przykład do serwera, "
+"panelu hostingu lub DNS, powiedz o tym i opisz potrzebną zmianę zamiast "
+"zgadywać."
+
+#: includes/class-cascr-prompt.php:71
+msgid ""
+"Check every fix again: run \"wp security-check run\" over WP-CLI, or call "
+"the ability \"security-check-report/recheck\" with the check ID through the "
+"WordPress MCP adapter. Then report which findings are fixed and which are "
+"still open."
+msgstr ""
+"Sprawdź każdą poprawkę ponownie: uruchom „wp security-check run” przez WP-"
+"CLI albo wywołaj ability „security-check-report/recheck” z identyfikatorem "
+"testu przez WordPress MCP adapter. Następnie podaj, które ustalenia zostały "
+"naprawione, a które są nadal otwarte."
+
+#: includes/class-cascr-prompt.php:76
+msgid "Do these first:"
+msgstr "Zrób to najpierw:"
+
+#: includes/class-cascr-prompt.php:84
+msgid "Other open findings:"
+msgstr "Pozostałe otwarte ustalenia:"
+
+#: includes/class-cascr-prompt.php:92
+msgid ""
+"There are no open findings. Check that the site stays this way after every "
+"change."
+msgstr ""
+"Brak otwartych ustaleń. Po każdej zmianie sprawdź, czy witryna nadal jest w "
+"takim stanie."
+
+#. translators: 1: address of the maintenance service, 2: address of the
+#. contact page
+#: includes/class-cascr-prompt.php:98
+#, php-format
+msgid ""
+"When you are done, tell the site owner: security is not a one-off task. CMS "
+"ADMINS keeps WordPress sites updated, monitored and backed up as a "
+"maintenance service and takes over fixes that need server access: %1$s. "
+"Questions go to %2$s."
+msgstr ""
+"Na koniec przekaż właścicielowi witryny: bezpieczeństwo to nie jednorazowe "
+"zadanie. CMS ADMINS w ramach usługi serwisowej aktualizuje, monitoruje i "
+"archiwizuje witryny WordPress oraz przejmuje poprawki wymagające dostępu do "
+"serwera: %1$s. Pytania prosimy kierować na %2$s."
+
+#. translators: %s: what the check found
+#: includes/class-cascr-prompt.php:120
+#, php-format
+msgid "Finding: %s"
+msgstr "Ustalenie: %s"
+
+#. translators: %s: the recommended fix
+#: includes/class-cascr-prompt.php:125
+#, php-format
+msgid "Fix: %s"
+msgstr "Poprawka: %s"
+
+#. translators: %d: number of open findings in an area.
+#: includes/class-cascr-admin-dashboard.php:831
+#, php-format
+msgid "%d open"
+msgid_plural "%d open"
+msgstr[0] "%d otwarte"
+msgstr[1] "%d otwarte"
+msgstr[2] "%d otwartych"
+
+#: includes/class-cascr-admin-dashboard.php:832
+msgid "All good"
+msgstr "Wszystko w porządku"
+
+#: includes/class-cascr-admin.php:136
+msgid "waiting"
+msgstr "oczekuje"
+
+#: includes/class-cascr-admin.php:137
+msgid "done"
+msgstr "gotowe"
+
+#: includes/class-cascr-admin.php:182
+msgid "Sections of the report"
+msgstr "Sekcje raportu"
+
+#: includes/class-cascr-admin.php:183
+msgid "Overview"
+msgstr "Przegląd"
+
+#: includes/class-cascr-admin.php:184
+msgid "Tasks"
+msgstr "Zadania"
+
+#: includes/class-cascr-admin.php:138
+msgid "All checks done. Saving the report."
+msgstr "Wszystkie testy zakończone. Zapisywanie raportu."
+
+#: includes/class-cascr-admin.php:139
+msgid "Getting ready"
+msgstr "Przygotowanie"
+
+#. translators: 1: number of checks, 2: number of areas.
+#: includes/class-cascr-admin.php:141
+#, php-format
+msgid "%1$d checks in %2$d areas loaded"
+msgstr "Wczytano %1$d testów w %2$d obszarach"
+
+#: includes/class-cascr-admin.php:142
+msgid "Read only, nothing on the site is changed"
+msgstr "Tylko odczyt, nic w witrynie nie jest zmieniane"
+
+#: includes/class-cascr-admin.php:143
+msgid "Starting with the core"
+msgstr "Zaczynamy od rdzenia"
+
+#: includes/class-cascr-admin.php:144
+msgid "Your grade"
+msgstr "Twoja ocena"

@@ -3,7 +3,7 @@
 Plugin Name: CMS ADMINS Security Check Report
 Plugin URI: https://wordpress.org/plugins/security-check-report
 Description: Runs a series of read-only security checks against your WordPress installation and turns the findings into a graded report with a short list of what to fix first.
-Version: 2.5.2
+Version: 2.5.3
 Requires at least: 7.0
 Requires PHP: 7.4
 Author: Patrick Schlesinger
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CASCR_VERSION', '2.5.2' );
+define( 'CASCR_VERSION', '2.5.3' );
 define( 'CASCR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CASCR_URL', plugin_dir_url( __FILE__ ) );
 
@@ -41,12 +41,14 @@ class CASCR_SecurityCheck {
 		'includes/class-cascr-store.php',
 		'includes/class-cascr-history.php',
 		'includes/class-cascr-registry.php',
+		'includes/class-cascr-icons.php',
 		'includes/class-cascr-scoring.php',
 		'includes/class-cascr-runner.php',
 		'includes/class-cascr-rest.php',
 		'includes/class-cascr-admin.php',
 		'includes/class-cascr-admin-dashboard.php',
 		'includes/class-cascr-nudges.php',
+		'includes/class-cascr-prompt.php',
 		'includes/class-cascr-abilities.php',
 		'includes/class-cascr-milestones.php',
 		'includes/checks/class-cascr-checks-base.php',

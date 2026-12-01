@@ -75,30 +75,30 @@ class CASCR_Admin {
 		$run = CASCR_Store::last_run();
 
 		return array(
-			'root'        => esc_url_raw( rest_url( CASCR_REST::NAMESPACE_V1 ) ),
-			'nonce'       => wp_create_nonce( 'wp_rest' ),
-			'concurrency' => 3,
-			'siteName'    => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-			'siteUrl'     => home_url( '/' ),
-			'tests'       => CASCR_Registry::for_client(),
-			'categories'  => CASCR_Registry::categories(),
+			'root'          => esc_url_raw( rest_url( CASCR_REST::NAMESPACE_V1 ) ),
+			'nonce'         => wp_create_nonce( 'wp_rest' ),
+			'concurrency'   => 3,
+			'siteName'      => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+			'siteUrl'       => home_url( '/' ),
+			'tests'         => CASCR_Registry::for_client(),
+			'categories'    => CASCR_Registry::categories(),
 			// The exports read the run itself over the REST route, but the
 			// to-do list is scored in PHP, so it travels with the page.
-			'priorities'  => empty( $run['tests'] ) ? array() : CASCR_Scoring::priorities( $run['tests'] ),
-			'grades'      => array(
+			'priorities'    => empty( $run['tests'] ) ? array() : CASCR_Scoring::priorities( $run['tests'] ),
+			'grades'        => array(
 				'A' => CASCR_Scoring::grade_label( 'A' ),
 				'B' => CASCR_Scoring::grade_label( 'B' ),
 				'C' => CASCR_Scoring::grade_label( 'C' ),
 				'D' => CASCR_Scoring::grade_label( 'D' ),
 				'F' => CASCR_Scoring::grade_label( 'F' ),
 			),
-			'severities'  => array(
+			'severities'    => array(
 				CASCR_Registry::SEVERITY_CRITICAL => self::severity_label( CASCR_Registry::SEVERITY_CRITICAL ),
 				CASCR_Registry::SEVERITY_HIGH     => self::severity_label( CASCR_Registry::SEVERITY_HIGH ),
 				CASCR_Registry::SEVERITY_MEDIUM   => self::severity_label( CASCR_Registry::SEVERITY_MEDIUM ),
 				CASCR_Registry::SEVERITY_LOW      => self::severity_label( CASCR_Registry::SEVERITY_LOW ),
 			),
-			'i18n'        => array(
+			'i18n'          => array(
 				/* translators: 1: number of the check being run, 2: total number of checks. */
 				'progress'       => __( 'Check %1$d of %2$d', 'security-check-report' ),
 				'error'          => __( 'This check could not be completed.', 'security-check-report' ),
@@ -115,6 +115,8 @@ class CASCR_Admin {
 				'recommendation' => __( 'What to do', 'security-check-report' ),
 				'copied'         => __( 'The report was copied to the clipboard.', 'security-check-report' ),
 				'copyFailed'     => __( 'The report could not be copied.', 'security-check-report' ),
+				'promptCopied'   => __( 'The prompt was copied. Paste it into your AI assistant.', 'security-check-report' ),
+				'promptFailed'   => __( 'The prompt could not be copied. Open it below and copy it by hand.', 'security-check-report' ),
 				'reportTitle'    => __( 'Security Check Report', 'security-check-report' ),
 				'generatedOn'    => __( 'Generated', 'security-check-report' ),
 				'grade'          => __( 'Grade', 'security-check-report' ),
@@ -131,6 +133,22 @@ class CASCR_Admin {
 					__( 'Result', 'security-check-report' ),
 				),
 				'taskChecking'   => __( 'Checking again', 'security-check-report' ),
+				'scanWaiting'    => __( 'waiting', 'security-check-report' ),
+				'scanDone'       => __( 'done', 'security-check-report' ),
+				'scanSaving'     => __( 'All checks done. Saving the report.', 'security-check-report' ),
+				'scanReady'      => __( 'Getting ready', 'security-check-report' ),
+				/* translators: 1: number of checks, 2: number of areas. */
+				'scanLoaded'     => __( '%1$d checks in %2$d areas loaded', 'security-check-report' ),
+				'scanReadOnly'   => __( 'Read only, nothing on the site is changed', 'security-check-report' ),
+				'scanGo'         => __( 'Starting with the core', 'security-check-report' ),
+				'scanGrade'      => __( 'Your grade', 'security-check-report' ),
+				/* translators: 1: checks of this area finished, 2: checks in this area. */
+				'scanArea'       => __( '%1$d of %2$d', 'security-check-report' ),
+			),
+			'categoryIcons' => CASCR_Icons::categories(),
+			'icons'         => array(
+				'done'  => CASCR_Icons::path( 'shield' ),
+				'check' => CASCR_Icons::path( 'check' ),
 			),
 		);
 	}
@@ -147,13 +165,7 @@ class CASCR_Admin {
 		<div class="wrap cascr" id="cascr-app">
 
 			<header class="cascr-header">
-				<?php // Same mark as the directory icon: white shield, blue check, on the plugin blue. ?>
-				<svg class="cascr-header__logo" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
-					<rect width="48" height="48" fill="#0073aa" />
-					<rect y="42" width="48" height="6" fill="#005a87" />
-					<path d="M11.7 9h24.6v10.5Q36.3 29.25 24 39Q11.7 29.25 11.7 19.5Z" fill="#fff" />
-					<path d="M18.6 23.4l4.2 5.4 7.6-10.8" fill="none" stroke="#0073aa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-				</svg>
+				<span class="cascr-header__logo"><?php CASCR_Icons::render( 'shield', 26 ); ?></span>
 				<div class="cascr-header__text">
 					<h1><?php esc_html_e( 'Security Check Report', 'security-check-report' ); ?></h1>
 					<p class="cascr-header__subtitle">
@@ -166,6 +178,14 @@ class CASCR_Admin {
 						?>
 					</p>
 				</div>
+				<?php if ( ! empty( $run['tests'] ) ) : ?>
+					<nav class="cascr-nav" aria-label="<?php esc_attr_e( 'Sections of the report', 'security-check-report' ); ?>">
+						<a class="cascr-nav__link" href="#cascr-summary"><?php esc_html_e( 'Overview', 'security-check-report' ); ?></a>
+						<a class="cascr-nav__link" href="#cascr-tasks"><?php esc_html_e( 'Tasks', 'security-check-report' ); ?></a>
+						<a class="cascr-nav__link" href="#cascr-results"><?php esc_html_e( 'All checks', 'security-check-report' ); ?></a>
+						<a class="cascr-nav__link" href="#cascr-docs"><?php esc_html_e( 'Documentation', 'security-check-report' ); ?></a>
+					</nav>
+				<?php endif; ?>
 			</header>
 			<?php // Admin notices land here instead of inside the header next to the logo. ?>
 			<hr class="wp-header-end">
@@ -178,7 +198,7 @@ class CASCR_Admin {
 			}
 			?>
 
-			<section class="cascr-docs">
+			<section class="cascr-docs" id="cascr-docs">
 				<div class="cascr-docs__header">
 					<h2><?php esc_html_e( 'What each check looks at', 'security-check-report' ); ?></h2>
 				</div>
@@ -333,14 +353,45 @@ class CASCR_Admin {
 	}
 
 	/**
-	 * The bar the run fills while it works.
+	 * What the run shows while it works.
+	 *
+	 * The label and the bar carry the progress for screen readers. Everything
+	 * else is the picture of the same thing: the icon of the check that just
+	 * ran, the areas, the last results and a tile per check. The browser fills
+	 * it from the run, the markup only holds the frame.
 	 */
 	public static function render_progress() {
 		?>
 		<div class="cascr-progress" id="cascr-progress" hidden>
+			<div class="cascr-scan" aria-hidden="true">
+				<ol class="cascr-scan__areas" id="cascr-scan-areas">
+					<?php foreach ( CASCR_Registry::categories() as $category => $label ) : ?>
+						<li class="cascr-scan__area" data-cascr-area="<?php echo esc_attr( $category ); ?>">
+							<span class="cascr-scan__area-icon"><?php CASCR_Icons::render( 'category:' . $category, 18 ); ?></span>
+							<span class="cascr-scan__area-text">
+								<span class="cascr-scan__area-label"><?php echo esc_html( $label ); ?></span>
+								<span class="cascr-scan__area-state"></span>
+							</span>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+
+				<div class="cascr-scan__body">
+					<div class="cascr-scan__stage">
+						<span class="cascr-scan__disc" id="cascr-scan-disc"><?php CASCR_Icons::render( 'shield', 52 ); ?></span>
+						<span class="cascr-scan__area-name" id="cascr-scan-area"></span>
+						<span class="cascr-scan__test" id="cascr-scan-test"></span>
+						<ul class="cascr-scan__warmup" id="cascr-scan-warmup" hidden></ul>
+					</div>
+					<ul class="cascr-scan__feed" id="cascr-scan-feed"></ul>
+				</div>
+
+				<div class="cascr-scan__strip" id="cascr-scan-strip"></div>
+			</div>
+
 			<div class="cascr-progress__row">
 				<span class="cascr-progress__spinner" aria-hidden="true"></span>
-				<span class="cascr-progress__label" id="cascr-progress-label"></span>
+				<span class="cascr-progress__label" id="cascr-progress-label" aria-live="polite"></span>
 			</div>
 			<div class="cascr-progress__track" role="progressbar" aria-labelledby="cascr-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 				<div class="cascr-progress__bar" id="cascr-progress-bar"></div>
@@ -475,6 +526,7 @@ class CASCR_Admin {
 					);
 					?>
 				</span>
+				<span class="cascr-result__icon"><?php CASCR_Icons::render( $id, 18 ); ?></span>
 				<span class="cascr-result__label" id="cascr-label-<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $test['label'] ); ?></span>
 				<span class="cascr-result__text"><?php echo esc_html( $data['summary'] ); ?></span>
 			</summary>
@@ -560,11 +612,12 @@ class CASCR_Admin {
 			}
 			?>
 			<div class="cascr-docs__group" data-category="<?php echo esc_attr( $category ); ?>">
-				<h3 class="cascr-docs__group-title"><?php echo esc_html( $title ); ?></h3>
+				<h3 class="cascr-docs__group-title"><?php CASCR_Icons::render( 'category:' . $category, 18 ); ?><?php echo esc_html( $title ); ?></h3>
 				<?php foreach ( $in_category as $id => $test ) : ?>
 					<details class="cascr-doc" id="cascr-doc-<?php echo esc_attr( $id ); ?>"
 						data-search="<?php echo esc_attr( strtolower( $test['label'] . ' ' . wp_strip_all_tags( CASCR_Registry::doc( $id ) ) ) ); ?>">
 						<summary class="cascr-doc__summary">
+							<span class="cascr-doc__icon"><?php CASCR_Icons::render( $id, 18 ); ?></span>
 							<span class="cascr-doc__title"><?php echo esc_html( $test['label'] ); ?></span>
 							<span class="cascr-badge cascr-badge--<?php echo esc_attr( $test['severity'] ); ?>">
 								<?php echo esc_html( self::severity_label( $test['severity'] ) ); ?>

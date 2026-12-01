@@ -75,6 +75,7 @@
         --cascr-bg-soft: #181d24;
         --cascr-border: #2e353d;
         --cascr-border-soft: #232a31;
+        --cascr-page: #0d1015;
     }
 }
 
@@ -1396,4 +1397,686 @@
 .cascr-dash__head:focus,
 [id^="cascr-"][tabindex="-1"]:focus {
     outline: none;
+}
+
+/* ==========================================================================
+   Icons, scan view, prompt card and area cards
+   ========================================================================== */
+
+.cascr-icon {
+    flex: none;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Area icons sit on the text colour, so the tile inverts with dark mode. */
+.cascr-header__logo,
+.cascr-cat__icon,
+.cascr-scan__area-icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cascr-bg);
+    background: var(--cascr-text);
+}
+
+.cascr-header__logo {
+    width: 48px;
+    height: 48px;
+}
+
+.cascr-header {
+    flex-wrap: wrap;
+}
+
+.cascr-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cascr-space-1);
+    margin-left: auto;
+}
+
+.cascr-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--cascr-space-3);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cascr-text-soft);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.cascr-nav__link:hover,
+.cascr-nav__link:focus {
+    color: var(--cascr-primary);
+    border-bottom-color: var(--cascr-primary);
+}
+
+/* Status colours for icon tiles, shared by tasks and the scan view. */
+.cascr-tile--fail,
+.cascr-scan__tile.is-fail,
+.cascr-scan__item-icon.is-fail { color: var(--cascr-fail); background: var(--cascr-fail-bg); }
+.cascr-tile--warn,
+.cascr-scan__tile.is-warn,
+.cascr-scan__item-icon.is-warn { color: var(--cascr-warn); background: var(--cascr-warn-bg); }
+.cascr-tile--pass,
+.cascr-scan__tile.is-pass,
+.cascr-scan__item-icon.is-pass { color: var(--cascr-pass); background: var(--cascr-pass-bg); }
+.cascr-tile--inconclusive,
+.cascr-scan__tile.is-inconclusive,
+.cascr-scan__item-icon.is-inconclusive { color: var(--cascr-unknown); background: var(--cascr-unknown-bg); }
+
+/*
+ * Labels as pills, the one rounded shape besides the grade disc. The status
+ * is filled, the severity only outlined, so the two never read as one.
+ */
+.cascr-status,
+.cascr-badge {
+    padding: 2px 10px;
+    border-radius: 999px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 12px;
+}
+
+.cascr-status {
+    border-color: transparent;
+}
+
+.cascr-badge {
+    background: transparent;
+}
+
+/* --- Head: grade and prompt side by side ---------------------------------- */
+
+.cascr-dash__top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cascr-space-4);
+    align-items: stretch;
+}
+
+.cascr-dash__top > .cascr-score__card--dash {
+    flex: 3 1 520px;
+    border-top-width: 1px;
+    border-top-color: var(--cascr-border);
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+        "grade meta"
+        "grade actions"
+        "goals goals";
+}
+
+.cascr-dash__top .cascr-dash__actions {
+    max-width: 44ch;
+}
+
+.cascr-dash__top .cascr-launch__button.button-hero {
+    width: auto;
+}
+
+.cascr-score__card--dash .cascr-score__grade {
+    justify-content: center;
+    width: 112px;
+    height: 112px;
+    min-width: 0;
+    border-radius: 50%;
+    color: var(--cascr-unknown);
+    background: var(--cascr-unknown-bg);
+}
+
+.cascr-score__card--a .cascr-score__grade,
+.cascr-score__card--b .cascr-score__grade { background: var(--cascr-pass-bg); }
+.cascr-score__card--c .cascr-score__grade { background: var(--cascr-warn-bg); }
+.cascr-score__card--d .cascr-score__grade,
+.cascr-score__card--f .cascr-score__grade { background: var(--cascr-fail-bg); }
+
+.cascr-score__card--dash .cascr-score__letter {
+    font-size: 52px;
+}
+
+.cascr-prompt {
+    flex: 2 1 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--cascr-space-3);
+    padding: var(--cascr-space-5);
+    background: var(--cascr-bg);
+    border: 1px solid var(--cascr-primary);
+}
+
+.cascr-prompt__head {
+    display: flex;
+    align-items: center;
+    gap: var(--cascr-space-3);
+}
+
+.cascr-prompt__icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: #ffffff;
+    background: var(--cascr-primary);
+}
+
+.cascr-prompt__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--cascr-text);
+}
+
+.cascr-prompt__intro {
+    margin: 0;
+    color: var(--cascr-text-soft);
+}
+
+.cascr-prompt .cascr-prompt__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cascr-space-2);
+    min-height: 44px;
+    padding: 0 var(--cascr-space-4);
+}
+
+.cascr-prompt__details {
+    align-self: stretch;
+}
+
+.cascr-prompt__summary {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cascr-primary);
+    cursor: pointer;
+}
+
+.cascr-prompt__text {
+    width: 100%;
+    margin-top: var(--cascr-space-2);
+    font-family: var(--cascr-mono);
+    font-size: 12px;
+    color: var(--cascr-text);
+    background: var(--cascr-bg-soft);
+}
+
+/* --- Tasks with their icon ------------------------------------------------- */
+
+.cascr-task {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: var(--cascr-space-4);
+    padding-left: 52px;
+}
+
+.cascr-task > * {
+    grid-column: 2;
+}
+
+/* The icon carries the colour now, the number only the order. */
+.cascr-task::before,
+.cascr-task--critical::before,
+.cascr-task--high::before,
+.cascr-task--medium::before {
+    color: var(--cascr-text-faint);
+    background: transparent;
+    font-size: 14px;
+}
+
+.cascr-task > .cascr-task__icon {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+}
+
+/* --- Areas as cards -------------------------------------------------------- */
+
+.cascr-cats__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--cascr-space-3);
+}
+
+.cascr-cat {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--cascr-space-3);
+    padding: var(--cascr-space-4);
+    background: var(--cascr-bg);
+    border: 1px solid var(--cascr-border);
+}
+
+.cascr-cat__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cascr-space-2);
+}
+
+.cascr-cat__icon {
+    width: 40px;
+    height: 40px;
+}
+
+.cascr-cat__label {
+    flex: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cascr-text);
+}
+
+.cascr-cat__track {
+    flex: none;
+    height: 4px;
+}
+
+/* --- Icons in the full list and the documentation ------------------------- */
+
+.cascr-result__icon,
+.cascr-doc__icon {
+    color: var(--cascr-text-soft);
+}
+
+.cascr-docs__group-title {
+    display: flex;
+    align-items: center;
+    gap: var(--cascr-space-2);
+}
+
+/* --- Scan view ------------------------------------------------------------- */
+
+.cascr-scan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cascr-space-3);
+    margin-bottom: var(--cascr-space-3);
+}
+
+.cascr-scan__areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--cascr-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cascr-scan__area {
+    display: flex;
+    align-items: center;
+    gap: var(--cascr-space-2);
+    padding: var(--cascr-space-2) var(--cascr-space-3);
+    background: var(--cascr-bg);
+    border: 1px solid var(--cascr-border);
+}
+
+.cascr-scan__area[hidden] {
+    display: none;
+}
+
+.cascr-scan__area-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--cascr-text-faint);
+    background: var(--cascr-bg-soft);
+}
+
+.cascr-scan__area.is-active {
+    border-color: var(--cascr-primary);
+}
+
+.cascr-scan__area.is-active .cascr-scan__area-icon {
+    color: #ffffff;
+    background: var(--cascr-primary);
+}
+
+.cascr-scan__area.is-done .cascr-scan__area-icon {
+    color: var(--cascr-bg);
+    background: var(--cascr-text);
+}
+
+.cascr-scan__area-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.cascr-scan__area-label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--cascr-text);
+}
+
+.cascr-scan__area-state {
+    font-size: 11px;
+    color: var(--cascr-text-soft);
+}
+
+.cascr-scan__body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cascr-space-3);
+}
+
+.cascr-scan__stage {
+    flex: 5 1 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cascr-space-2);
+    min-height: 240px;
+    padding: var(--cascr-space-5);
+    text-align: center;
+    background: var(--cascr-bg);
+    border: 1px solid var(--cascr-border);
+}
+
+.cascr-scan__disc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 112px;
+    height: 112px;
+    margin-bottom: var(--cascr-space-2);
+    color: #ffffff;
+    background: var(--cascr-primary);
+    border-radius: 50%;
+    animation: cascr-scan-in 0.22s ease-out both, cascr-scan-pulse 1.1s ease-out infinite;
+}
+
+.cascr-scan__area-name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cascr-text-soft);
+}
+
+.cascr-scan__test {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--cascr-text);
+}
+
+.cascr-scan__feed {
+    flex: 4 1 260px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--cascr-bg);
+    border: 1px solid var(--cascr-border);
+}
+
+.cascr-scan__item {
+    display: flex;
+    align-items: center;
+    gap: var(--cascr-space-3);
+    padding: var(--cascr-space-2) var(--cascr-space-3);
+    border-bottom: 1px solid var(--cascr-border-soft);
+    animation: cascr-scan-in 0.22s ease-out both;
+}
+
+.cascr-scan__item-icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+.cascr-scan__item-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--cascr-text);
+}
+
+.cascr-scan__strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+    gap: 4px;
+}
+
+.cascr-scan__tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    color: var(--cascr-text-faint);
+    background: var(--cascr-bg-soft);
+    opacity: 0.5;
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.cascr-scan__tile[class*="is-"] {
+    opacity: 1;
+}
+
+/* Starts visible: with three checks at a time the next one often lands mid-animation. */
+@keyframes cascr-scan-in {
+    from { opacity: 0.55; transform: scale(0.92); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes cascr-scan-pulse {
+    from { box-shadow: 0 0 0 0 rgba(0, 115, 170, 0.35); }
+    to { box-shadow: 0 0 0 18px rgba(0, 115, 170, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cascr-scan__disc,
+    .cascr-scan__item {
+        animation: none;
+    }
+}
+
+@media (max-width: 782px) {
+    .cascr-nav {
+        margin-left: 0;
+    }
+
+    .cascr-dash__top > .cascr-score__card--dash {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "grade"
+            "meta"
+            "actions"
+            "goals";
+    }
+
+    .cascr-task {
+        padding-left: var(--cascr-space-4);
+        grid-template-columns: 36px minmax(0, 1fr);
+    }
+
+    .cascr-task::before {
+        display: none;
+    }
+
+    .cascr-task > .cascr-task__icon {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* --- Run: scroll target and the fade around the reload -------------------- */
+
+.cascr-progress {
+    scroll-margin-top: 48px;
+}
+
+.cascr-scan__disc.is-done {
+    background: var(--cascr-pass);
+    animation: cascr-scan-in 0.3s ease-out both;
+}
+
+#cascr-app.is-leaving {
+    opacity: 0;
+    transition: opacity 0.3s ease-in;
+}
+
+#cascr-app.is-arriving {
+    animation: cascr-arrive 0.45s ease-out both;
+}
+
+@keyframes cascr-arrive {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Small icon tiles in the open and resolved lists. */
+.cascr-list__icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+}
+
+/* Smooth jumps for the section links, only on this page. */
+@media (prefers-reduced-motion: no-preference) {
+    html:has(#cascr-app) {
+        scroll-behavior: smooth;
+    }
+}
+
+/* One column for the names, so the summaries line up from row to row. */
+.cascr-openlist__label {
+    flex: 0 0 240px;
+}
+
+/* --- Warm-up before the first check and the grade at the end -------------- */
+
+.cascr-scan__disc.is-warming {
+    position: relative;
+    background: var(--cascr-text);
+    color: var(--cascr-bg);
+    animation: cascr-scan-in 0.3s ease-out both;
+}
+
+.cascr-scan__disc.is-warming::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 3px solid transparent;
+    border-top-color: var(--cascr-primary);
+    border-right-color: var(--cascr-primary);
+    border-radius: 50%;
+    animation: cascr-spin 0.9s linear infinite;
+}
+
+@keyframes cascr-spin {
+    to { transform: rotate(360deg); }
+}
+
+.cascr-scan__warmup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cascr-space-2);
+    margin: var(--cascr-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.cascr-scan__warmup[hidden] {
+    display: none;
+}
+
+.cascr-scan__warm {
+    display: flex;
+    align-items: center;
+    gap: var(--cascr-space-2);
+    font-size: 14px;
+    color: var(--cascr-text-soft);
+    animation: cascr-scan-in 0.3s ease-out both;
+}
+
+.cascr-scan__warm .cascr-icon {
+    color: var(--cascr-border);
+    transition: color 0.2s;
+}
+
+.cascr-scan__warm.is-done {
+    color: var(--cascr-text);
+}
+
+.cascr-scan__warm.is-done .cascr-icon {
+    color: var(--cascr-pass);
+}
+
+.cascr-scan__disc.is-grade {
+    width: 132px;
+    height: 132px;
+    animation: cascr-grade-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+.cascr-scan__disc.is-grade.is-pass { color: var(--cascr-pass); background: var(--cascr-pass-bg); }
+.cascr-scan__disc.is-grade.is-warn { color: var(--cascr-warn); background: var(--cascr-warn-bg); }
+.cascr-scan__disc.is-grade.is-fail { color: var(--cascr-fail); background: var(--cascr-fail-bg); }
+
+.cascr-scan__letter {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+@keyframes cascr-grade-in {
+    0% { opacity: 0; transform: scale(0.6); }
+    100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cascr-scan__disc.is-warming::after {
+        animation: none;
+    }
+}
+
+/* --- The header stays in reach while the report scrolls ------------------- */
+
+.cascr-header {
+    position: sticky;
+    top: var(--wp-admin--admin-bar--height, 32px);
+    z-index: 20;
+    padding: var(--cascr-space-3) 0;
+    background: var(--cascr-page, #f0f0f1);
+    border-bottom: 1px solid var(--cascr-border);
+}
+
+/* Every jump target lands below the admin bar and the header. */
+.cascr [id^="cascr-"],
+.cascr-progress {
+    scroll-margin-top: 140px;
+}
+
+/* Below 600 pixels the admin bar scrolls away, so the header goes to the top. */
+@media (max-width: 600px) {
+    .cascr-header {
+        top: 0;
+    }
+}
+
+.cascr-dash__top > .cascr-score__card--dash {
+    align-content: start;
 }

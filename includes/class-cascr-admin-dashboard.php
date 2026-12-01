@@ -42,10 +42,10 @@ class CASCR_Admin_Dashboard {
 		self::render_curve();
 		self::render_recheck( $run );
 		self::render_tasks( $summary['priorities'], $next );
+		self::render_categories( $summary['categories'] );
 		self::render_open( $run, $summary['priorities'] );
 		self::render_archive( $run );
 		self::render_milestones();
-		self::render_categories( $summary['categories'] );
 
 		CASCR_Admin::render_results( $run );
 		CASCR_Admin::render_export();
@@ -62,6 +62,7 @@ class CASCR_Admin_Dashboard {
 		$grade = $summary['grade'];
 		?>
 		<section class="cascr-dash__head" id="cascr-summary" tabindex="-1" aria-label="<?php esc_attr_e( 'Result of the latest run', 'security-check-report' ); ?>">
+			<div class="cascr-dash__top">
 			<div class="cascr-score__card cascr-score__card--dash cascr-score__card--<?php echo esc_attr( strtolower( $grade ) ); ?>">
 				<div class="cascr-score__grade">
 					<span class="cascr-score__letter"><?php echo esc_html( $grade ); ?></span>
@@ -96,10 +97,47 @@ class CASCR_Admin_Dashboard {
 				<?php self::render_goals( $run, $next ); ?>
 			</div>
 
+			<?php self::render_prompt( $run ); ?>
+			</div>
+
 			<?php CASCR_Admin::render_progress(); ?>
 
 			<p class="cascr-score__verdict"><?php echo esc_html( $summary['verdict'] ); ?></p>
 		</section>
+		<?php
+	}
+
+	/**
+	 * The findings as a prompt for an AI coding assistant, one click to copy.
+	 *
+	 * Rendered with the page: every action that changes the run reloads it,
+	 * so the prompt never lags behind the grade above it.
+	 *
+	 * @param array $run The stored run.
+	 */
+	private static function render_prompt( $run ) {
+		$prompt = CASCR_Prompt::build( $run );
+
+		if ( '' === $prompt ) {
+			return;
+		}
+		?>
+		<div class="cascr-prompt" id="cascr-prompt">
+			<div class="cascr-prompt__head">
+				<span class="cascr-prompt__icon"><?php CASCR_Icons::render( 'prompt', 26 ); ?></span>
+				<h2 class="cascr-prompt__title"><?php esc_html_e( 'Built your site with an AI assistant?', 'security-check-report' ); ?></h2>
+			</div>
+			<p class="cascr-prompt__intro"><?php esc_html_e( 'Copy this prompt into Claude Code, Codex, Cursor or whichever tool you use for vibe coding. It lists every open finding with its fix, the most important first. User names are left out.', 'security-check-report' ); ?></p>
+			<button type="button" class="button button-primary cascr-prompt__copy" data-cascr-prompt="cascr-prompt-text">
+				<?php CASCR_Icons::render( 'copy', 18 ); ?>
+				<?php esc_html_e( 'Copy prompt', 'security-check-report' ); ?>
+			</button>
+			<details class="cascr-prompt__details">
+				<summary class="cascr-prompt__summary"><?php esc_html_e( 'Show prompt', 'security-check-report' ); ?></summary>
+				<label class="screen-reader-text" for="cascr-prompt-text"><?php esc_html_e( 'Prompt for your AI coding assistant', 'security-check-report' ); ?></label>
+				<textarea class="cascr-prompt__text" id="cascr-prompt-text" rows="14" readonly><?php echo esc_textarea( $prompt ); ?></textarea>
+			</details>
+		</div>
 		<?php
 	}
 
@@ -518,6 +556,7 @@ class CASCR_Admin_Dashboard {
 	private static function render_task( $task, $lifts = false ) {
 		?>
 		<li class="cascr-task cascr-task--<?php echo esc_attr( $task['severity'] ); ?>" data-cascr-task="<?php echo esc_attr( $task['id'] ); ?>">
+			<span class="cascr-task__icon cascr-tile--<?php echo esc_attr( $task['status'] ); ?>"><?php CASCR_Icons::render( $task['id'], 24 ); ?></span>
 			<div class="cascr-task__head">
 				<span class="cascr-task__label" id="cascr-task-label-<?php echo esc_attr( $task['id'] ); ?>"><?php echo esc_html( $task['label'] ); ?></span>
 				<?php // Status next to severity: a critical check can be an open question, not a proven failure. ?>
@@ -602,6 +641,7 @@ class CASCR_Admin_Dashboard {
 				<?php foreach ( $open as $id => $test ) : ?>
 					<?php $definition = CASCR_Registry::get( $id ); ?>
 					<li class="cascr-openlist__item">
+						<span class="cascr-list__icon cascr-tile--<?php echo esc_attr( $test['status'] ); ?>"><?php CASCR_Icons::render( $id, 16 ); ?></span>
 						<span class="cascr-status cascr-status--<?php echo esc_attr( $test['status'] ); ?>">
 							<?php echo esc_html( CASCR_Admin::status_label( $test['status'] ) ); ?>
 						</span>
@@ -675,6 +715,7 @@ class CASCR_Admin_Dashboard {
 				<?php foreach ( $entries as $id => $entry ) : ?>
 					<?php $test = CASCR_Registry::get( $id ); ?>
 					<li class="cascr-archive__item">
+						<span class="cascr-list__icon cascr-tile--pass"><?php CASCR_Icons::render( $id, 16 ); ?></span>
 						<span class="cascr-archive__label"><?php echo esc_html( $test ? $test['label'] : $id ); ?></span>
 						<?php if ( $entry['recheck'] ) : ?>
 							<span class="cascr-archive__mark"><?php esc_html_e( 'after a re-check', 'security-check-report' ); ?></span>
@@ -776,8 +817,23 @@ class CASCR_Admin_Dashboard {
 					$total  = array_sum( $counts );
 					$passed = (int) $counts['pass'];
 					$share  = $total > 0 ? round( $passed / $total * 100 ) : 0;
+					$open   = (int) $counts['fail'] + (int) $counts['warn'];
+					$tone   = $open > 0 ? ( (int) $counts['fail'] > 0 ? 'fail' : 'warn' ) : 'pass';
 					?>
 					<li class="cascr-cat">
+						<span class="cascr-cat__head">
+							<span class="cascr-cat__icon"><?php CASCR_Icons::render( 'category:' . $category, 22 ); ?></span>
+							<span class="cascr-status cascr-status--<?php echo esc_attr( $tone ); ?>">
+								<?php
+								echo esc_html(
+									$open > 0
+										/* translators: %d: number of open findings in an area. */
+										? sprintf( _n( '%d open', '%d open', $open, 'security-check-report' ), $open )
+										: __( 'All good', 'security-check-report' )
+								);
+								?>
+							</span>
+						</span>
 						<span class="cascr-cat__label"><?php echo esc_html( $label ); ?></span>
 						<span class="cascr-cat__track">
 							<span class="cascr-cat__fill" style="width:<?php echo esc_attr( (string) $share ); ?>%"></span>
