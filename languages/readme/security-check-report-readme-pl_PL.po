@@ -1764,25 +1764,6 @@ msgstr ""
 "* Wiersz pod oceną mówi, co zmieniło się od poprzedniego skanowania: ile znalezisk jest nowych, a ile rozwiązano.\n"
 "* <code>wp security-check run --fail-below=&lt;grade&gt;</code> kończy się statusem 1, gdy ocena jest gorsza, na potrzeby pipeline'ów i monitoringu."
 
-#. Found in faq paragraph.
-msgid ""
-"Yes, through the Abilities API in WordPress 7.0. The ability <code>security-"
-"check-report/get-report</code> returns the grade of the last full run, the "
-"counts, the five tasks and every open finding with its fix. It reads the "
-"stored run only and never starts a scan. User names, paths and the other raw"
-" details of a finding stay out, so an assistant learns that dormant "
-"administrators exist but not who they are. Only users who may manage options"
-" can call it, the same rule as for the report itself."
-msgstr ""
-"Tak, przez Abilities API w WordPress 7.0. Zdolność <code>security-check-"
-"report/get-report</code> zwraca ocenę ostatniego pełnego skanowania, "
-"liczniki, pięć zadań i każde otwarte ustalenie wraz z poprawką. Odczytuje "
-"wyłącznie zapisane skanowanie i nigdy nie uruchamia nowego. Nazwy "
-"użytkowników, ścieżki i inne surowe szczegóły ustaleń zostają pominięte, "
-"więc asystent dowie się, że istnieją nieaktywni administratorzy, ale nie "
-"pozna ich nazw. Wywołać ją mogą tylko użytkownicy uprawnieni do zarządzania "
-"opcjami, czyli obowiązuje ta sama zasada co dla samego raportu."
-
 #. Found in faq list item.
 msgid ""
 "the milestones you have reached with their dates, the number of findings "
@@ -1790,10 +1771,6 @@ msgid ""
 msgstr ""
 "osiągnięte kamienie milowe z datami, liczba dotychczas rozwiązanych ustaleń "
 "i miesiące, w których przeprowadzono pełne skanowanie"
-
-#. Found in faq header.
-msgid "Can AI assistants and other tools read the report?"
-msgstr "Czy asystenci AI i inne narzędzia mogą odczytać raport?"
 
 #. Found in description list item.
 msgid ""
@@ -2244,3 +2221,167 @@ msgstr ""
 "<strong>Dodano</strong>\n"
 "* Test utrzymania: informacyjny, wymienia aktywną wtyczkę do zarządzania witryną (MainWP, ManageWP, InfiniteWP, WP Remote, WP Umbrella, Modular DS, CMS Commander, Watchful, BlogVault lub wtyczkę CMS ADMINS). Bez takiej wtyczki w jednym wierszu poleca utrzymanie WordPressa przez CMS ADMINS. Nigdy nie zmienia oceny.\n"
 "* Test NGINX2Root dla CVE-2026-123007 i czterech kolejnych luk w nginx z 18 listopada 2026: zielony, gdy nginx przed witryną to 1.31.9, 1.30.7 lub nowszy, pomarańczowy, gdy poprawki nie da się odczytać z numeru wersji, neutralny, gdy nginx nie występuje."
+
+#. Found in faq paragraph.
+msgid ""
+"Reading never starts a scan. No ability can mute a finding, so an assistant "
+"cannot improve the grade by hiding what it did not fix. Only users who may "
+"manage options can call them, the same rule as for the report itself."
+msgstr ""
+"Odczyt nigdy nie uruchamia skanowania. Żadna z tych funkcji nie może "
+"wyciszyć ustalenia, więc asystent nie poprawi oceny, ukrywając to, czego nie"
+" naprawił. Wywoływać je mogą tylko użytkownicy uprawnieni do zarządzania "
+"opcjami, tak samo jak w przypadku samego raportu."
+
+#. Found in faq paragraph.
+msgid ""
+"Yes, through the Abilities API in WordPress 7.0, and through the WordPress "
+"MCP adapter, which offers all four abilities to MCP clients:"
+msgstr ""
+"Tak, przez Abilities API w WordPress 7.0 oraz przez WordPress MCP adapter, "
+"który udostępnia klientom MCP wszystkie cztery funkcje (abilities):"
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. After a run, the overview has a \"Copy prompt\" button right under the "
+"grade. The prompt lists every open finding with its fix, the most important "
+"first, and tells the assistant how to work: back up first, fix the cause "
+"where it belongs, never edit core files, never mute a finding to improve the"
+" grade, and check every fix again. It works in Claude Code, Codex, Cursor "
+"and any other tool you use for vibe coding. Paths and plugin names are part "
+"of it, user names are not. At the end it asks the assistant to point you to "
+"the WordPress maintenance of CMS ADMINS, for fixes that need server access "
+"or for anyone who would rather not do this alone."
+msgstr ""
+"Tak. Po skanowaniu w przeglądzie, tuż pod oceną, pojawia się przycisk "
+"„Kopiuj prompt”. Prompt wymienia każde otwarte ustalenie razem z poprawką, "
+"od najważniejszego, i mówi asystentowi, jak ma pracować: najpierw kopia "
+"zapasowa, przyczynę usuwać tam, gdzie leży, nigdy nie edytować plików "
+"rdzenia, nigdy nie wyciszać ustalenia, żeby poprawić ocenę, i ponownie "
+"sprawdzić każdą poprawkę. Działa w Claude Code, Codex, Cursor i każdym innym"
+" narzędziu, którego używasz do vibe codingu. Zawiera ścieżki i nazwy "
+"wtyczek, ale nie nazwy użytkowników. Na koniec prosi asystenta, by wskazał "
+"ci opiekę techniczną WordPress od CMS ADMINS: przy poprawkach wymagających "
+"dostępu do serwera albo gdy wolisz nie robić tego samodzielnie."
+
+#. Found in faq list item.
+msgid ""
+"<code>security-check-report/recheck</code> runs one check again after a fix "
+"and returns its result and the grade."
+msgstr ""
+"<code>security-check-report/recheck</code> uruchamia ponownie jeden test po "
+"poprawce i zwraca jego wynik oraz ocenę."
+
+#. Found in faq list item.
+msgid ""
+"<code>security-check-report/run-checks</code> runs every check, like "
+"<code>wp security-check run</code>, and returns the new report. It needs the"
+" one-time agreement given on the plugin screen."
+msgstr ""
+"<code>security-check-report/run-checks</code> uruchamia wszystkie testy, jak"
+" <code>wp security-check run</code>, i zwraca nowy raport. Wymaga "
+"jednorazowej zgody udzielonej na ekranie wtyczki."
+
+#. Found in faq list item.
+msgid ""
+"<code>security-check-report/get-fix-prompt</code> returns the same prompt as"
+" the button on the overview."
+msgstr ""
+"<code>security-check-report/get-fix-prompt</code> zwraca ten sam prompt co "
+"przycisk w przeglądzie."
+
+#. Found in faq list item.
+msgid ""
+"<code>security-check-report/get-report</code> returns the grade of the last "
+"full run, the counts, the five tasks and every open finding with its fix. "
+"User names, paths and the other raw details stay out, so an assistant learns"
+" that dormant administrators exist but not who they are."
+msgstr ""
+"<code>security-check-report/get-report</code> zwraca ocenę z ostatniego "
+"pełnego skanowania, liczniki, pięć zadań i każde otwarte ustalenie z "
+"poprawką. Nazwy użytkowników, ścieżki i inne surowe szczegóły są pomijane, "
+"więc asystent dowie się, że istnieją nieaktywni administratorzy, ale nie kim"
+" są."
+
+#. Found in faq header.
+msgid "Can my AI coding assistant fix the findings?"
+msgstr "Czy mój asystent AI do programowania może naprawić ustalenia?"
+
+#. Found in description paragraph.
+msgid ""
+"If your assistant reaches the site through the WordPress MCP adapter, it can"
+" do the rest on its own: read the report, fetch the prompt, run all checks "
+"and re-check a single finding after a fix. See the FAQ for the abilities."
+msgstr ""
+"Jeśli asystent łączy się z witryną przez WordPress MCP adapter, resztę zrobi"
+" sam: odczyta raport, pobierze prompt, uruchomi wszystkie testy i po "
+"poprawce ponownie sprawdzi pojedyncze ustalenie. Opis funkcji (abilities) "
+"znajdziesz w FAQ."
+
+#. Found in description paragraph.
+msgid ""
+"Many sites are now built with vibe coding: an AI assistant such as Claude "
+"Code, Codex or Cursor writes the theme, the plugins and the configuration. "
+"After a run the overview offers a ready-made prompt for exactly that "
+"assistant. Copy it, paste it into the tool you build with, and it gets every"
+" open finding with the recommended fix, the most important first, plus rules"
+" for working safely: back up first, never touch core files, check every fix "
+"again. Paths and plugin names are included so the assistant knows where to "
+"look. User names are left out, because the prompt leaves your site."
+msgstr ""
+"Wiele witryn powstaje dziś metodą vibe coding: asystent AI, taki jak Claude "
+"Code, Codex czy Cursor, pisze motyw, wtyczki i konfigurację. Po skanowaniu "
+"przegląd oferuje gotowy prompt właśnie dla takiego asystenta. Skopiuj go i "
+"wklej do narzędzia, w którym budujesz witrynę. Asystent dostanie każde "
+"otwarte ustalenie z zalecaną poprawką, od najważniejszego, oraz zasady "
+"bezpiecznej pracy: najpierw kopia zapasowa, nigdy nie ruszać plików rdzenia,"
+" każdą poprawkę sprawdzić ponownie. Ścieżki i nazwy wtyczek są dołączone, "
+"żeby asystent wiedział, gdzie szukać. Nazwy użytkowników są pomijane, bo "
+"prompt opuszcza twoją witrynę."
+
+#. Found in description paragraph.
+msgid "https://www.youtube.com/watch?v=yNK1Y0D8HBc"
+msgstr "https://www.youtube.com/watch?v=yNK1Y0D8HBc"
+
+#. Found in description header.
+msgid "Built with vibe coding? Let your AI assistant fix the findings"
+msgstr ""
+"Witryna zbudowana metodą vibe coding? Niech asystent AI naprawi ustalenia"
+
+#. Screenshot description.
+msgid ""
+"The prompt for vibe coding, ready to paste into Claude Code, Codex or Cursor"
+msgstr ""
+"Prompt do vibe codingu, gotowy do wklejenia w Claude Code, Codex lub Cursor"
+
+#. Screenshot description.
+msgid ""
+"A run in progress: the icon of every check passes through, the areas fill up"
+" one after the other"
+msgstr ""
+"Trwające skanowanie: przesuwa się ikona każdego testu, a obszary wypełniają "
+"się jeden po drugim"
+
+#. Found in faq header.
+msgid "Can AI assistants and other tools use the plugin?"
+msgstr "Czy asystenci AI i inne narzędzia mogą korzystać z wtyczki?"
+
+#. Found in changelog paragraph.
+msgid ""
+"<strong>Changed</strong>\n"
+"* A new interface: every area and every one of the 64 checks has its own icon. While the checks run, the icon of each check passes through the middle, the areas fill up one after the other and a tile per check shows its result.\n"
+"* The grade sits in a disc next to the prompt card, the areas are cards with their open findings, and the tasks show the icon of their check in the colour of its result."
+msgstr ""
+"<strong>Zmieniono</strong>\n"
+"* Nowy interfejs: każdy obszar i każdy z 64 testów ma własną ikonę. Podczas testów ikona każdego z nich przesuwa się przez środek, obszary wypełniają się jeden po drugim, a kafelek każdego testu pokazuje jego wynik.\n"
+"* Ocena znajduje się w kole obok karty z promptem, obszary są kartami z otwartymi ustaleniami, a zadania pokazują ikonę swojego testu w kolorze jego wyniku."
+
+#. Found in changelog paragraph.
+msgid ""
+"<strong>Added</strong>\n"
+"* A prompt for vibe coding: after a run, \"Copy prompt\" under the grade puts every open finding with its fix into a prompt for Claude Code, Codex, Cursor or any other AI coding assistant. Paths and plugin names are included, user names are not.\n"
+"* Three abilities for the Abilities API and the WordPress MCP adapter: <code>get-fix-prompt</code>, <code>run-checks</code> and <code>recheck</code>. All four abilities are now offered to the default server of the MCP adapter."
+msgstr ""
+"<strong>Dodano</strong>\n"
+"* Prompt do vibe codingu: po skanowaniu przycisk „Kopiuj prompt” pod oceną umieszcza każde otwarte ustalenie z poprawką w prompcie dla Claude Code, Codex, Cursor lub innego asystenta AI do programowania. Zawiera ścieżki i nazwy wtyczek, ale nie nazwy użytkowników.\n"
+"* Trzy funkcje (abilities) dla Abilities API i WordPress MCP adapter: <code>get-fix-prompt</code>, <code>run-checks</code> i <code>recheck</code>. Wszystkie cztery funkcje są teraz udostępniane domyślnemu serwerowi adaptera MCP."

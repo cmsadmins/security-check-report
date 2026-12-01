@@ -19,6 +19,101 @@ msgstr ""
 
 #. Found in faq paragraph.
 msgid ""
+"Reading never starts a scan. No ability can mute a finding, so an assistant "
+"cannot improve the grade by hiding what it did not fix. Only users who may "
+"manage options can call them, the same rule as for the report itself."
+msgstr ""
+
+#. Found in faq paragraph.
+msgid ""
+"Yes, through the Abilities API in WordPress 7.0, and through the WordPress "
+"MCP adapter, which offers all four abilities to MCP clients:"
+msgstr ""
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. After a run, the overview has a \"Copy prompt\" button right under the "
+"grade. The prompt lists every open finding with its fix, the most important "
+"first, and tells the assistant how to work: back up first, fix the cause "
+"where it belongs, never edit core files, never mute a finding to improve the"
+" grade, and check every fix again. It works in Claude Code, Codex, Cursor "
+"and any other tool you use for vibe coding. Paths and plugin names are part "
+"of it, user names are not. At the end it asks the assistant to point you to "
+"the WordPress maintenance of CMS ADMINS, for fixes that need server access "
+"or for anyone who would rather not do this alone."
+msgstr ""
+
+#. Found in faq list item.
+msgid ""
+"<code>security-check-report/recheck</code> runs one check again after a fix "
+"and returns its result and the grade."
+msgstr ""
+
+#. Found in faq list item.
+msgid ""
+"<code>security-check-report/run-checks</code> runs every check, like "
+"<code>wp security-check run</code>, and returns the new report. It needs the"
+" one-time agreement given on the plugin screen."
+msgstr ""
+
+#. Found in faq list item.
+msgid ""
+"<code>security-check-report/get-fix-prompt</code> returns the same prompt as"
+" the button on the overview."
+msgstr ""
+
+#. Found in faq list item.
+msgid ""
+"<code>security-check-report/get-report</code> returns the grade of the last "
+"full run, the counts, the five tasks and every open finding with its fix. "
+"User names, paths and the other raw details stay out, so an assistant learns"
+" that dormant administrators exist but not who they are."
+msgstr ""
+
+#. Found in faq header.
+msgid "Can my AI coding assistant fix the findings?"
+msgstr ""
+
+#. Found in description paragraph.
+msgid ""
+"If your assistant reaches the site through the WordPress MCP adapter, it can"
+" do the rest on its own: read the report, fetch the prompt, run all checks "
+"and re-check a single finding after a fix. See the FAQ for the abilities."
+msgstr ""
+
+#. Found in description paragraph.
+msgid ""
+"Many sites are now built with vibe coding: an AI assistant such as Claude "
+"Code, Codex or Cursor writes the theme, the plugins and the configuration. "
+"After a run the overview offers a ready-made prompt for exactly that "
+"assistant. Copy it, paste it into the tool you build with, and it gets every"
+" open finding with the recommended fix, the most important first, plus rules"
+" for working safely: back up first, never touch core files, check every fix "
+"again. Paths and plugin names are included so the assistant knows where to "
+"look. User names are left out, because the prompt leaves your site."
+msgstr ""
+
+#. Found in description paragraph.
+msgid "https://www.youtube.com/watch?v=yNK1Y0D8HBc"
+msgstr ""
+
+#. Found in description header.
+msgid "Built with vibe coding? Let your AI assistant fix the findings"
+msgstr ""
+
+#. Screenshot description.
+msgid ""
+"The prompt for vibe coding, ready to paste into Claude Code, Codex or Cursor"
+msgstr ""
+
+#. Screenshot description.
+msgid ""
+"A run in progress: the icon of every check passes through, the areas fill up"
+" one after the other"
+msgstr ""
+
+#. Found in faq paragraph.
+msgid ""
 "After an update, restart nginx rather than reloading it, because a reload "
 "keeps the old binary running. Status per distribution: <a "
 "href=\"https://www.cms-admins.de/news/nginx2root-nginx-"
@@ -180,17 +275,6 @@ msgstr ""
 msgid "PHP2Shell and the PHP security release of 19 November 2026"
 msgstr ""
 
-#. Found in faq paragraph.
-msgid ""
-"Yes, through the Abilities API in WordPress 7.0. The ability <code>security-"
-"check-report/get-report</code> returns the grade of the last full run, the "
-"counts, the five tasks and every open finding with its fix. It reads the "
-"stored run only and never starts a scan. User names, paths and the other raw"
-" details of a finding stay out, so an assistant learns that dormant "
-"administrators exist but not who they are. Only users who may manage options"
-" can call it, the same rule as for the report itself."
-msgstr ""
-
 #. Found in faq list item.
 msgid ""
 "the milestones you have reached with their dates, the number of findings "
@@ -198,7 +282,7 @@ msgid ""
 msgstr ""
 
 #. Found in faq header.
-msgid "Can AI assistants and other tools read the report?"
+msgid "Can AI assistants and other tools use the plugin?"
 msgstr ""
 
 #. Found in description list item.
@@ -936,6 +1020,20 @@ msgstr ""
 msgid ""
 "All checks, grouped by area and filterable by outcome, with one finding "
 "expanded"
+msgstr ""
+
+#. Found in changelog paragraph.
+msgid ""
+"<strong>Changed</strong>\n"
+"* A new interface: every area and every one of the 64 checks has its own icon. While the checks run, the icon of each check passes through the middle, the areas fill up one after the other and a tile per check shows its result.\n"
+"* The grade sits in a disc next to the prompt card, the areas are cards with their open findings, and the tasks show the icon of their check in the colour of its result."
+msgstr ""
+
+#. Found in changelog paragraph.
+msgid ""
+"<strong>Added</strong>\n"
+"* A prompt for vibe coding: after a run, \"Copy prompt\" under the grade puts every open finding with its fix into a prompt for Claude Code, Codex, Cursor or any other AI coding assistant. Paths and plugin names are included, user names are not.\n"
+"* Three abilities for the Abilities API and the WordPress MCP adapter: <code>get-fix-prompt</code>, <code>run-checks</code> and <code>recheck</code>. All four abilities are now offered to the default server of the MCP adapter."
 msgstr ""
 
 #. Found in changelog paragraph.
