@@ -1860,14 +1860,6 @@ msgstr ""
 "* Een regel als het cijfer is veranderd sinds de vorige uitvoering.\n"
 "* Mijlpalen met hun datum: geen openstaande kritieke bevinding, geen mislukte controle, het eerste cijfer A, 10, 25 en 50 opgeloste bevindingen, 3, 6 en 12 maanden op rij met een volledige uitvoering. Gedempte bevindingen tellen nooit mee. Een site die al eerder is gecontroleerd, begint met wat de geschiedenis al laat zien, gedateerd op het moment dat het gebeurde."
 
-#. Short description.
-msgid ""
-"Read-only security audit for WordPress: 64 checks including PHP2Shell and "
-"NGINX2Root, an A to F grade, and a checklist of what you have fixed."
-msgstr ""
-"Alleen-lezen beveiligingsaudit voor WordPress: 64 controles met PHP2Shell en"
-" NGINX2Root, cijfer van A tot F, checklist van wat je hebt opgelost."
-
 #. Found in faq paragraph.
 msgid ""
 "After an update, restart nginx rather than reloading it, because a reload "
@@ -1973,16 +1965,6 @@ msgstr ""
 msgid "<strong>Green:</strong> nginx 1.31.9, 1.30.7 or newer."
 msgstr "<strong>Groen:</strong> nginx 1.31.9, 1.30.7 of nieuwer."
 
-#. Found in faq list item.
-msgid ""
-"<strong>Orange, smaller:</strong> the PHP2Shell fix is proven, the November "
-"release is not. Update to the next patch level, or have your host confirm "
-"the backport."
-msgstr ""
-"<strong>Oranje, kleiner:</strong> de PHP2Shell-fix is bewezen, de "
-"novemberrelease niet. Update naar het volgende patchniveau, of laat je "
-"hostingprovider de backport bevestigen."
-
 #. Found in faq header.
 msgid "Is my server affected by NGINX2Root (CVE-2026-123007)?"
 msgstr "Is mijn server getroffen door NGINX2Root (CVE-2026-123007)?"
@@ -2053,25 +2035,6 @@ msgstr ""
 
 #. Found in description paragraph.
 msgid ""
-"PHP2Shell is the name for two critical flaws in the PHP core that let an "
-"attacker run code on the server with a single request and no login. The PHP "
-"team released the fixes on 21 October 2026, and attacks started the same "
-"day. On 19 November 2026 a second release closed 18 further flaws, seven of "
-"them critical, among them CVE-2026-129289 in PHP-FPM. No WordPress plugin "
-"can patch PHP itself, but this one tells you within seconds whether your "
-"server still needs an update."
-msgstr ""
-"PHP2Shell is de naam voor twee kritieke kwetsbaarheden in de PHP-core "
-"waarmee een aanvaller met één aanvraag en zonder login code op de server kan"
-" uitvoeren. Het PHP-team bracht de fixes uit op 21 oktober 2026, en dezelfde"
-" dag begonnen de aanvallen. Op 19 november 2026 heeft een tweede release 18 "
-"verdere kwetsbaarheden gesloten, waarvan zeven kritiek, onder andere "
-"CVE-2026-129289 in PHP-FPM. Geen enkele WordPress-plugin kan PHP zelf "
-"patchen, maar deze zegt je binnen enkele seconden of je server nog een "
-"update nodig heeft."
-
-#. Found in description paragraph.
-msgid ""
 "There is no Pro version, no licence key, no account and no usage tracking. "
 "Apart from api.wordpress.org and your own site the plugin contacts nobody. "
 "One check notes whether a maintenance plugin is active and, if none is, "
@@ -2101,27 +2064,9 @@ msgstr ""
 "CVE's op. De uitzonderingen zijn PHP2Shell, de PHP-release van 19 november "
 "2026 en NGINX2Root, omdat die de server onder elke site tegelijk treffen."
 
-#. Found in description list item.
-msgid ""
-"<strong>Orange:</strong> the version carries the PHP2Shell fix but not the "
-"November release, or neither can be read from the version number. Update "
-"PHP, or have your host confirm the backport. Red Hat, Plesk and cPanel often"
-" keep the old number after patching, so orange is a question to your host, "
-"not a verdict."
-msgstr ""
-"<strong>Oranje:</strong> de versie bevat de PHP2Shell-fix maar niet de "
-"novemberrelease, of geen van beide is aan het versienummer af te lezen. "
-"Update PHP, of laat je hostingprovider de backport bevestigen. Red Hat, "
-"Plesk en cPanel houden na het patchen vaak het oude nummer, dus oranje is "
-"een vraag aan je hostingprovider, geen oordeel."
-
 #. Found in description header.
 msgid "NGINX2Root check (CVE-2026-123007 and four more)"
 msgstr "NGINX2Root-controle (CVE-2026-123007 en vier andere)"
-
-#. Found in description header.
-msgid "PHP2Shell and the PHP security release of 19 November 2026"
-msgstr "PHP2Shell en de PHP-beveiligingsrelease van 19 november 2026"
 
 #. Found in description paragraph.
 msgid ""
@@ -2140,14 +2085,6 @@ msgid ""
 msgstr ""
 "De controle leest de PHP-versie die je site werkelijk uitvoert en antwoordt "
 "in gewone woorden:"
-
-#. Found in description list item.
-msgid ""
-"<strong>Green:</strong> PHP 8.5.13, 8.4.28, 8.3.37, 8.2.36 or newer, or an "
-"Ubuntu package that carries the backport. Both fixes are in place."
-msgstr ""
-"<strong>Groen:</strong> PHP 8.5.13, 8.4.28, 8.3.37, 8.2.36 of nieuwer, of "
-"een Ubuntu-pakket met de backport. Beide fixes zijn aanwezig."
 
 #. Found in faq paragraph.
 msgid ""
@@ -2169,16 +2106,6 @@ msgstr ""
 "backport vaak het oude nummer, dus een oranje resultaat betekent \"update, "
 "of laat je hostingprovider de backport bevestigen\", niet \"je bent "
 "gehackt\"."
-
-#. Found in faq list item.
-msgid ""
-"<strong>Green:</strong> both fixes are proven. That is the case for PHP "
-"8.5.13, 8.4.28, 8.3.37 and 8.2.36 or newer within each branch, for PHP 8.6 "
-"or newer, and for the Ubuntu package revisions that carry the backport."
-msgstr ""
-"<strong>Groen:</strong> beide fixes zijn bewezen. Dat geldt voor PHP 8.5.13,"
-" 8.4.28, 8.3.37 en 8.2.36 of nieuwer binnen elke tak, voor PHP 8.6 of "
-"nieuwer, en voor de Ubuntu-pakketrevisies met de backport."
 
 #. Found in description paragraph.
 msgid ""
@@ -2406,3 +2333,144 @@ msgstr ""
 "<strong>Toegevoegd</strong>\n"
 "* Een prompt voor vibe coding: na een uitvoering zet \"Prompt kopiëren\" onder het cijfer elke open bevinding met de oplossing in een prompt voor Claude Code, Codex, Cursor of een andere AI-programmeerassistent. Paden en pluginnamen staan erin, gebruikersnamen niet.\n"
 "* Drie abilities voor de Abilities API en de WordPress MCP adapter: <code>get-fix-prompt</code>, <code>run-checks</code> en <code>recheck</code>. Alle vier abilities worden nu aangeboden aan de standaardserver van de MCP adapter."
+
+#. Short description.
+msgid ""
+"Read-only security audit for WordPress: 64 checks including the critical PHP"
+" security release of 17 December 2026, PHP2Shell and NGINX2Root."
+msgstr ""
+"Alleen-lezen beveiligingsaudit voor WordPress: 64 controles, waaronder de "
+"kritieke PHP-beveiligingsrelease van 17 december 2026, PHP2Shell en "
+"NGINX2Root."
+
+#. Found in faq paragraph.
+msgid ""
+"If no malware scanner is active, the check for security plugins suggests "
+"ReportedIP Malware Scanner, which we build ourselves and which is free in "
+"the plugin directory. That line is a recommendation and never affects the "
+"grade."
+msgstr ""
+"Als er geen malwarescanner actief is, stelt de controle van de "
+"beveiligingsplugins de ReportedIP Malware Scanner voor, die we zelf bouwen "
+"en die gratis is in de plugin-directory. Die regel is een aanbeveling en "
+"heeft nooit invloed op het cijfer."
+
+#. Found in faq paragraph.
+msgid ""
+"The PHP team released fixes rated critical for every supported branch on 17 "
+"December 2026: PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37. For PHP 8.2 it "
+"is one of the last releases, the branch reaches its end of life on 31 "
+"December 2026. The PHP2Shell check reads the version your site runs on and "
+"is green only from these versions on. A server that has the November release"
+" but not the December one gets a smaller warning with the version to update "
+"to. Ubuntu, Debian and Red Hat packages keep their old number after a "
+"backport, so for those the check stays orange until your host confirms the "
+"fix."
+msgstr ""
+"Het PHP-team heeft op 17 december 2026 fixes uitgebracht die als kritiek "
+"zijn beoordeeld, voor alle ondersteunde branches: PHP 8.6.1, 8.5.14, 8.4.29,"
+" 8.3.38 en 8.2.37. Voor PHP 8.2 is het een van de laatste releases, de "
+"branch bereikt op 31 december 2026 het einde van zijn levensduur. De "
+"PHP2Shell-controle leest de versie waarop je site draait en is pas vanaf "
+"deze versies groen. Een server met de release van november maar zonder die "
+"van december krijgt een kleinere waarschuwing met de versie waarnaar je moet"
+" updaten. Pakketten van Ubuntu, Debian en Red Hat houden na een backport hun"
+" oude nummer, dus voor die pakketten blijft de controle oranje tot je "
+"hostingprovider de fix bevestigt."
+
+#. Found in faq list item.
+msgid ""
+"<strong>Green:</strong> all fixes up to December 2026 are proven. That is "
+"the case for PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 or newer within "
+"each branch."
+msgstr ""
+"<strong>Groen:</strong> alle fixes tot en met december 2026 zijn aangetoond."
+" Dat geldt voor PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 en 8.2.37 of nieuwer "
+"binnen elke branch."
+
+#. Found in faq header.
+msgid "Is my server affected by the PHP security release of 17 December 2026?"
+msgstr ""
+"Is mijn server getroffen door de PHP-beveiligingsrelease van 17 december "
+"2026?"
+
+#. Found in description paragraph.
+msgid ""
+"PHP2Shell is the name for two critical flaws in the PHP core that let an "
+"attacker run code on the server with a single request and no login. The PHP "
+"team released the fixes on 21 October 2026, and attacks started the same "
+"day. On 19 November 2026 a second release closed 18 further flaws, seven of "
+"them critical, among them CVE-2026-129289 in PHP-FPM. On 17 December 2026 "
+"the PHP team followed with a third release rated critical for every "
+"supported branch from PHP 8.2 to PHP 8.6. No WordPress plugin can patch PHP "
+"itself, but this one tells you within seconds whether your server still "
+"needs an update."
+msgstr ""
+"PHP2Shell is de naam voor twee kritieke lekken in de PHP-kern waarmee een "
+"aanvaller met één aanvraag en zonder login code op de server kan uitvoeren. "
+"Het PHP-team bracht de fixes uit op 21 oktober 2026, en de aanvallen "
+"begonnen dezelfde dag. Op 19 november 2026 dichtte een tweede release 18 "
+"andere lekken, waarvan zeven kritiek, waaronder CVE-2026-129289 in PHP-FPM. "
+"Op 17 december 2026 volgde een derde release, als kritiek beoordeeld, voor "
+"alle ondersteunde branches van PHP 8.2 tot PHP 8.6. Geen enkele WordPress-"
+"plugin kan PHP zelf patchen, maar deze vertelt je binnen enkele seconden of "
+"je server nog een update nodig heeft."
+
+#. Found in description list item.
+msgid ""
+"<strong>Green:</strong> PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37 or newer. "
+"All three releases are in place."
+msgstr ""
+"<strong>Groen:</strong> PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37 of "
+"nieuwer. Alle drie releases zijn geïnstalleerd."
+
+#. Found in description header.
+msgid ""
+"PHP security release of 17 December 2026, PHP2Shell and the November release"
+msgstr ""
+"PHP-beveiligingsrelease van 17 december 2026, PHP2Shell en de release van "
+"november"
+
+#. Found in faq list item.
+msgid ""
+"<strong>Orange, smaller:</strong> the PHP2Shell fix is proven, the November "
+"or December release is not. Update to the next patch level, or have your "
+"host confirm the backport."
+msgstr ""
+"<strong>Oranje, kleiner:</strong> de PHP2Shell-fix is aangetoond, de release"
+" van november of december niet. Update naar het volgende patchniveau, of "
+"laat je hostingprovider de backport bevestigen."
+
+#. Found in description list item.
+msgid ""
+"<strong>Orange:</strong> the version misses the December release, the "
+"November release or the PHP2Shell fix, or neither can be read from the "
+"version number. Update PHP, or have your host confirm the backport. Red Hat,"
+" Plesk and cPanel often keep the old number after patching, so orange is a "
+"question to your host, not a verdict."
+msgstr ""
+"<strong>Oranje:</strong> de versie mist de release van december, de release "
+"van november of de PHP2Shell-fix, of het is niet uit het versienummer af te "
+"lezen. Update PHP, of laat je hostingprovider de backport bevestigen. Red "
+"Hat, Plesk en cPanel houden na het patchen vaak het oude nummer, dus oranje "
+"is een vraag aan je hostingprovider, geen oordeel."
+
+#. Found in changelog paragraph.
+msgid ""
+"<strong>Fixed</strong>\n"
+"* The brute force check recognises WPS Limit Login. Thanks to John for the suggestion."
+msgstr ""
+"<strong>Opgelost</strong>\n"
+"* De brute-force-controle herkent WPS Limit Login. Dank aan John voor de suggestie."
+
+#. Found in changelog paragraph.
+msgid ""
+"<strong>Added</strong>\n"
+"* The PHP2Shell check covers the critical PHP security release of 17 December 2026. Green now needs PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 or 8.2.37. A version with the November fix but not the December one is a smaller warning that names the version to update to.\n"
+"* PHP 8.6 is known to the PHP version check, with its end of life on 31 December 2030.\n"
+"* The check for security plugins notices when none of the active plugins scans for malware and then suggests the free ReportedIP Malware Scanner. The suggestion does not affect the grade."
+msgstr ""
+"<strong>Toegevoegd</strong>\n"
+"* De PHP2Shell-controle dekt de kritieke PHP-beveiligingsrelease van 17 december 2026. Voor groen is nu PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 of 8.2.37 nodig. Een versie met de fix van november maar zonder die van december is een kleinere waarschuwing die de versie noemt waarnaar je moet updaten.\n"
+"* De controle van de PHP-versie kent PHP 8.6, met einde levensduur op 31 december 2030.\n"
+"* De controle van de beveiligingsplugins merkt op wanneer geen van de actieve plugins op malware scant en stelt dan de gratis ReportedIP Malware Scanner voor. Het voorstel heeft geen invloed op het cijfer."
