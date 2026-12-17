@@ -782,6 +782,23 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 	}
 
 	/**
+	 * ReportedIP Hive limits login attempts and enforces a password policy
+	 * from the free edition on, so both checks count it.
+	 */
+	public function test_reportedip_hive_counts_for_the_login_checks() {
+		$previous = get_option( 'active_plugins', array() );
+		update_option( 'active_plugins', array( 'reportedip-hive/reportedip-hive.php' ) );
+
+		$brute  = CASCR_Checks_Config::brute_force();
+		$policy = CASCR_Checks_Config::password_policy();
+
+		update_option( 'active_plugins', $previous );
+
+		$this->assertSame( 'pass', $brute['status'] );
+		$this->assertSame( 'pass', $policy['status'] );
+	}
+
+	/**
 	 * Without a malware scanner the check suggests one, with one it stays quiet.
 	 * Either way it is informational and never moves the grade.
 	 */
@@ -1652,6 +1669,55 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 
 		$this->assertSame( 'inconclusive', $truncated['status'], 'A partial scan must not read as an all clear.' );
 		$this->assertSame( 'pass', $complete['status'] );
+	}
+
+	/**
+	 * The checksums belong to the installed package, not to the language the
+	 * site shows: an English core on a German site asks for en_US.
+	 */
+	public function test_core_checksums_follow_the_installed_package() {
+		global $wp_local_package;
+
+		$property = new ReflectionProperty( 'CASCR_Checks_Core', 'checksums' );
+		$property->setAccessible( true );
+		$previous = $property->getValue();
+		$property->setValue( null, null );
+
+		$package = isset( $wp_local_package ) ? $wp_local_package : null;
+		$asked   = array();
+		$spy     = static function ( $preempt, $args, $url ) use ( &$asked ) {
+			unset( $args );
+			if ( false !== strpos( $url, 'core/checksums' ) ) {
+				$asked[] = $url;
+			}
+			return array(
+				'headers'  => array(),
+				'body'     => '{"checksums":false}',
+				'response' => array(
+					'code'    => 200,
+					'message' => 'OK',
+				),
+				'cookies'  => array(),
+				'filename' => null,
+			);
+		};
+		$german  = static function () {
+			return 'de_DE';
+		};
+
+		$wp_local_package = null;
+		add_filter( 'locale', $german );
+		add_filter( 'pre_http_request', $spy, 10, 3 );
+
+		CASCR_Checks_Core::core_file_integrity();
+
+		remove_filter( 'pre_http_request', $spy, 10 );
+		remove_filter( 'locale', $german );
+		$wp_local_package = $package;
+		$property->setValue( null, $previous );
+
+		$this->assertNotEmpty( $asked );
+		$this->assertStringContainsString( 'locale=en_US', $asked[0] );
 	}
 
 	/**

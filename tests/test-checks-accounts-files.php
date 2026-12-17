@@ -27,6 +27,13 @@ class Test_CASCR_Checks_Accounts_Files extends WP_UnitTestCase {
 	 */
 	private $fails = false;
 
+	/**
+	 * Headers of mocked answers, lower case names.
+	 *
+	 * @var array
+	 */
+	private $headers = array();
+
 	public function set_up() {
 		parent::set_up();
 		CASCR_Http::reset();
@@ -59,7 +66,7 @@ class Test_CASCR_Checks_Accounts_Files extends WP_UnitTestCase {
 		}
 
 		return array(
-			'headers'  => array(),
+			'headers'  => $this->headers,
 			'body'     => $this->body,
 			'response' => array(
 				'code'    => 200,
@@ -138,18 +145,23 @@ class Test_CASCR_Checks_Accounts_Files extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Hive Light has no second factor to read, so the folder must not put the
-	 * check into the "installed but nobody set it up" branch.
+	 * Hive carries the second factor since 3.0 and flags a finished setup in
+	 * user meta, so an administrator without the flag counts as uncovered.
 	 */
-	public function test_hive_light_alone_does_not_claim_an_unfinished_setup() {
-		self::factory()->user->create( array( 'role' => 'administrator' ) );
+	public function test_hive_reads_the_second_factor_from_its_user_meta() {
+		$admin = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		$check = array( 'CASCR_Checks_Accounts', 'two_factor_coverage' );
 
-		$result = $this->with_plugin(
-			'reportedip-hive/reportedip-hive.php',
-			array( 'CASCR_Checks_Accounts', 'two_factor_coverage' )
-		);
+		$without = $this->with_plugin( 'reportedip-hive/reportedip-hive.php', $check );
 
-		$this->assertSame( 'inconclusive', $result['status'] );
+		foreach ( get_users( array( 'role' => 'administrator' ) ) as $user ) {
+			update_user_meta( $user->ID, 'reportedip_hive_2fa_enabled', '1' );
+		}
+		$with = $this->with_plugin( 'reportedip-hive/reportedip-hive.php', $check );
+
+		$this->assertNotSame( 'pass', $without['status'] );
+		$this->assertGreaterThan( 0, $without['score'] );
+		$this->assertSame( 'pass', $with['status'], 'Administrator ' . $admin . ' has the flag.' );
 	}
 
 	/* ---------------------------------------------------------------------
@@ -387,6 +399,25 @@ class Test_CASCR_Checks_Accounts_Files extends WP_UnitTestCase {
 		}
 
 		$this->assertSame( 'pass', $result['status'], 'A warning nothing can clear is noise.' );
+		$this->assertSame( 0, $result['score'] );
+	}
+
+	/**
+	 * WP-CLI has no SERVER_SOFTWARE. The Server header of the front page
+	 * still tells an nginx site, which has no use for an .htaccess.
+	 */
+	public function test_nginx_without_server_software_does_not_get_the_htaccess_warning() {
+		$previous = isset( $_SERVER['SERVER_SOFTWARE'] ) ? $_SERVER['SERVER_SOFTWARE'] : null;
+		unset( $_SERVER['SERVER_SOFTWARE'] );
+		$this->headers = array( 'server' => 'nginx' );
+
+		$result = CASCR_Checks_Files::htaccess();
+
+		if ( null !== $previous ) {
+			$_SERVER['SERVER_SOFTWARE'] = $previous;
+		}
+
+		$this->assertSame( 'pass', $result['status'] );
 		$this->assertSame( 0, $result['score'] );
 	}
 

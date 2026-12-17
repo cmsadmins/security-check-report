@@ -1437,11 +1437,15 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 			return is_array( self::$checksums ) ? self::$checksums : array();
 		}
 
-		global $wp_version;
+		global $wp_version, $wp_local_package;
 
 		require_once ABSPATH . 'wp-admin/includes/update.php';
 
-		$checksums = get_core_checksums( $wp_version, get_locale() );
+		// The package that was installed, as core updates read it. An en_US
+		// core with a German site language is compared with en_US, otherwise
+		// version.php and wp-config-sample.php always look modified.
+		$locale    = ! empty( $wp_local_package ) ? $wp_local_package : 'en_US';
+		$checksums = get_core_checksums( $wp_version, $locale );
 
 		if ( ! is_array( $checksums ) || empty( $checksums ) ) {
 			$checksums = get_core_checksums( $wp_version, 'en_US' );

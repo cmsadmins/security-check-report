@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T12:18:18+00:00\n"
+"POT-Creation-Date: 2026-12-17T22:10:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: security-check-report\n"
@@ -643,7 +643,7 @@ msgid "Whether the feature exists matters far less than who uses it. One adminis
 msgstr ""
 
 #: config/docs.php:299
-msgid "Set it up for the accounts that are missing it, or require it for the administrator role. Two Factor is a widely used free plugin kept up by WordPress contributors and is a solid option. ReportedIP Hive, which we build ourselves, covers TOTP, email and passkeys in its Full Edition; the copy in the plugin directory is Hive Light and brings login protection only. It is named here because it fits, not because you need it. Coverage can only be read for the more common plugins; for others this check says so rather than guessing."
+msgid "Set it up for the accounts that are missing it, or require it for the administrator role. Two Factor is a widely used free plugin kept up by WordPress contributors and is a solid option. ReportedIP Hive, which we build ourselves, is free in the plugin directory and covers TOTP and email codes; passkeys come with Hive Pro. It is named here because it fits, not because you need it. Coverage can only be read for the more common plugins; for others this check says so rather than guessing."
 msgstr ""
 
 #: config/docs.php:302
@@ -1000,7 +1000,7 @@ msgid "No second factor is available, so a stolen password is enough to reach th
 msgstr ""
 
 #: includes/checks/class-cascr-checks-accounts.php:576
-msgid "Install a two-factor plugin and require it at least for administrators. Two Factor is a widely used free plugin kept up by WordPress contributors and is a solid choice. ReportedIP Hive, which we build ourselves, covers TOTP, email and passkeys in its Full Edition; the copy in the plugin directory is Hive Light and brings login protection only."
+msgid "Install a two-factor plugin and require it at least for administrators. Two Factor is a widely used free plugin kept up by WordPress contributors and is a solid choice. ReportedIP Hive, which we build ourselves, is free in the plugin directory and covers TOTP and email codes; passkeys come with Hive Pro."
 msgstr ""
 
 #: includes/checks/class-cascr-checks-accounts.php:586
@@ -1020,7 +1020,7 @@ msgid "A two-factor plugin is active, but no administrator has set the second fa
 msgstr ""
 
 #: includes/checks/class-cascr-checks-accounts.php:622
-msgid "Finish the setup for every administrator and require the second factor for the role. ReportedIP Hive, which we build ourselves, enforces it per role in its Full Edition; the copy in the plugin directory is Hive Light and brings login protection only."
+msgid "Finish the setup for every administrator and require the second factor for the role. ReportedIP Hive, which we build ourselves, enforces it per role in its free edition."
 msgstr ""
 
 #. translators: %d: number of administrators without a second factor.
@@ -1036,7 +1036,7 @@ msgid "Set up the second factor for those accounts, or require it for the admini
 msgstr ""
 
 #: includes/checks/class-cascr-checks-accounts.php:655
-msgid "ReportedIP Hive, our own plugin: TOTP, email and passkeys are in the Full Edition"
+msgid "ReportedIP Hive, our own plugin: TOTP and email codes free, passkeys in Pro"
 msgstr ""
 
 #: includes/checks/class-cascr-checks-accounts.php:670
@@ -2421,28 +2421,28 @@ msgstr ""
 msgid "The server does not list directory contents."
 msgstr ""
 
-#: includes/checks/class-cascr-checks-files.php:994
+#: includes/checks/class-cascr-checks-files.php:999
 msgid "This server does not use .htaccess. Its rules live in the server configuration and cannot be inspected from here."
 msgstr ""
 
-#: includes/checks/class-cascr-checks-files.php:999
+#: includes/checks/class-cascr-checks-files.php:1004
 msgid "An .htaccess file is present."
 msgstr ""
 
-#: includes/checks/class-cascr-checks-files.php:1003
+#: includes/checks/class-cascr-checks-files.php:1008
 msgid "No .htaccess file was found, so none of the usual hardening rules are in place."
 msgstr ""
 
-#: includes/checks/class-cascr-checks-files.php:1006
+#: includes/checks/class-cascr-checks-files.php:1011
 msgid "Save the permalink settings once. WordPress writes a basic .htaccess by itself."
 msgstr ""
 
-#: includes/checks/class-cascr-checks-files.php:1020
+#: includes/checks/class-cascr-checks-files.php:1025
 msgid "On Apache and LiteSpeed an .htaccess in that directory does it, as long as AllowOverride allows the rule; on nginx and Caddy it belongs in the server configuration."
 msgstr ""
 
 #. translators: %s: comma separated file names, for example ".user.ini, .htpasswd".
-#: includes/checks/class-cascr-checks-files.php:1038
+#: includes/checks/class-cascr-checks-files.php:1043
 #, php-format
 msgid "Keep %s: those are running configuration, not leftovers. Deny access to them at the server instead of deleting them."
 msgstr ""

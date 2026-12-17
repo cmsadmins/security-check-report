@@ -987,6 +987,11 @@ class CASCR_Checks_Files extends CASCR_Checks_Base {
 			? strtolower( sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) )
 			: '';
 
+		// WP-CLI and cron runs have no SERVER_SOFTWARE; the front page still names its server.
+		if ( '' === $server ) {
+			$server = strtolower( self::header( CASCR_Http::home(), 'Server' ) );
+		}
+
 		// On IIS, WordPress writes web.config and never .htaccess, so the
 		// advice below would leave a warning that nothing can clear.
 		if ( false !== strpos( $server, 'nginx' ) || false !== strpos( $server, 'caddy' ) || false !== strpos( $server, 'microsoft-iis' ) ) {

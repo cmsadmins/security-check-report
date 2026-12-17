@@ -1502,27 +1502,6 @@ msgstr ""
 "extension installée dont personne n'a terminé la configuration expose autant"
 " que l'absence totale de second facteur."
 
-#: config/docs.php:299
-msgid ""
-"Set it up for the accounts that are missing it, or require it for the "
-"administrator role. Two Factor is a widely used free plugin kept up by "
-"WordPress contributors and is a solid option. ReportedIP Hive, which we "
-"build ourselves, covers TOTP, email and passkeys in its Full Edition; the "
-"copy in the plugin directory is Hive Light and brings login protection only."
-" It is named here because it fits, not because you need it. Coverage can "
-"only be read for the more common plugins; for others this check says so "
-"rather than guessing."
-msgstr ""
-"Configurez-le pour les comptes qui n'en ont pas, ou exigez-le pour le rôle "
-"administrateur. Two Factor est une extension gratuite très utilisée, "
-"maintenue par des contributeurs WordPress, et c'est une option solide. "
-"ReportedIP Hive, que nous développons nous-mêmes, couvre TOTP, e-mail et "
-"passkeys dans sa Full Edition ; la version du répertoire des extensions est "
-"Hive Light et n'apporte que la protection de la connexion. Elle est citée "
-"ici parce qu'elle convient, pas parce que vous en avez besoin. La couverture"
-" ne peut être lue que pour les extensions les plus courantes ; pour les "
-"autres, cette vérification le dit au lieu de deviner."
-
 #: config/docs.php:302
 msgid ""
 "Which application passwords exist for privileged accounts, when they were "
@@ -2305,21 +2284,6 @@ msgstr ""
 "Aucun second facteur n'est disponible : un mot de passe volé suffit pour "
 "accéder au tableau de bord."
 
-#: includes/checks/class-cascr-checks-accounts.php:576
-msgid ""
-"Install a two-factor plugin and require it at least for administrators. Two "
-"Factor is a widely used free plugin kept up by WordPress contributors and is"
-" a solid choice. ReportedIP Hive, which we build ourselves, covers TOTP, "
-"email and passkeys in its Full Edition; the copy in the plugin directory is "
-"Hive Light and brings login protection only."
-msgstr ""
-"Installez une extension de double authentification et exigez-la au moins "
-"pour les administrateurs. Two Factor est une extension gratuite très "
-"utilisée, maintenue par des contributeurs WordPress, et c'est un bon choix. "
-"ReportedIP Hive, que nous développons nous-mêmes, couvre TOTP, e-mail et "
-"passkeys dans sa Full Edition ; la version du répertoire des extensions est "
-"Hive Light et n'apporte que la protection de la connexion."
-
 #: includes/checks/class-cascr-checks-accounts.php:586
 msgid ""
 "A two-factor plugin is active, but which accounts use it cannot be read from"
@@ -2344,18 +2308,6 @@ msgstr ""
 "Une extension de double authentification est active, mais aucun "
 "administrateur n'a configuré de second facteur."
 
-#: includes/checks/class-cascr-checks-accounts.php:622
-msgid ""
-"Finish the setup for every administrator and require the second factor for "
-"the role. ReportedIP Hive, which we build ourselves, enforces it per role in"
-" its Full Edition; the copy in the plugin directory is Hive Light and brings"
-" login protection only."
-msgstr ""
-"Terminez la configuration pour chaque administrateur et exigez le second "
-"facteur pour ce rôle. ReportedIP Hive, que nous développons nous-mêmes, "
-"l'impose par rôle dans sa Full Edition ; la version du répertoire des "
-"extensions est Hive Light et n'apporte que la protection de la connexion."
-
 #. translators: %d: number of administrators without a second factor.
 #: includes/checks/class-cascr-checks-accounts.php:630
 #, php-format
@@ -2371,14 +2323,6 @@ msgid ""
 msgstr ""
 "Configurez le second facteur pour ces comptes, ou exigez-le pour le rôle "
 "administrateur."
-
-#: includes/checks/class-cascr-checks-accounts.php:655
-msgid ""
-"ReportedIP Hive, our own plugin: TOTP, email and passkeys are in the Full "
-"Edition"
-msgstr ""
-"ReportedIP Hive, notre propre extension : TOTP, e-mail et passkeys sont "
-"inclus dans la Full Edition"
 
 #: includes/checks/class-cascr-checks-accounts.php:670
 msgid "This WordPress version has no application passwords."
@@ -4037,7 +3981,7 @@ msgstr "Le listage des répertoires n'a pas pu être vérifié."
 msgid "The server does not list directory contents."
 msgstr "Le serveur ne liste pas le contenu des répertoires."
 
-#: includes/checks/class-cascr-checks-files.php:994
+#: includes/checks/class-cascr-checks-files.php:999
 msgid ""
 "This server does not use .htaccess. Its rules live in the server "
 "configuration and cannot be inspected from here."
@@ -4045,11 +3989,11 @@ msgstr ""
 "Ce serveur n'utilise pas .htaccess. Ses règles se trouvent dans la "
 "configuration du serveur et ne peuvent pas être examinées d'ici."
 
-#: includes/checks/class-cascr-checks-files.php:999
+#: includes/checks/class-cascr-checks-files.php:1004
 msgid "An .htaccess file is present."
 msgstr "Un fichier .htaccess est présent."
 
-#: includes/checks/class-cascr-checks-files.php:1003
+#: includes/checks/class-cascr-checks-files.php:1008
 msgid ""
 "No .htaccess file was found, so none of the usual hardening rules are in "
 "place."
@@ -4057,7 +4001,7 @@ msgstr ""
 "Aucun fichier .htaccess n'a été trouvé, aucune des règles de durcissement "
 "habituelles n'est donc en place."
 
-#: includes/checks/class-cascr-checks-files.php:1006
+#: includes/checks/class-cascr-checks-files.php:1011
 msgid ""
 "Save the permalink settings once. WordPress writes a basic .htaccess by "
 "itself."
@@ -4065,7 +4009,7 @@ msgstr ""
 "Enregistrez une fois les réglages des permaliens. WordPress écrit lui-même "
 "un .htaccess de base."
 
-#: includes/checks/class-cascr-checks-files.php:1020
+#: includes/checks/class-cascr-checks-files.php:1025
 msgid ""
 "On Apache and LiteSpeed an .htaccess in that directory does it, as long as "
 "AllowOverride allows the rule; on nginx and Caddy it belongs in the server "
@@ -4077,7 +4021,7 @@ msgstr ""
 
 #. translators: %s: comma separated file names, for example ".user.ini,
 #. .htpasswd".
-#: includes/checks/class-cascr-checks-files.php:1038
+#: includes/checks/class-cascr-checks-files.php:1043
 #, php-format
 msgid ""
 "Keep %s: those are running configuration, not leftovers. Deny access to them"
@@ -6572,3 +6516,55 @@ msgstr ""
 msgid "PHP2Shell and the PHP security releases of November and December 2026"
 msgstr ""
 "PHP2Shell et les versions de sécurité PHP de novembre et décembre 2026"
+
+#: includes/checks/class-cascr-checks-accounts.php:576
+msgid ""
+"Install a two-factor plugin and require it at least for administrators. Two "
+"Factor is a widely used free plugin kept up by WordPress contributors and is"
+" a solid choice. ReportedIP Hive, which we build ourselves, is free in the "
+"plugin directory and covers TOTP and email codes; passkeys come with Hive "
+"Pro."
+msgstr ""
+"Installez une extension de double authentification et exigez-la au moins "
+"pour les administrateurs. Two Factor est une extension gratuite très "
+"utilisée, maintenue par des contributeurs WordPress, et c'est un bon choix. "
+"ReportedIP Hive, que nous développons nous-mêmes, est gratuite dans le "
+"répertoire des extensions et couvre les codes TOTP et e-mail ; les passkeys "
+"arrivent avec Hive Pro."
+
+#: includes/checks/class-cascr-checks-accounts.php:622
+msgid ""
+"Finish the setup for every administrator and require the second factor for "
+"the role. ReportedIP Hive, which we build ourselves, enforces it per role in"
+" its free edition."
+msgstr ""
+"Terminez la configuration pour chaque administrateur et exigez le second "
+"facteur pour ce rôle. ReportedIP Hive, que nous développons nous-mêmes, "
+"l'impose par rôle dès sa version gratuite."
+
+#: includes/checks/class-cascr-checks-accounts.php:655
+msgid ""
+"ReportedIP Hive, our own plugin: TOTP and email codes free, passkeys in Pro"
+msgstr ""
+"ReportedIP Hive, notre propre extension : codes TOTP et e-mail gratuits, "
+"passkeys dans Pro"
+
+#: config/docs.php:299
+msgid ""
+"Set it up for the accounts that are missing it, or require it for the "
+"administrator role. Two Factor is a widely used free plugin kept up by "
+"WordPress contributors and is a solid option. ReportedIP Hive, which we "
+"build ourselves, is free in the plugin directory and covers TOTP and email "
+"codes; passkeys come with Hive Pro. It is named here because it fits, not "
+"because you need it. Coverage can only be read for the more common plugins; "
+"for others this check says so rather than guessing."
+msgstr ""
+"Configurez-le pour les comptes qui n'en ont pas, ou exigez-le pour le rôle "
+"administrateur. Two Factor est une extension gratuite très utilisée, "
+"maintenue par des contributeurs WordPress, et c'est une option solide. "
+"ReportedIP Hive, que nous développons nous-mêmes, est gratuite dans le "
+"répertoire des extensions et couvre les codes TOTP et e-mail ; les passkeys "
+"arrivent avec Hive Pro. Elle est citée ici parce qu'elle convient, pas parce"
+" que vous en avez besoin. La couverture ne peut être lue que pour les "
+"extensions les plus courantes ; pour les autres, cette vérification le dit "
+"au lieu de deviner."

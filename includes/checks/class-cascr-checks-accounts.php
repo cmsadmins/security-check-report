@@ -573,7 +573,7 @@ class CASCR_Checks_Accounts extends CASCR_Checks_Base {
 				__( 'No second factor is available, so a stolen password is enough to reach the dashboard.', 'security-check-report' ),
 				9,
 				array(),
-				__( 'Install a two-factor plugin and require it at least for administrators. Two Factor is a widely used free plugin kept up by WordPress contributors and is a solid choice. ReportedIP Hive, which we build ourselves, covers TOTP, email and passkeys in its Full Edition; the copy in the plugin directory is Hive Light and brings login protection only.', 'security-check-report' ),
+				__( 'Install a two-factor plugin and require it at least for administrators. Two Factor is a widely used free plugin kept up by WordPress contributors and is a solid choice. ReportedIP Hive, which we build ourselves, is free in the plugin directory and covers TOTP and email codes; passkeys come with Hive Pro.', 'security-check-report' ),
 				self::hive_link()
 			);
 		}
@@ -619,7 +619,7 @@ class CASCR_Checks_Accounts extends CASCR_Checks_Base {
 				__( 'A two-factor plugin is active, but no administrator has set the second factor up.', 'security-check-report' ),
 				9,
 				self::cap( $without ),
-				__( 'Finish the setup for every administrator and require the second factor for the role. ReportedIP Hive, which we build ourselves, enforces it per role in its Full Edition; the copy in the plugin directory is Hive Light and brings login protection only.', 'security-check-report' ),
+				__( 'Finish the setup for every administrator and require the second factor for the role. ReportedIP Hive, which we build ourselves, enforces it per role in its free edition.', 'security-check-report' ),
 				self::hive_link()
 			);
 		}
@@ -652,7 +652,7 @@ class CASCR_Checks_Accounts extends CASCR_Checks_Base {
 	private static function hive_link() {
 		return array(
 			'url'   => 'https://reportedip.com/products/wordpress-plugin/',
-			'label' => __( 'ReportedIP Hive, our own plugin: TOTP, email and passkeys are in the Full Edition', 'security-check-report' ),
+			'label' => __( 'ReportedIP Hive, our own plugin: TOTP and email codes free, passkeys in Pro', 'security-check-report' ),
 		);
 	}
 

@@ -115,6 +115,7 @@ return array(
 		'malcare-security/malcare.php',
 		'secupress/secupress.php',
 		'wp-fail2ban/wp-fail2ban.php',
+		'reportedip-hive/reportedip-hive.php',
 	),
 
 	/*
@@ -133,6 +134,7 @@ return array(
 		'all-in-one-wp-security-and-firewall/wp-security.php',
 		'shield-security/shield-security.php',
 		'wp-simple-firewall/wp-simple-firewall.php',
+		'reportedip-hive/reportedip-hive.php',
 	),
 
 	/*
@@ -151,6 +153,7 @@ return array(
 		'shield-security/shield-security.php',
 		'wp-simple-firewall/wp-simple-firewall.php',
 		'all-in-one-wp-security-and-firewall/wp-security.php',
+		'reportedip-hive/reportedip-hive.php',
 	),
 
 	/*
@@ -195,10 +198,9 @@ return array(
 		'ithemes-security-pro/ithemes-security-pro.php' => array( '_two_factor_enabled_providers' ),
 		'solid-security-pro/solid-security-pro.php'     => array( '_two_factor_enabled_providers' ),
 		'kadence-security-pro/kadence-security-pro.php' => array( '_two_factor_enabled_providers' ),
-		// Hive Light carries login protection only. The second factor is in
-		// the Full Edition, which ships from the same folder, so the folder
-		// says nothing about whether a second factor is there to read.
-		'reportedip-hive/reportedip-hive.php'           => array(),
+		// Since 3.0 the free edition in the directory carries the second
+		// factor itself and flags an account that finished the setup.
+		'reportedip-hive/reportedip-hive.php'           => array( 'reportedip_hive_2fa_enabled' ),
 		'wp-simple-firewall/wp-simple-firewall.php'     => array(),
 		// Defender moved its provider list; the TOTP key of the older
 		// releases is still read, so an account set up back then counts.

@@ -5,7 +5,7 @@ Tags: security, php2shell, audit, hardening, vibe coding
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.4
+Stable tag: 2.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -292,6 +292,14 @@ If a check reports something you believe is wrong, a GitHub issue with the findi
 
 Releases before 2.2.0 are listed in changelog.txt.
 
+= 2.5.5 =
+
+**Fixed**
+* ReportedIP Hive counts for the brute force, login protection and password policy checks. The free edition in the directory limits login attempts and enforces a password policy.
+* The two-factor check reads the setup of ReportedIP Hive per administrator, and its advice names the free edition correctly.
+* The core file check compares with the package that was installed rather than with the site language. An English core on a German site no longer shows version.php and wp-config-sample.php as modified.
+* The .htaccess check also recognises nginx when it runs from WP-CLI or cron, where the server name comes from the front page.
+
 = 2.5.4 =
 
 **Added**
@@ -495,6 +503,9 @@ Every check was read against the sources it cites: php.net, the WordPress handbo
 * Unified the colour scheme and fixed several layout issues
 
 == Upgrade Notice ==
+
+= 2.5.5 =
+Recognises ReportedIP Hive in the login and two-factor checks and no longer asks nginx sites for an .htaccess file.
 
 = 2.5.4 =
 Covers the critical PHP security release of 17 December 2026 and PHP 8.6.
