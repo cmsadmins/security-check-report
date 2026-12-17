@@ -45,6 +45,7 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 		'8.3' => '2027-12-31',
 		'8.4' => '2028-12-31',
 		'8.5' => '2029-12-31',
+		'8.6' => '2030-12-31',
 	);
 
 	/**
@@ -58,6 +59,7 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 		'8.3' => '2025-12-31',
 		'8.4' => '2026-12-31',
 		'8.5' => '2027-12-31',
+		'8.6' => '2028-12-31',
 	);
 
 	/**
@@ -104,6 +106,20 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 		'8.3' => 37,
 		'8.4' => 28,
 		'8.5' => 13,
+	);
+
+	/**
+	 * First upstream release per branch from the security release of
+	 * 2026-12-17, the first one that also covers PHP 8.6.
+	 *
+	 * @var array<string, int>
+	 */
+	private static $php_dec2026_fixed = array(
+		'8.2' => 37,
+		'8.3' => 38,
+		'8.4' => 29,
+		'8.5' => 14,
+		'8.6' => 1,
 	);
 
 	/**
@@ -265,9 +281,10 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 	}
 
 	/**
-	 * Does the running PHP carry the PHP2Shell fix and the November 2026 release?
+	 * Does the running PHP carry the PHP2Shell fix and the releases of November
+	 * and December 2026?
 	 *
-	 * Only the version string is read. A green result means both fixes are
+	 * Only the version string is read. A green result means all fixes are
 	 * proven, anything else is a warning and never a failure: Red Hat, Plesk,
 	 * cPanel and self-built backports keep the old number, so an old number is
 	 * not proof of a vulnerable server.
@@ -278,6 +295,7 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 		$version = PHP_VERSION;
 		$october = self::php2shell_status( $version );
 		$status  = self::php_nov2026_status( $version );
+		$latest  = self::php_dec2026_status( $version );
 		$items   = array(
 			/* translators: %s: PHP version string as reported by the server. */
 			sprintf( __( 'PHP version: %s', 'security-check-report' ), $version ),
@@ -285,15 +303,21 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 			sprintf( __( 'Server API: %s', 'security-check-report' ), PHP_SAPI ),
 		);
 
-		if ( 'pass' === $status ) {
+		if ( 'pass' === $latest ) {
 			return CASCR_Result::pass(
 				sprintf(
 					/* translators: %s: PHP version number. */
-					__( 'PHP %s contains the fixes for PHP2Shell and for the PHP security release of 19 November 2026.', 'security-check-report' ),
+					__( 'PHP %s contains the fixes for PHP2Shell and for the PHP security releases of 19 November and 17 December 2026.', 'security-check-report' ),
 					$version
 				),
 				$items
 			);
+		}
+
+		// A version that misses the November release misses December too, so
+		// the update target is always the December one.
+		if ( 'pass' !== $status && 'backport' !== $latest ) {
+			$status = $latest;
 		}
 
 		// The settings the November advisories name as preconditions. Read
@@ -322,6 +346,27 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 			'url'   => 'https://www.cms-admins.de/news/php-sicherheitsupdate-november-2026/',
 			'label' => __( 'PHP security release of 19 November 2026: fixed versions and status per distribution (German)', 'security-check-report' ),
 		);
+
+		if ( 'pass' === $status ) {
+			return CASCR_Result::warn(
+				'backport' === $latest
+					? sprintf(
+						/* translators: %s: PHP version number. */
+						__( 'PHP %s contains the fixes for PHP2Shell and for the PHP security release of 19 November 2026, but whether it also contains the critical PHP security release of 17 December 2026 cannot be read from the version number.', 'security-check-report' ),
+						$version
+					)
+					: sprintf(
+						/* translators: 1: PHP version number, 2: first fixed version of that branch. */
+						__( 'PHP %1$s contains the fixes up to November 2026 but not the critical PHP security release of 17 December 2026. Update to %2$s or newer, unless your host confirms a backport.', 'security-check-report' ),
+						$version,
+						$latest
+					),
+				5,
+				$items,
+				$fix,
+				$link
+			);
+		}
 
 		if ( 'pass' === $october ) {
 			return CASCR_Result::warn(
@@ -391,6 +436,16 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 	 */
 	public static function php_nov2026_status( $version ) {
 		return self::fix_status( $version, self::$php_nov2026_fixed, self::$php_nov2026_ubuntu, '8.5' );
+	}
+
+	/**
+	 * Classifies a PHP version string for the security release of 2026-12-17.
+	 *
+	 * @param string $version Value of PHP_VERSION.
+	 * @return string 'pass', 'backport' or the first fixed version.
+	 */
+	public static function php_dec2026_status( $version ) {
+		return self::fix_status( $version, self::$php_dec2026_fixed, array(), '8.6' );
 	}
 
 	/**

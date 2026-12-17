@@ -3,13 +3,13 @@ Contributors: contexlabs
 Donate link: https://www.cms-admins.de/
 Tags: security, php2shell, audit, hardening, vibe coding
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.3
+Stable tag: 2.5.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Read-only security audit for WordPress: 64 checks including PHP2Shell and NGINX2Root, an A to F grade, and a checklist of what you have fixed.
+Read-only security audit for WordPress: 64 checks including the critical PHP security release of 17 December 2026, PHP2Shell and NGINX2Root.
 
 == Description ==
 
@@ -31,14 +31,14 @@ Many sites are now built with vibe coding: an AI assistant such as Claude Code, 
 
 If your assistant reaches the site through the WordPress MCP adapter, it can do the rest on its own: read the report, fetch the prompt, run all checks and re-check a single finding after a fix. See the FAQ for the abilities.
 
-= PHP2Shell and the PHP security release of 19 November 2026 =
+= PHP security release of 17 December 2026, PHP2Shell and the November release =
 
-PHP2Shell is the name for two critical flaws in the PHP core that let an attacker run code on the server with a single request and no login. The PHP team released the fixes on 21 October 2026, and attacks started the same day. On 19 November 2026 a second release closed 18 further flaws, seven of them critical, among them CVE-2026-129289 in PHP-FPM. No WordPress plugin can patch PHP itself, but this one tells you within seconds whether your server still needs an update.
+PHP2Shell is the name for two critical flaws in the PHP core that let an attacker run code on the server with a single request and no login. The PHP team released the fixes on 21 October 2026, and attacks started the same day. On 19 November 2026 a second release closed 18 further flaws, seven of them critical, among them CVE-2026-129289 in PHP-FPM. On 17 December 2026 the PHP team followed with a third release rated critical for every supported branch from PHP 8.2 to PHP 8.6. No WordPress plugin can patch PHP itself, but this one tells you within seconds whether your server still needs an update.
 
 The check reads the PHP version your site actually runs on and answers in plain words:
 
-* **Green:** PHP 8.5.13, 8.4.28, 8.3.37, 8.2.36 or newer, or an Ubuntu package that carries the backport. Both fixes are in place.
-* **Orange:** the version carries the PHP2Shell fix but not the November release, or neither can be read from the version number. Update PHP, or have your host confirm the backport. Red Hat, Plesk and cPanel often keep the old number after patching, so orange is a question to your host, not a verdict.
+* **Green:** PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37 or newer. All three releases are in place.
+* **Orange:** the version misses the December release, the November release or the PHP2Shell fix, or neither can be read from the version number. Update PHP, or have your host confirm the backport. Red Hat, Plesk and cPanel often keep the old number after patching, so orange is a question to your host, not a verdict.
 
 The result also lists the PHP settings the November advisories name as preconditions, such as session.upload_progress.enabled, so you can set the interim measures while you wait for the package.
 
@@ -108,14 +108,18 @@ The plugin needs PHP 7.4 or newer and WordPress 7.0 or newer. Running the checks
 
 == Frequently Asked Questions ==
 
+= Is my server affected by the PHP security release of 17 December 2026? =
+
+The PHP team released fixes rated critical for every supported branch on 17 December 2026: PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37. For PHP 8.2 it is one of the last releases, the branch reaches its end of life on 31 December 2026. The PHP2Shell check reads the version your site runs on and is green only from these versions on. A server that has the November release but not the December one gets a smaller warning with the version to update to. Ubuntu, Debian and Red Hat packages keep their old number after a backport, so for those the check stays orange until your host confirms the fix.
+
 = Is my server affected by PHP2Shell (CVE-2026-109618, CVE-2026-109619) or the PHP release of 19 November 2026? =
 
 PHP2Shell is the name for two critical flaws in the PHP core, rated CVSS 9.2. A single request without a login can run code on the server, on PHP-FPM, mod_php, php-cgi, FrankenPHP and LiteSpeed alike. The PHP team published the fixes on 21 October 2026. On 19 November 2026 it closed 18 further flaws, seven of them critical, the worst of them (CVE-2026-129289) in PHP-FPM behind a web server that reuses FastCGI connections. You need PHP 8.5.13, 8.4.28, 8.3.37 or 8.2.36 or newer. PHP 8.1 and older get no official release, only backports from some distributions and vendors.
 
 The check reads the PHP version the site actually runs on and says one of three things:
 
-* **Green:** both fixes are proven. That is the case for PHP 8.5.13, 8.4.28, 8.3.37 and 8.2.36 or newer within each branch, for PHP 8.6 or newer, and for the Ubuntu package revisions that carry the backport.
-* **Orange, smaller:** the PHP2Shell fix is proven, the November release is not. Update to the next patch level, or have your host confirm the backport.
+* **Green:** all fixes up to December 2026 are proven. That is the case for PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 or newer within each branch.
+* **Orange, smaller:** the PHP2Shell fix is proven, the November or December release is not. Update to the next patch level, or have your host confirm the backport.
 * **Orange:** neither fix can be proven from the version number. Red Hat, Plesk, cPanel and self-built packages often keep the old number after a backport, so an orange result means "update, or have your host confirm the backport", not "you have been hacked".
 
 The check never shows red, because a version number alone cannot prove that a server is vulnerable. After an update, restart PHP-FPM or the web server and run the check again. Fixed versions and the status per distribution: [PHP security release of 19 November 2026 (German)](https://www.cms-admins.de/news/php-sicherheitsupdate-november-2026/) and [PHP2Shell: critical PHP flaws CVE-2026-109618/109619 (German)](https://www.cms-admins.de/news/php2shell-kritische-php-sicherheitsluecken-cve-2026-109618/).
@@ -172,6 +176,8 @@ Two entries go into user meta. One is a login timestamp per account, because Wor
 Neither. It finds configuration weaknesses and exposure, which is what most WordPress sites are actually taken over through. It does not block traffic and it does not clean an infected site.
 
 It will notice several things that point at a compromise: core files that differ from the official release, executable files in the uploads folder, must-use plugins or drop-ins that appeared out of nowhere, roles that gained administrator capabilities, injected scripts in the options table. If any of those turn up, treat it as a starting point for an investigation, not as a verdict.
+
+If no malware scanner is active, the check for security plugins suggests ReportedIP Malware Scanner, which we build ourselves and which is free in the plugin directory. That line is a recommendation and never affects the grade.
 
 = What do the grades mean? =
 
@@ -285,6 +291,16 @@ If a check reports something you believe is wrong, a GitHub issue with the findi
 == Changelog ==
 
 Releases before 2.2.0 are listed in changelog.txt.
+
+= 2.5.4 =
+
+**Added**
+* The PHP2Shell check covers the critical PHP security release of 17 December 2026. Green now needs PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 or 8.2.37. A version with the November fix but not the December one is a smaller warning that names the version to update to.
+* PHP 8.6 is known to the PHP version check, with its end of life on 31 December 2030.
+* The check for security plugins notices when none of the active plugins scans for malware and then suggests the free ReportedIP Malware Scanner. The suggestion does not affect the grade.
+
+**Fixed**
+* The brute force check recognises WPS Limit Login. Thanks to John for the suggestion.
 
 = 2.5.3 =
 
@@ -479,6 +495,9 @@ Every check was read against the sources it cites: php.net, the WordPress handbo
 * Unified the colour scheme and fixed several layout issues
 
 == Upgrade Notice ==
+
+= 2.5.4 =
+Covers the critical PHP security release of 17 December 2026 and PHP 8.6.
 
 = 2.5.3 =
 Adds a prompt that lets your AI coding assistant fix the findings, and lets MCP clients run the checks.

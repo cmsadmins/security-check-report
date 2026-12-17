@@ -37,6 +37,27 @@ return array(
 		'jetpack-protect/jetpack-protect.php',
 		'blackhole-for-bad-bots/blackhole-for-bad-bots.php',
 		'cleantalk-spam-protect/cleantalk.php',
+		'reportedip-malware-scanner/reportedip-malware-scanner.php',
+	),
+
+	/*
+	 * Security plugins that scan the files of the site for malware. Without
+	 * one, the security plugin check recommends the free ReportedIP Malware
+	 * Scanner. Informational only.
+	 */
+	'malware_scanner_plugins'  => array(
+		'reportedip-malware-scanner/reportedip-malware-scanner.php',
+		'wordfence/wordfence.php',
+		'sucuri-scanner/sucuri.php',
+		'malcare-security/malcare.php',
+		'defender-security/wp-defender.php',
+		'shield-security/shield-security.php',
+		'wp-simple-firewall/wp-simple-firewall.php',
+		'security-ninja/security-ninja.php',
+		'secupress/secupress.php',
+		'jetpack-protect/jetpack-protect.php',
+		'gotmls/index.php',
+		'ninjascanner/ninjascanner.php',
 	),
 
 	/*
@@ -73,6 +94,7 @@ return array(
 		'limit-login-attempts-reloaded/limit-login-attempts-reloaded.php',
 		'limit-login-attempts/limit-login-attempts.php',
 		'wp-limit-login-attempts/wp-limit-login-attempts.php',
+		'wps-limit-login/wps-limit-login.php',
 		'brute-force-login-protection/brute-force-login-protection.php',
 		'login-lockdown/login-lockdown.php',
 		'simple-login-lockdown/simple-login-lockdown.php',

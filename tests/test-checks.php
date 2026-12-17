@@ -210,6 +210,34 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The release of 17 December 2026 is the first one for PHP 8.6, so 8.6.0
+	 * is no longer green by being newer than every known branch.
+	 */
+	public function test_the_december_release_is_green_only_where_the_fix_is_proven() {
+		$cases = array(
+			'8.2.37'           => 'pass',
+			'8.3.38'           => 'pass',
+			'8.4.29'           => 'pass',
+			'8.5.14'           => 'pass',
+			'8.6.1'            => 'pass',
+			'8.7.0'            => 'pass',
+			'8.5.14-1~deb13u1' => 'pass',
+			'8.6.0'            => '8.6.1',
+			'8.5.13'           => '8.5.14',
+			'8.4.28'           => '8.4.29',
+			'8.2.36'           => '8.2.37',
+			'8.4.27'           => '8.4.29',
+			'8.1.34'           => 'backport',
+		);
+
+		foreach ( $cases as $version => $expected ) {
+			$this->assertSame( $expected, CASCR_Checks_Core::php_dec2026_status( $version ), "PHP {$version}" );
+		}
+
+		$this->assertNotSame( 'fail', CASCR_Checks_Core::php2shell()['status'] );
+	}
+
+	/**
 	 * The maintenance check never moves the grade. Without a connector it
 	 * carries the recommendation and its link, with one it lists the plugin,
 	 * and with the CMS ADMINS plugin the recommendation is left out.
@@ -751,6 +779,29 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'only see plugins', $brute['summary'] );
 		$this->assertStringContainsString( 'only see plugins', $policy['summary'] );
+	}
+
+	/**
+	 * Without a malware scanner the check suggests one, with one it stays quiet.
+	 * Either way it is informational and never moves the grade.
+	 */
+	public function test_security_plugins_suggests_a_malware_scanner_only_when_none_is_active() {
+		$previous = get_option( 'active_plugins', array() );
+
+		update_option( 'active_plugins', array( 'loginizer/loginizer.php' ) );
+		$without = CASCR_Checks_Config::security_plugins();
+
+		update_option( 'active_plugins', array( 'reportedip-malware-scanner/reportedip-malware-scanner.php' ) );
+		$with = CASCR_Checks_Config::security_plugins();
+
+		update_option( 'active_plugins', $previous );
+
+		$this->assertSame( 0, $without['score'] );
+		$this->assertStringContainsString( 'reportedip-malware-scanner', $without['link']['url'] );
+		$this->assertSame( 0, $with['score'] );
+		$this->assertSame( '', $with['fix'] );
+		// Not installed in the test suite, so the item is the folder name.
+		$this->assertContains( 'reportedip-malware-scanner', $with['items'] );
 	}
 
 	/* ---------------------------------------------------------------------

@@ -49,8 +49,10 @@ class Test_CASCR_Icons extends WP_UnitTestCase {
 		CASCR_Icons::render( 'wp_debug', 18 );
 		$html = ob_get_clean();
 
-		// wp_kses lowercases viewBox; the HTML parser restores the case for SVG.
-		$this->assertStringStartsWith( '<svg class="cascr-icon" viewbox="0 0 24 24"', strtolower( $html ) );
+		// wp_kses lowercases viewBox and newer WordPress sorts the attributes.
+		$this->assertStringStartsWith( '<svg ', strtolower( $html ) );
+		$this->assertStringContainsString( 'class="cascr-icon"', $html );
+		$this->assertStringContainsString( 'viewbox="0 0 24 24"', strtolower( $html ) );
 		$this->assertStringContainsString( 'aria-hidden="true"', $html );
 		$this->assertStringContainsString( 'd="' . CASCR_Icons::PATHS['wp_debug'] . '"', $html );
 	}

@@ -634,19 +634,28 @@ class CASCR_Checks_Config extends CASCR_Checks_Base {
 	 * @return array
 	 */
 	public static function security_plugins() {
-		$active = self::active_from_list( 'security_plugins' );
-
-		if ( empty( $active ) ) {
-			return CASCR_Result::info( __( 'No security plugin from the known list is active.', 'security-check-report' ) );
-		}
-
-		return CASCR_Result::info(
-			sprintf(
+		$active  = self::active_from_list( 'security_plugins' );
+		$summary = empty( $active )
+			? __( 'No security plugin from the known list is active.', 'security-check-report' )
+			: sprintf(
 				/* translators: %d: number of active security plugins. */
 				_n( '%d security plugin is active.', '%d security plugins are active.', count( $active ), 'security-check-report' ),
 				count( $active )
-			),
-			$active
+			);
+
+		if ( ! empty( self::active_from_list( 'malware_scanner_plugins' ) ) ) {
+			return CASCR_Result::info( $summary, $active );
+		}
+
+		// The recommendation names our own plugin and says so; it never moves the grade.
+		return CASCR_Result::info(
+			$summary . ' ' . __( 'None of them scans the files of the site for malware.', 'security-check-report' ),
+			$active,
+			__( 'ReportedIP Malware Scanner, which we build ourselves, is free in the plugin directory. It runs on your own server and clears every file that matches its original on wordpress.org. This is a recommendation, not a finding, and it does not affect the grade.', 'security-check-report' ),
+			array(
+				'url'   => 'https://wordpress.org/plugins/reportedip-malware-scanner/',
+				'label' => __( 'ReportedIP Malware Scanner in the plugin directory', 'security-check-report' ),
+			)
 		);
 	}
 

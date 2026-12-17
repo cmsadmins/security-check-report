@@ -272,7 +272,7 @@ class CASCR_Registry {
 				'callback' => array( $c, 'php_version' ),
 			),
 			'php2shell'                => array(
-				'label'    => __( 'PHP2Shell and the PHP security release of 19 November 2026', 'security-check-report' ),
+				'label'    => __( 'PHP2Shell and the PHP security releases of November and December 2026', 'security-check-report' ),
 				'category' => self::CATEGORY_CORE,
 				'severity' => self::SEVERITY_CRITICAL,
 				'callback' => array( $c, 'php2shell' ),
