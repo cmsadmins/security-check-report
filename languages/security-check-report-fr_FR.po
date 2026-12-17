@@ -6486,6 +6486,18 @@ msgid ""
 "other vendors ship the fix under the old version number. The result also "
 "lists the PHP settings the November advisories name as preconditions."
 msgstr ""
+"Indique si le PHP en cours d'exécution contient le correctif de PHP2Shell, "
+"les deux failles critiques CVE-2026-109618 et CVE-2026-109619 du 21 octobre "
+"2026, la version de sécurité du 19 novembre 2026 avec 18 autres failles, "
+"dont sept critiques, et la version de sécurité critique du 17 décembre 2026 "
+"pour toutes les branches de PHP 8.2 à 8.6. Seul le numéro de version est lu "
+": PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 et 8.2.37 ou plus récent passent. Une "
+"version avec le correctif d'octobre mais sans celui de novembre ou de "
+"décembre donne un avertissement moins fort. Toute autre version donne un "
+"avertissement, jamais un échec, car Red Hat, Plesk, cPanel et d'autres "
+"fournisseurs livrent le correctif sous l'ancien numéro de version. Le "
+"résultat liste aussi les réglages PHP que les avis de novembre citent comme "
+"conditions préalables."
 
 #: config/docs.php:183
 msgid ""
@@ -6494,10 +6506,17 @@ msgid ""
 "ReportedIP Malware Scanner, which we build ourselves, is suggested. That is "
 "a recommendation, not a finding."
 msgstr ""
+"Rien à faire. Si plusieurs sont actives, vérifiez qu'elles ne se disputent "
+"pas les mêmes règles. Si aucune n'analyse les fichiers à la recherche de "
+"logiciels malveillants, l'extension gratuite ReportedIP Malware Scanner, que"
+" nous développons nous-mêmes, est proposée. C'est une recommandation, pas un"
+" constat."
 
 #: includes/checks/class-cascr-checks-config.php:652
 msgid "None of them scans the files of the site for malware."
 msgstr ""
+"Aucune n'analyse les fichiers du site à la recherche de logiciels "
+"malveillants."
 
 #: includes/checks/class-cascr-checks-config.php:654
 msgid ""
@@ -6506,10 +6525,14 @@ msgid ""
 " original on wordpress.org. This is a recommendation, not a finding, and it "
 "does not affect the grade."
 msgstr ""
+"ReportedIP Malware Scanner, que nous développons nous-mêmes, est gratuit "
+"dans le répertoire des extensions. Il fonctionne sur votre propre serveur et"
+" valide chaque fichier identique à son original sur wordpress.org. C'est une"
+" recommandation, pas un constat, et elle n'a aucun effet sur la note."
 
 #: includes/checks/class-cascr-checks-config.php:657
 msgid "ReportedIP Malware Scanner in the plugin directory"
-msgstr ""
+msgstr "ReportedIP Malware Scanner dans le répertoire des extensions"
 
 #. translators: %s: PHP version number.
 #: includes/checks/class-cascr-checks-core.php:310
@@ -6518,6 +6541,8 @@ msgid ""
 "PHP %s contains the fixes for PHP2Shell and for the PHP security releases of"
 " 19 November and 17 December 2026."
 msgstr ""
+"PHP %s contient les correctifs de PHP2Shell et des versions de sécurité PHP "
+"du 19 novembre et du 17 décembre 2026."
 
 #. translators: %s: PHP version number.
 #: includes/checks/class-cascr-checks-core.php:355
@@ -6527,6 +6552,9 @@ msgid ""
 "19 November 2026, but whether it also contains the critical PHP security "
 "release of 17 December 2026 cannot be read from the version number."
 msgstr ""
+"PHP %s contient les correctifs de PHP2Shell et de la version de sécurité PHP"
+" du 19 novembre 2026, mais le numéro de version ne permet pas de savoir s'il"
+" contient aussi la version de sécurité PHP critique du 17 décembre 2026."
 
 #. translators: 1: PHP version number, 2: first fixed version of that branch.
 #: includes/checks/class-cascr-checks-core.php:360
@@ -6536,7 +6564,11 @@ msgid ""
 "security release of 17 December 2026. Update to %2$s or newer, unless your "
 "host confirms a backport."
 msgstr ""
+"PHP %1$s contient les correctifs jusqu'à novembre 2026 mais pas la version "
+"de sécurité PHP critique du 17 décembre 2026. Mettez à jour vers %2$s ou "
+"plus récent, sauf si votre hébergeur confirme un rétroportage."
 
 #: includes/class-cascr-registry.php:275
 msgid "PHP2Shell and the PHP security releases of November and December 2026"
 msgstr ""
+"PHP2Shell et les versions de sécurité PHP de novembre et décembre 2026"

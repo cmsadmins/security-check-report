@@ -6418,6 +6418,17 @@ msgid ""
 "other vendors ship the fix under the old version number. The result also "
 "lists the PHP settings the November advisories name as preconditions."
 msgstr ""
+"Si el PHP en ejecución contiene la corrección de PHP2Shell, los dos fallos "
+"críticos CVE-2026-109618 y CVE-2026-109619 del 21 de octubre de 2026, la "
+"versión de seguridad del 19 de noviembre de 2026 con 18 fallos más, siete de"
+" ellos críticos, y la versión de seguridad crítica del 17 de diciembre de "
+"2026 para todas las ramas de PHP 8.2 a 8.6. Solo se lee el número de "
+"versión: pasan PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 y 8.2.37 o posterior. Una "
+"versión con la corrección de octubre pero sin la de noviembre o diciembre es"
+" un aviso menor. Cualquier otra versión es un aviso, nunca un fallo, porque "
+"Red Hat, Plesk, cPanel y otros proveedores entregan la corrección con el "
+"número de versión antiguo. El resultado también lista los ajustes de PHP que"
+" los avisos de noviembre citan como requisitos previos."
 
 #: config/docs.php:183
 msgid ""
@@ -6426,10 +6437,14 @@ msgid ""
 "ReportedIP Malware Scanner, which we build ourselves, is suggested. That is "
 "a recommendation, not a finding."
 msgstr ""
+"Nada que hacer. Si hay varios activos, comprueba que no se disputen las "
+"mismas reglas. Si ninguno analiza los archivos en busca de malware, se "
+"sugiere el plugin gratuito ReportedIP Malware Scanner, que desarrollamos "
+"nosotros mismos. Es una recomendación, no un hallazgo."
 
 #: includes/checks/class-cascr-checks-config.php:652
 msgid "None of them scans the files of the site for malware."
-msgstr ""
+msgstr "Ninguno de ellos analiza los archivos del sitio en busca de malware."
 
 #: includes/checks/class-cascr-checks-config.php:654
 msgid ""
@@ -6438,10 +6453,14 @@ msgid ""
 " original on wordpress.org. This is a recommendation, not a finding, and it "
 "does not affect the grade."
 msgstr ""
+"ReportedIP Malware Scanner, que desarrollamos nosotros mismos, es gratuito "
+"en el directorio de plugins. Se ejecuta en tu propio servidor y da por "
+"buenos todos los archivos que coinciden con su original en wordpress.org. Es"
+" una recomendación, no un hallazgo, y no afecta a la nota."
 
 #: includes/checks/class-cascr-checks-config.php:657
 msgid "ReportedIP Malware Scanner in the plugin directory"
-msgstr ""
+msgstr "ReportedIP Malware Scanner en el directorio de plugins"
 
 #. translators: %s: PHP version number.
 #: includes/checks/class-cascr-checks-core.php:310
@@ -6450,6 +6469,8 @@ msgid ""
 "PHP %s contains the fixes for PHP2Shell and for the PHP security releases of"
 " 19 November and 17 December 2026."
 msgstr ""
+"PHP %s contiene las correcciones de PHP2Shell y de las versiones de "
+"seguridad de PHP del 19 de noviembre y del 17 de diciembre de 2026."
 
 #. translators: %s: PHP version number.
 #: includes/checks/class-cascr-checks-core.php:355
@@ -6459,6 +6480,10 @@ msgid ""
 "19 November 2026, but whether it also contains the critical PHP security "
 "release of 17 December 2026 cannot be read from the version number."
 msgstr ""
+"PHP %s contiene las correcciones de PHP2Shell y de la versión de seguridad "
+"de PHP del 19 de noviembre de 2026, pero el número de versión no permite "
+"saber si también contiene la versión de seguridad crítica de PHP del 17 de "
+"diciembre de 2026."
 
 #. translators: 1: PHP version number, 2: first fixed version of that branch.
 #: includes/checks/class-cascr-checks-core.php:360
@@ -6468,7 +6493,13 @@ msgid ""
 "security release of 17 December 2026. Update to %2$s or newer, unless your "
 "host confirms a backport."
 msgstr ""
+"PHP %1$s contiene las correcciones hasta noviembre de 2026 pero no la "
+"versión de seguridad crítica de PHP del 17 de diciembre de 2026. Actualiza a"
+" %2$s o posterior, salvo que tu proveedor de alojamiento confirme un "
+"backport."
 
 #: includes/class-cascr-registry.php:275
 msgid "PHP2Shell and the PHP security releases of November and December 2026"
 msgstr ""
+"PHP2Shell y las versiones de seguridad de PHP de noviembre y diciembre de "
+"2026"

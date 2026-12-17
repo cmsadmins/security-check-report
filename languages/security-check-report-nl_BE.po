@@ -6366,6 +6366,17 @@ msgid ""
 "other vendors ship the fix under the old version number. The result also "
 "lists the PHP settings the November advisories name as preconditions."
 msgstr ""
+"Of de draaiende PHP de fix voor PHP2Shell bevat, de twee kritieke lekken "
+"CVE-2026-109618 en CVE-2026-109619 van 21 oktober 2026, de "
+"beveiligingsrelease van 19 november 2026 met 18 andere lekken, waarvan zeven"
+" kritiek, en de kritieke beveiligingsrelease van 17 december 2026 voor alle "
+"branches van PHP 8.2 tot 8.6. Alleen het versienummer wordt gelezen: PHP "
+"8.6.1, 8.5.14, 8.4.29, 8.3.38 en 8.2.37 of nieuwer slagen. Een versie met de"
+" fix van oktober maar zonder die van november of december is een kleinere "
+"waarschuwing. Elke andere versie is een waarschuwing, nooit een fout, omdat "
+"Red Hat, Plesk, cPanel en andere leveranciers de fix onder het oude "
+"versienummer leveren. Het resultaat toont ook de PHP-instellingen die de "
+"adviezen van november als voorwaarde noemen."
 
 #: config/docs.php:183
 msgid ""
@@ -6374,10 +6385,14 @@ msgid ""
 "ReportedIP Malware Scanner, which we build ourselves, is suggested. That is "
 "a recommendation, not a finding."
 msgstr ""
+"Niets te doen. Als er meerdere actief zijn, controleer dan dat ze niet om "
+"dezelfde regels strijden. Als geen ervan de bestanden op malware scant, "
+"wordt de gratis ReportedIP Malware Scanner voorgesteld, die we zelf bouwen. "
+"Dat is een aanbeveling, geen bevinding."
 
 #: includes/checks/class-cascr-checks-config.php:652
 msgid "None of them scans the files of the site for malware."
-msgstr ""
+msgstr "Geen ervan scant de bestanden van de site op malware."
 
 #: includes/checks/class-cascr-checks-config.php:654
 msgid ""
@@ -6386,10 +6401,14 @@ msgid ""
 " original on wordpress.org. This is a recommendation, not a finding, and it "
 "does not affect the grade."
 msgstr ""
+"ReportedIP Malware Scanner, die we zelf bouwen, is gratis in de plugin-"
+"directory. Hij draait op je eigen server en keurt elk bestand goed dat "
+"overeenkomt met het origineel op wordpress.org. Dit is een aanbeveling, geen"
+" bevinding, en heeft geen invloed op het cijfer."
 
 #: includes/checks/class-cascr-checks-config.php:657
 msgid "ReportedIP Malware Scanner in the plugin directory"
-msgstr ""
+msgstr "ReportedIP Malware Scanner in de plugin-directory"
 
 #. translators: %s: PHP version number.
 #: includes/checks/class-cascr-checks-core.php:310
@@ -6398,6 +6417,8 @@ msgid ""
 "PHP %s contains the fixes for PHP2Shell and for the PHP security releases of"
 " 19 November and 17 December 2026."
 msgstr ""
+"PHP %s bevat de fixes voor PHP2Shell en voor de PHP-beveiligingsreleases van"
+" 19 november en 17 december 2026."
 
 #. translators: %s: PHP version number.
 #: includes/checks/class-cascr-checks-core.php:355
@@ -6407,6 +6428,9 @@ msgid ""
 "19 November 2026, but whether it also contains the critical PHP security "
 "release of 17 December 2026 cannot be read from the version number."
 msgstr ""
+"PHP %s bevat de fixes voor PHP2Shell en voor de PHP-beveiligingsrelease van "
+"19 november 2026, maar of het ook de kritieke PHP-beveiligingsrelease van 17"
+" december 2026 bevat, is niet uit het versienummer af te lezen."
 
 #. translators: 1: PHP version number, 2: first fixed version of that branch.
 #: includes/checks/class-cascr-checks-core.php:360
@@ -6416,7 +6440,11 @@ msgid ""
 "security release of 17 December 2026. Update to %2$s or newer, unless your "
 "host confirms a backport."
 msgstr ""
+"PHP %1$s bevat de fixes tot en met november 2026 maar niet de kritieke PHP-"
+"beveiligingsrelease van 17 december 2026. Update naar %2$s of nieuwer, "
+"tenzij je hostingprovider een backport bevestigt."
 
 #: includes/class-cascr-registry.php:275
 msgid "PHP2Shell and the PHP security releases of November and December 2026"
 msgstr ""
+"PHP2Shell en de PHP-beveiligingsreleases van november en december 2026"
