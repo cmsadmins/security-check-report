@@ -176,6 +176,28 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Ubuntu 24.04 and later hide the revision, the package database has it.
+	 */
+	public function test_the_package_revision_is_read_only_for_a_distribution_php() {
+		$file = wp_tempnam( 'dpkg' );
+		file_put_contents(
+			$file,
+			"Package: php8.3-cli\nStatus: install ok installed\nVersion: 9.9.9-1\n\n"
+			. "Package: php8.3-common\nStatus: install ok installed\nArchitecture: amd64\nVersion: 8.3.6-0ubuntu0.24.04.15\nDescription: x\n\n"
+			. "Package: php8.1-common\nStatus: deinstall ok config-files\nVersion: 8.1.2-1ubuntu2.30\n"
+		);
+
+		$this->assertSame( '8.3.6-0ubuntu0.24.04.15', CASCR_Checks_Core::php_build( '8.3.6', '/usr/bin', $file ) );
+		$this->assertSame( '8.3.6', CASCR_Checks_Core::php_build( '8.3.6', '/usr/local/bin', $file ), 'self-built' );
+		$this->assertSame( '8.3.7', CASCR_Checks_Core::php_build( '8.3.7', '/usr/bin', $file ), 'other upstream number' );
+		$this->assertSame( '8.1.2', CASCR_Checks_Core::php_build( '8.1.2', '/usr/bin', $file ), 'removed package' );
+		$this->assertSame( '8.4.1', CASCR_Checks_Core::php_build( '8.4.1', '/usr/bin', $file ), 'unknown package' );
+		$this->assertSame( '8.1.2-1ubuntu2.29', CASCR_Checks_Core::php_build( '8.1.2-1ubuntu2.29', '/usr/bin', $file ), 'revision already known' );
+		unlink( $file );
+		$this->assertSame( '8.3.6', CASCR_Checks_Core::php_build( '8.3.6', '/usr/bin', $file ), 'unreadable' );
+	}
+
+	/**
 	 * The release of 19 November 2026 moves the bar one patch level up. A
 	 * version with the October fix only is a warning, never green.
 	 */
@@ -190,6 +212,16 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 			'8.4.28-1~deb13u1'               => 'pass',
 			'7.2.24-0ubuntu0.18.04.17+esm15' => 'pass',
 			'7.0.33-0ubuntu0.16.04.16+esm23' => 'pass',
+			'5.5.9+dfsg-1ubuntu4.29+esm19'   => 'pass',
+			'7.4.3-4ubuntu2.29+esm6'         => 'pass',
+			'8.1.2-1ubuntu2.29'              => 'pass',
+			'8.3.6-0ubuntu0.24.04.14'        => 'pass',
+			'8.5.4-0ubuntu1.6'               => 'pass',
+			'8.5.9-0ubuntu2.2'               => 'pass',
+			'7.4.3-4ubuntu2.29+esm5'         => 'backport',
+			'8.1.2-1ubuntu2.28'              => 'backport',
+			'8.5.4-0ubuntu1.5'               => '8.5.13',
+			'8.5.9-0ubuntu2.1'               => '8.5.13',
 			'8.4.27'                         => '8.4.28',
 			'8.5.12'                         => '8.5.13',
 			'8.3.6-0ubuntu0.24.04.13'        => '8.3.37',
@@ -222,6 +254,16 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 			'8.6.1'            => 'pass',
 			'8.7.0'            => 'pass',
 			'8.5.14-1~deb13u1' => 'pass',
+			'8.1.2-1ubuntu2.30'       => 'pass',
+			'8.3.6-0ubuntu0.24.04.15' => 'pass',
+			'8.5.4-0ubuntu1.9'        => 'pass',
+			'8.5.9-0ubuntu2.5'        => 'pass',
+			'8.5.4-0ubuntu1.10'       => 'pass',
+			'8.1.2-1ubuntu2.29'       => 'backport',
+			'8.3.6-0ubuntu0.24.04.14' => '8.3.38',
+			'8.5.4-0ubuntu1.8'        => '8.5.14',
+			'8.5.9-0ubuntu2.4'        => '8.5.14',
+			'7.4.3-4ubuntu2.29+esm6'  => 'backport',
 			'8.6.0'            => '8.6.1',
 			'8.5.13'           => '8.5.14',
 			'8.4.28'           => '8.4.29',

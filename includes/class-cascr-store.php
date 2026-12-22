@@ -228,6 +228,8 @@ class CASCR_Store {
 	 * @return array
 	 */
 	public static function last_run() {
+		self::drop_expired_mutes();
+
 		$run = self::normalize( get_option( self::OPTION_LAST, array() ) );
 
 		// A run written before this shape existed carries mute flags that were
@@ -410,9 +412,11 @@ class CASCR_Store {
 	 * @param string $id     Test identifier.
 	 * @param array  $result The result being muted.
 	 * @param string $mode   IGNORE_PERMANENT or IGNORE_UNTIL_CHANGED.
+	 * @param int    $days   Days after which the finding returns, 0 for no limit.
+	 * @param string $reason Why the finding is accepted.
 	 * @return bool
 	 */
-	public static function ignore( $id, $result, $mode = self::IGNORE_UNTIL_CHANGED ) {
+	public static function ignore( $id, $result, $mode = self::IGNORE_UNTIL_CHANGED, $days = 0, $reason = '' ) {
 		if ( ! CASCR_Registry::exists( $id ) ) {
 			return false;
 		}
@@ -426,6 +430,8 @@ class CASCR_Store {
 			'mode'       => $mode,
 			'hash'       => self::fingerprint( $result ),
 			'ignored_at' => time(),
+			'until'      => $days > 0 ? time() + $days * DAY_IN_SECONDS : 0,
+			'reason'     => $reason,
 		);
 
 		$saved = update_option( self::OPTION_IGNORED, $ignored, false );
@@ -518,6 +524,42 @@ class CASCR_Store {
 	}
 
 	/**
+	 * Whether the time limit of a mute has passed. Entries written before
+	 * 2.5.6 have none.
+	 *
+	 * @param array $entry One entry of ignored().
+	 * @return bool
+	 */
+	private static function mute_expired( $entry ) {
+		return ! empty( $entry['until'] ) && $entry['until'] <= time();
+	}
+
+	/**
+	 * Forgets mutes whose time is up and rescores the stored run.
+	 *
+	 * Without the rescoring the grade and the counts would leave out a finding
+	 * the list shows again. The entries are gone before last_run() is read
+	 * again, so this cannot call itself twice.
+	 */
+	private static function drop_expired_mutes() {
+		$ignored = self::ignored();
+		$active  = array();
+
+		foreach ( $ignored as $id => $entry ) {
+			if ( ! self::mute_expired( $entry ) ) {
+				$active[ $id ] = $entry;
+			}
+		}
+
+		if ( count( $active ) === count( $ignored ) ) {
+			return;
+		}
+
+		update_option( self::OPTION_IGNORED, $active, false );
+		self::recount_run();
+	}
+
+	/**
 	 * Whether a result should currently be hidden.
 	 *
 	 * @param string $id     Test identifier.
@@ -527,7 +569,7 @@ class CASCR_Store {
 	public static function is_ignored( $id, $result ) {
 		$ignored = self::ignored();
 
-		if ( ! isset( $ignored[ $id ] ) ) {
+		if ( ! isset( $ignored[ $id ] ) || self::mute_expired( $ignored[ $id ] ) ) {
 			return false;
 		}
 

@@ -556,16 +556,63 @@ class CASCR_Admin {
 					<a class="cascr-result__link" href="#cascr-doc-<?php echo esc_attr( $id ); ?>" data-cascr-doc="<?php echo esc_attr( $id ); ?>" aria-describedby="cascr-label-<?php echo esc_attr( $id ); ?>">
 						<?php esc_html_e( 'Read more about this check', 'security-check-report' ); ?>
 					</a>
-					<button type="button" class="button button-link cascr-result__mute" data-cascr-mute="<?php echo esc_attr( $id ); ?>" aria-describedby="cascr-label-<?php echo esc_attr( $id ); ?>">
-						<?php echo $muted ? esc_html__( 'Unmute', 'security-check-report' ) : esc_html__( 'Mute this finding', 'security-check-report' ); ?>
-					</button>
 					<?php if ( $muted ) : ?>
-						<span class="cascr-result__muted-note"><?php esc_html_e( 'Muted until the finding changes.', 'security-check-report' ); ?></span>
+						<button type="button" class="button button-link cascr-result__mute" data-cascr-mute="<?php echo esc_attr( $id ); ?>" aria-describedby="cascr-label-<?php echo esc_attr( $id ); ?>">
+							<?php esc_html_e( 'Unmute', 'security-check-report' ); ?>
+						</button>
+						<span class="cascr-result__muted-note"><?php echo esc_html( self::mute_note( $id ) ); ?></span>
+					<?php else : ?>
+						<details class="cascr-result__mute">
+							<summary aria-describedby="cascr-label-<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Mute this finding', 'security-check-report' ); ?></summary>
+							<div class="cascr-result__mute-form">
+								<label>
+									<?php esc_html_e( 'Until', 'security-check-report' ); ?>
+									<select data-cascr-mute-days>
+										<option value="0"><?php esc_html_e( 'the finding changes', 'security-check-report' ); ?></option>
+										<option value="30"><?php esc_html_e( 'it changes, 30 days at most', 'security-check-report' ); ?></option>
+										<option value="90"><?php esc_html_e( 'it changes, 90 days at most', 'security-check-report' ); ?></option>
+									</select>
+								</label>
+								<label>
+									<?php esc_html_e( 'Reason (optional)', 'security-check-report' ); ?>
+									<input type="text" maxlength="200" data-cascr-mute-reason>
+								</label>
+								<button type="button" class="button" data-cascr-mute="<?php echo esc_attr( $id ); ?>" aria-describedby="cascr-label-<?php echo esc_attr( $id ); ?>">
+									<?php esc_html_e( 'Mute', 'security-check-report' ); ?>
+								</button>
+							</div>
+						</details>
 					<?php endif; ?>
 				</div>
 			</div>
 		</details>
 		<?php
+	}
+
+	/**
+	 * How long a muted finding stays quiet, and why it was muted.
+	 *
+	 * @param string $id Test identifier.
+	 * @return string
+	 */
+	private static function mute_note( $id ) {
+		$ignored = CASCR_Store::ignored();
+		$entry   = isset( $ignored[ $id ] ) ? $ignored[ $id ] : array();
+
+		$note = empty( $entry['until'] )
+			? __( 'Muted until the finding changes.', 'security-check-report' )
+			: sprintf(
+				/* translators: %s: date. */
+				__( 'Muted until the finding changes, but no longer than %s.', 'security-check-report' ),
+				wp_date( get_option( 'date_format' ), $entry['until'] )
+			);
+
+		if ( ! empty( $entry['reason'] ) ) {
+			/* translators: %s: reason the site owner entered. */
+			$note .= ' ' . sprintf( __( 'Reason: %s', 'security-check-report' ), $entry['reason'] );
+		}
+
+		return $note;
 	}
 
 	/**

@@ -52,7 +52,7 @@ class Test_CASCR_Http extends WP_UnitTestCase {
 		$answer = isset( $this->routes[ $path ] ) ? $this->routes[ $path ] : array( 404, 'Not Found' );
 
 		return array(
-			'headers'  => array(),
+			'headers'  => isset( $answer[2] ) ? $answer[2] : array(),
 			'body'     => $answer[1],
 			'response' => array(
 				'code'    => $answer[0],
@@ -70,6 +70,28 @@ class Test_CASCR_Http extends WP_UnitTestCase {
 	 */
 	private function serve( $path, $code, $body ) {
 		$this->routes[ (string) wp_parse_url( home_url( '/' . $path ), PHP_URL_PATH ) ] = array( $code, $body );
+	}
+
+	public function test_security_txt() {
+		$future = gmdate( 'Y-m-d\TH:i:s\Z', time() + MONTH_IN_SECONDS );
+		$cases  = array(
+			'missing'       => array( 404, 'Not Found', 'pass' ),
+			'soft 404'      => array( 200, '<html><body>Contact: us</body></html>', 'pass' ),
+			'slash added'   => array( 301, '', 'pass', array( 'location' => home_url( '/.well-known/security.txt/' ) ) ),
+			'redirect'      => array( 301, '', 'inconclusive', array( 'location' => 'https://example.net/security.txt' ) ),
+			'forbidden'     => array( 403, '', 'inconclusive' ),
+			'valid'         => array( 200, "# hi\r\nContact: mailto:a@example.com\r\nExpires: {$future}\r\n", 'pass' ),
+			'expired'       => array( 200, "Contact: mailto:a@example.com\nExpires: 2020-01-01T00:00:00Z\n", 'warn' ),
+			'no expiry'     => array( 200, "Contact: mailto:a@example.com\n", 'warn' ),
+			'empty contact' => array( 200, "Contact:\nExpires: {$future}\n", 'warn' ),
+			'bad date'      => array( 200, "Contact: mailto:a@example.com\nExpires: soonish\n", 'warn' ),
+		);
+
+		foreach ( $cases as $name => $case ) {
+			CASCR_Http::reset();
+			$this->routes['/.well-known/security.txt'] = array( $case[0], $case[1], isset( $case[3] ) ? $case[3] : array() );
+			$this->assertSame( $case[2], CASCR_Checks_Network::security_txt()['status'], $name );
+		}
 	}
 
 	public function test_a_body_served_with_200_or_206_is_public() {

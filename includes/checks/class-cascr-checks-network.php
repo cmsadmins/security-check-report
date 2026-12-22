@@ -721,6 +721,88 @@ class CASCR_Checks_Network extends CASCR_Checks_Base {
 	}
 
 	/**
+	 * Does the site publish a valid security.txt (RFC 9116)?
+	 *
+	 * The file is optional, so a missing one is information and never a
+	 * finding. A published one that misleads its reader is.
+	 *
+	 * @return array
+	 */
+	public static function security_txt() {
+		// The file belongs to the host, also when WordPress sits in a subfolder.
+		$home = wp_parse_url( home_url() );
+		$url  = $home['scheme'] . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' ) . '/.well-known/security.txt';
+
+		// A redirect may lead to another host, and the plugin only talks to this one.
+		$response = CASCR_Http::get(
+			$url,
+			array(
+				'redirection'         => 0,
+				'limit_response_size' => 65536,
+			)
+		);
+		$code     = (int) wp_remote_retrieve_response_code( $response );
+
+		// With pretty permalinks WordPress sends an unknown address to the same
+		// one with a trailing slash, so this redirect means the file is missing.
+		$missing = 404 === $code || 410 === $code || wp_remote_retrieve_header( $response, 'location' ) === $url . '/';
+
+		if ( is_wp_error( $response ) || ( 200 !== $code && ! $missing ) ) {
+			return CASCR_Result::inconclusive(
+				__( 'Whether the site has a security.txt could not be determined.', 'security-check-report' ),
+				__( 'Open /.well-known/security.txt in the browser. A redirect, a firewall or a blocked request to your own site prevents the check.', 'security-check-report' )
+			);
+		}
+
+		$body    = wp_remote_retrieve_body( $response );
+		$contact = preg_match_all( '/^Contact:[ \t]*(\S+)/mi', $body, $contacts );
+		$expires = preg_match( '/^Expires:[ \t]*(\S.*)$/mi', $body, $date );
+
+		// Many sites answer every address with 200 and their own error page.
+		if ( $missing || ( ! $contact && ! $expires ) ) {
+			return CASCR_Result::info(
+				__( 'The site has no security.txt. The file is optional and tells people who find a flaw whom to contact.', 'security-check-report' ),
+				array(),
+				__( 'Put a text file with a Contact line and an Expires line at /.well-known/security.txt.', 'security-check-report' )
+			);
+		}
+
+		$problems = array();
+
+		if ( ! $contact ) {
+			$problems[] = __( 'The Contact line is missing.', 'security-check-report' );
+		}
+
+		$until = $expires ? strtotime( trim( $date[1] ) ) : false;
+
+		if ( ! $expires ) {
+			$problems[] = __( 'The Expires line is missing.', 'security-check-report' );
+		} elseif ( false === $until ) {
+			$problems[] = __( 'The date in the Expires line cannot be read.', 'security-check-report' );
+		} elseif ( $until < time() ) {
+			$problems[] = sprintf(
+				/* translators: %s: date. */
+				__( 'The file expired on %s.', 'security-check-report' ),
+				date_i18n( get_option( 'date_format' ), $until )
+			);
+		}
+
+		if ( ! empty( $problems ) ) {
+			return CASCR_Result::warn(
+				__( 'The security.txt of this site is incomplete or out of date.', 'security-check-report' ),
+				4,
+				$problems,
+				__( 'Name a reachable contact and set the Expires line to a date less than a year ahead, in the form 2027-12-31T23:59:59Z.', 'security-check-report' )
+			);
+		}
+
+		return CASCR_Result::pass(
+			__( 'The security.txt names a contact and is up to date.', 'security-check-report' ),
+			self::cap( $contacts[1] )
+		);
+	}
+
+	/**
 	 * Is the XML-RPC endpoint answering?
 	 *
 	 * @return array

@@ -5,17 +5,17 @@ Tags: security, php2shell, audit, hardening, vibe coding
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.5
+Stable tag: 2.5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Read-only security audit for WordPress: 64 checks including the critical PHP security release of 17 December 2026, PHP2Shell and NGINX2Root.
+Read-only security audit for WordPress: 65 checks including PHP2Shell, the PHP security release of 17 December 2026 and NGINX2Root.
 
 == Description ==
 
-Security Check Report looks at 64 aspects of a WordPress installation and turns the findings into a graded report. It changes no setting, no file and no account. It stores its own results in the database, and it writes one temporary file in the uploads folder that is deleted again in the same request.
+Security Check Report looks at 65 aspects of a WordPress installation and turns the findings into a graded report. It changes no setting, no file and no account. It stores its own results in the database, and it writes one temporary file in the uploads folder that is deleted again in the same request.
 
-The report opens with the five things worth doing first, not with a table of 64 rows. Every finding says what was found, why it matters and what to do about it.
+The report opens with the five things worth doing first, not with a table of 65 rows. Every finding says what was found, why it matters and what to do about it.
 
 https://www.youtube.com/watch?v=yNK1Y0D8HBc
 
@@ -37,7 +37,7 @@ PHP2Shell is the name for two critical flaws in the PHP core that let an attacke
 
 The check reads the PHP version your site actually runs on and answers in plain words:
 
-* **Green:** PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37 or newer. All three releases are in place.
+* **Green:** PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37 or newer. All three releases are in place. The patched packages of Ubuntu 22.04, 24.04 and 26.04 are green too, recognised by the revision in the package database of the server.
 * **Orange:** the version misses the December release, the November release or the PHP2Shell fix, or neither can be read from the version number. Update PHP, or have your host confirm the backport. Red Hat, Plesk and cPanel often keep the old number after patching, so orange is a question to your host, not a verdict.
 
 The result also lists the PHP settings the November advisories name as preconditions, such as session.upload_progress.enabled, so you can set the interim measures while you wait for the package.
@@ -74,7 +74,7 @@ Start a run on the Security Check screen or with `wp security-check run`. Both c
 
 **Accounts and access.** Guessable passwords, predictable administrator names, how many accounts hold administrator rights and which have gone dormant, roles below administrator holding capabilities they should not have, open registration and the role it hands out, two-factor coverage per administrator, the application password inventory including when each was last used and from where.
 
-**Network and transport.** HTTPS and the redirect from http, TLS certificate expiry and negotiated protocol, the security headers and their quality rather than their mere presence, cookie attributes, CORS, exposed software versions, legacy discovery tags, XML-RPC, user enumeration, REST routes that accept writes without checking permissions, and whether the client address can be faked through forwarded headers.
+**Network and transport.** HTTPS and the redirect from http, TLS certificate expiry and negotiated protocol, the security headers and their quality rather than their mere presence, cookie attributes, CORS, exposed software versions, legacy discovery tags, security.txt, XML-RPC, user enumeration, REST routes that accept writes without checking permissions, and whether the client address can be faked through forwarded headers.
 
 **Transparency and disclosure.** Whether AI-generated content carries a machine-readable label and whether visitors are told when they are talking to an AI system, which Article 50 of the EU AI Act has asked for since 2 August 2026. The disclosure plugins in the directory are recognised by their folder and by the settings they write, so a plugin that was installed and never set up is not mistaken for an answer. A site that publishes no AI output has nothing to label, so this one only ever warns and barely moves the grade.
 
@@ -110,7 +110,7 @@ The plugin needs PHP 7.4 or newer and WordPress 7.0 or newer. Running the checks
 
 = Is my server affected by the PHP security release of 17 December 2026? =
 
-The PHP team released fixes rated critical for every supported branch on 17 December 2026: PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37. For PHP 8.2 it is one of the last releases, the branch reaches its end of life on 31 December 2026. The PHP2Shell check reads the version your site runs on and is green only from these versions on. A server that has the November release but not the December one gets a smaller warning with the version to update to. Ubuntu, Debian and Red Hat packages keep their old number after a backport, so for those the check stays orange until your host confirms the fix.
+The PHP team released fixes rated critical for every supported branch on 17 December 2026: PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37. For PHP 8.2 it is one of the last releases, the branch reaches its end of life on 31 December 2026. The PHP2Shell check reads the version your site runs on and is green only from these versions on. A server that has the November release but not the December one gets a smaller warning with the version to update to. It closes 15 flaws, five of them critical, among them CVE-2026-151070 in the MySQL driver and CVE-2026-150630 and CVE-2026-151113 in the Apache module. The patched packages of Ubuntu 22.04, 24.04 and 26.04 are recognised by their revision (USN-9888-1). Debian and Red Hat packages keep their old number after a backport, so for those the check stays orange until your host confirms the fix.
 
 = Is my server affected by PHP2Shell (CVE-2026-109618, CVE-2026-109619) or the PHP release of 19 November 2026? =
 
@@ -118,7 +118,7 @@ PHP2Shell is the name for two critical flaws in the PHP core, rated CVSS 9.2. A 
 
 The check reads the PHP version the site actually runs on and says one of three things:
 
-* **Green:** all fixes up to December 2026 are proven. That is the case for PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 or newer within each branch.
+* **Green:** all fixes up to December 2026 are proven. That is the case for PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 or newer within each branch, and for the patched packages of Ubuntu 22.04, 24.04 and 26.04.
 * **Orange, smaller:** the PHP2Shell fix is proven, the November or December release is not. Update to the next patch level, or have your host confirm the backport.
 * **Orange:** neither fix can be proven from the version number. Red Hat, Plesk, cPanel and self-built packages often keep the old number after a backport, so an orange result means "update, or have your host confirm the backport", not "you have been hacked".
 
@@ -153,7 +153,7 @@ Only to `api.wordpress.org`, to the same endpoints WordPress itself uses for its
 
 WordPress.org [privacy policy](https://wordpress.org/about/privacy/) and [terms of service](https://wordpress.org/about/terms-of-service/).
 
-The remaining requests go to your own site, because several checks can only be answered from the outside: whether a file is served, whether a header is sent, whether a directory is listed. There is no telemetry and no reporting back to the plugin author.
+The remaining requests go to your own site, because several checks can only be answered from the outside: whether a file such as security.txt is served, whether a header is sent, whether a directory is listed. There is no telemetry and no reporting back to the plugin author.
 
 One of those requests to your own site does not use the WordPress HTTP API. The certificate check opens a plain TLS connection to your own host name on port 443 to read the expiry date, because the HTTP API does not hand the certificate back. The target is still your own site and nothing leaves it, but `WP_HTTP_BLOCK_EXTERNAL` and the `pre_http_request` and `http_request_args` filters do not apply to that one connection.
 
@@ -163,7 +163,7 @@ A handful of options in your database, all removed when you delete the plugin:
 
 * the last run and the one before it, so the report can show what changed
 * the history of the last 24 runs, each one holding the date, the grade, the risk score and a single character per check, which is what the progress display reads
-* which findings you have muted, together with a fingerprint of what they said
+* which findings you have muted, together with a fingerprint of what they said, the time limit and the reason if you entered one
 * a baseline recorded on the first run, holding plugin authors, role definitions and the list of must-use plugins and drop-ins, so later runs can spot changes
 * the number of failing checks from the last run, so the count on the menu entry does not have to load a whole run on every admin page
 * the moment you agreed to the run, so you are not asked again on every visit
@@ -204,7 +204,7 @@ Because it could not get an answer, usually a blocked outbound request or a file
 
 = A finding does not apply to my setup. What now? =
 
-Mute it. The plugin hides the finding and stores a fingerprint of what it was reporting. As soon as the content changes, for instance one more affected file, it comes back on its own.
+Mute it. The plugin hides the finding and stores a fingerprint of what it was reporting. As soon as the content changes, for instance one more affected file, it comes back on its own. You can also set a limit of 30 or 90 days, after which the finding returns in any case, and note why you accepted it.
 
 That is the difference between accepting a known state and going blind to it, and it is why muting is offered instead of a permanent dismissal by default.
 
@@ -214,7 +214,7 @@ Monthly is a reasonable baseline, plus a run after any larger change: a migratio
 
 = What happens when I re-check a single task? =
 
-That one check runs again, its result replaces the old one in the stored run, and the grade is recalculated from what is then stored. It takes a few seconds, so you can fix something and see the result without sitting through 62 checks.
+That one check runs again, its result replaces the old one in the stored run, and the grade is recalculated from what is then stored. It takes a few seconds, so you can fix something and see the result without sitting through all 65 checks.
 
 The history is left alone, because one check is not a run. As long as the stored run carries results from more than one pass, the page says how many checks were re-checked on their own and when the last full pass was, so the grade is never presented as something it is not.
 
@@ -291,6 +291,19 @@ If a check reports something you believe is wrong, a GitHub issue with the findi
 == Changelog ==
 
 Releases before 2.2.0 are listed in changelog.txt.
+
+= 2.5.6 =
+
+**Added**
+* A check for security.txt (RFC 9116): it reports a file that names no contact or has expired. A missing file is only a note and costs no points.
+* Muting a finding can be limited to 30 or 90 days and can carry a reason. Existing mutes stay as they are.
+
+**Changed**
+* The PHP2Shell check names the flaws of the PHP security release of 17 December 2026: 15, five of them critical, among them CVE-2026-151070 in the MySQL driver.
+* PHP 8.2 reaches its end of life on 31 December 2026, so the advice for old branches is now PHP 8.3 or newer.
+
+**Fixed**
+* Patched Ubuntu servers are green in the PHP2Shell check. The packages of Ubuntu 22.04, 24.04 and 26.04 with the November and December fixes (USN-9185-1, USN-9888-1) were not known and led to a warning.
 
 = 2.5.5 =
 
@@ -503,6 +516,9 @@ Every check was read against the sources it cites: php.net, the WordPress handbo
 * Unified the colour scheme and fixed several layout issues
 
 == Upgrade Notice ==
+
+= 2.5.6 =
+Patched Ubuntu servers are green in the PHP2Shell check, muting can end after 30 or 90 days, and security.txt is checked.
 
 = 2.5.5 =
 Recognises ReportedIP Hive in the login and two-factor checks and no longer asks nginx sites for an .htaccess file.

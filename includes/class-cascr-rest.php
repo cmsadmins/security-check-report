@@ -121,6 +121,18 @@ class CASCR_REST {
 						'enum'    => array( CASCR_Store::IGNORE_UNTIL_CHANGED, CASCR_Store::IGNORE_PERMANENT ),
 						'default' => CASCR_Store::IGNORE_UNTIL_CHANGED,
 					),
+					'days'   => array(
+						'type'    => 'integer',
+						'enum'    => array( 0, 30, 90 ),
+						'default' => 0,
+					),
+					'reason' => array(
+						'type'              => 'string',
+						'maxLength'         => 200,
+						'default'           => '',
+						'validate_callback' => 'rest_validate_request_arg',
+						'sanitize_callback' => 'sanitize_text_field',
+					),
 				),
 			)
 		);
@@ -328,7 +340,7 @@ class CASCR_REST {
 			);
 		}
 
-		CASCR_Store::ignore( $id, $result, $request['mode'] );
+		CASCR_Store::ignore( $id, $result, $request['mode'], $request['days'], $request['reason'] );
 
 		return rest_ensure_response(
 			array(

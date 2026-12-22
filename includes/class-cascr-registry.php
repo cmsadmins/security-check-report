@@ -655,6 +655,13 @@ class CASCR_Registry {
 				'severity' => self::SEVERITY_LOW,
 				'callback' => array( $c, 'legacy_meta_exposure' ),
 			),
+			'security_txt'           => array(
+				'label'    => __( 'security.txt', 'security-check-report' ),
+				'category' => self::CATEGORY_NETWORK,
+				'severity' => self::SEVERITY_LOW,
+				'weight'   => 0.5,
+				'callback' => array( $c, 'security_txt' ),
+			),
 			'xmlrpc'                 => array(
 				'label'    => __( 'XML-RPC interface', 'security-check-report' ),
 				'category' => self::CATEGORY_NETWORK,

@@ -442,6 +442,44 @@ class Test_CASCR_Store extends WP_UnitTestCase {
 		);
 	}
 
+	/**
+	 * Once the time is up the finding counts again, in the list and in the
+	 * grade, without a new run.
+	 */
+	public function test_a_mute_with_a_time_limit_ends() {
+		$finding = CASCR_Result::fail( 'one file', 9, array( 'a.php' ) );
+		$this->store( $this->results( array( 'unallowed_files' => $finding ) ) );
+
+		CASCR_Store::ignore( 'unallowed_files', $finding, CASCR_Store::IGNORE_UNTIL_CHANGED, 30, 'Known tool' );
+
+		$entry = CASCR_Store::ignored()['unallowed_files'];
+		$this->assertSame( 'Known tool', $entry['reason'] );
+		$this->assertEqualsWithDelta( time() + 30 * DAY_IN_SECONDS, $entry['until'], 5 );
+		$this->assertSame( 0, CASCR_Store::last_run()['counts']['fail'] );
+
+		$entry['until'] = time() - 1;
+		update_option( CASCR_Store::OPTION_IGNORED, array( 'unallowed_files' => $entry ) );
+
+		$this->assertFalse( CASCR_Store::is_ignored( 'unallowed_files', $finding ) );
+
+		$run = CASCR_Store::last_run();
+		$this->assertFalse( $run['tests']['unallowed_files']['ignored'] );
+		$this->assertSame( 1, $run['counts']['fail'] );
+		$this->assertSame( 1, CASCR_Store::badge() );
+		$this->assertSame( array(), CASCR_Store::ignored() );
+	}
+
+	public function test_a_mute_from_an_older_version_has_no_time_limit() {
+		$finding = CASCR_Result::fail( 'one file', 9, array( 'a.php' ) );
+		CASCR_Store::ignore( 'unallowed_files', $finding );
+
+		$entry = CASCR_Store::ignored()['unallowed_files'];
+		unset( $entry['until'], $entry['reason'] );
+		update_option( CASCR_Store::OPTION_IGNORED, array( 'unallowed_files' => $entry ) );
+
+		$this->assertTrue( CASCR_Store::is_ignored( 'unallowed_files', $finding ) );
+	}
+
 	public function test_unmuting_works() {
 		$result = CASCR_Result::fail( 'one file', 9, array( 'a.php' ) );
 

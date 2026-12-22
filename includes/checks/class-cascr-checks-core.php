@@ -78,8 +78,9 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 	/**
 	 * Ubuntu package revisions that carry the PHP2Shell backport (USN-8948-1/-2).
 	 *
-	 * Ubuntu keeps the old upstream number and puts its package revision into
-	 * PHP_VERSION, so these are the only backports the version string proves.
+	 * Ubuntu keeps the old upstream number. Up to 22.04 the package revision is
+	 * part of PHP_VERSION, later releases only name it in the package database,
+	 * see php_build(). These are the only backports the check can prove.
 	 * Every other vendor build with an old number stays a warning.
 	 *
 	 * @var string[]
@@ -125,14 +126,32 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 	/**
 	 * Ubuntu package revisions that carry the November 2026 backport.
 	 *
-	 * Only the ESM releases had a package when this was written; the LTS
-	 * releases still said "needs evaluation". Add the USN revisions here.
+	 * USN-9185-1.
 	 *
 	 * @var string[]
 	 */
 	private static $php_nov2026_ubuntu = array(
+		'8.5.9-0ubuntu2.2',
+		'8.5.4-0ubuntu1.6',
+		'8.3.6-0ubuntu0.24.04.14',
+		'8.1.2-1ubuntu2.29',
+		'7.4.3-4ubuntu2.29+esm6',
 		'7.2.24-0ubuntu0.18.04.17+esm15',
 		'7.0.33-0ubuntu0.16.04.16+esm23',
+		'5.5.9+dfsg-1ubuntu4.29+esm19',
+	);
+
+	/**
+	 * Ubuntu package revisions that carry the December 2026 backport
+	 * (USN-9888-1). Ubuntu 20.04 and older had no package on 2026-12-22.
+	 *
+	 * @var string[]
+	 */
+	private static $php_dec2026_ubuntu = array(
+		'8.5.9-0ubuntu2.5',
+		'8.5.4-0ubuntu1.9',
+		'8.3.6-0ubuntu0.24.04.15',
+		'8.1.2-1ubuntu2.30',
 	);
 
 	/**
@@ -284,7 +303,7 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 	 * Does the running PHP carry the PHP2Shell fix and the releases of November
 	 * and December 2026?
 	 *
-	 * Only the version string is read. A green result means all fixes are
+	 * Only the version is read. A green result means all fixes are
 	 * proven, anything else is a warning and never a failure: Red Hat, Plesk,
 	 * cPanel and self-built backports keep the old number, so an old number is
 	 * not proof of a vulnerable server.
@@ -292,7 +311,7 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 	 * @return array
 	 */
 	public static function php2shell() {
-		$version = PHP_VERSION;
+		$version = self::php_build( PHP_VERSION, PHP_BINDIR );
 		$october = self::php2shell_status( $version );
 		$status  = self::php_nov2026_status( $version );
 		$latest  = self::php_dec2026_status( $version );
@@ -357,14 +376,17 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 					)
 					: sprintf(
 						/* translators: 1: PHP version number, 2: first fixed version of that branch. */
-						__( 'PHP %1$s contains the fixes up to November 2026 but not the critical PHP security release of 17 December 2026. Update to %2$s or newer, unless your host confirms a backport.', 'security-check-report' ),
+						__( 'PHP %1$s contains the fixes up to November 2026 but not the PHP security release of 17 December 2026 (15 flaws, five critical, among them CVE-2026-151070 in the MySQL driver and CVE-2026-151113 in mod_php). Update to %2$s or newer, unless your host confirms a backport.', 'security-check-report' ),
 						$version,
 						$latest
 					),
 				5,
 				$items,
-				$fix,
-				$link
+				__( 'Install the PHP update from your distribution or host, then restart PHP-FPM or the web server and run this check again.', 'security-check-report' ),
+				array(
+					'url'   => 'https://www.php.net/ChangeLog-8.php',
+					'label' => __( 'PHP changelog with the fixes of 17 December 2026', 'security-check-report' ),
+				)
 			);
 		}
 
@@ -398,7 +420,7 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 				),
 				6,
 				$items,
-				__( 'Ask your host whether the backports are installed, or move the site to PHP 8.2 or newer.', 'security-check-report' ) . ' ' . $fix,
+				__( 'Ask your host whether the backports are installed, or move the site to PHP 8.3 or newer.', 'security-check-report' ) . ' ' . $fix,
 				$link
 			);
 		}
@@ -415,6 +437,41 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 			__( 'Sites on Apache with mod_php are at the highest risk from PHP2Shell.', 'security-check-report' ) . ' ' . $fix,
 			$link
 		);
+	}
+
+	/**
+	 * The PHP version including the package revision, where dpkg knows it.
+	 *
+	 * Ubuntu 24.04 and later report a bare 8.3.6, patched or not. The package
+	 * database is world readable and names the revision. It is only consulted
+	 * for a PHP from the distribution, recognised by its path and by the same
+	 * upstream number, so a self-built PHP next to a package stays itself.
+	 *
+	 * @param string $version Value of PHP_VERSION.
+	 * @param string $bindir  Value of PHP_BINDIR.
+	 * @param string $file    Path of the dpkg database.
+	 * @return string
+	 */
+	public static function php_build( $version, $bindir, $file = '/var/lib/dpkg/status' ) {
+		if ( '/usr/bin' !== $bindir || ! preg_match( '/^(\d+\.\d+)\.\d+$/', $version, $m ) ) {
+			return $version;
+		}
+
+		$status = @file_get_contents( $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file, open_basedir may forbid it.
+		$start  = false === $status ? false : strpos( "\n" . $status, "\nPackage: php" . $m[1] . "-common\n" );
+
+		if ( false === $start ) {
+			return $version;
+		}
+
+		$end   = strpos( $status, "\n\n", $start );
+		$entry = false === $end ? substr( $status, $start ) : substr( $status, $start, $end - $start );
+
+		if ( false === strpos( $entry, "\nStatus: install ok installed" ) || ! preg_match( '/^Version: (?:\d+:)?(\S+)$/m', $entry, $package ) ) {
+			return $version;
+		}
+
+		return 0 === strpos( $package[1], $version . '-' ) ? $package[1] : $version;
 	}
 
 	/**
@@ -445,7 +502,7 @@ class CASCR_Checks_Core extends CASCR_Checks_Base {
 	 * @return string 'pass', 'backport' or the first fixed version.
 	 */
 	public static function php_dec2026_status( $version ) {
-		return self::fix_status( $version, self::$php_dec2026_fixed, array(), '8.6' );
+		return self::fix_status( $version, self::$php_dec2026_fixed, self::$php_dec2026_ubuntu, '8.6' );
 	}
 
 	/**

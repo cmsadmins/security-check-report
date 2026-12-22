@@ -1,6 +1,6 @@
 # CMS ADMINS Security Check Report
 
-Read-only security audit for WordPress: 64 checks, a weighted A to F grade, a short list of what to fix first, and a prompt that hands the findings to your AI coding assistant.
+Read-only security audit for WordPress: 65 checks, a weighted A to F grade, a short list of what to fix first, and a prompt that hands the findings to your AI coding assistant.
 
 - WordPress.org: https://wordpress.org/plugins/security-check-report/
 - Author: [CMS ADMINS](https://www.cms-admins.de/), WordPress maintenance, hosting and security from Munich
@@ -14,7 +14,7 @@ Read-only security audit for WordPress: 64 checks, a weighted A to F grade, a sh
 
 ## What it does
 
-- 64 checks across core and extensions, configuration, files and permissions, accounts, network and transport, and transparency, each with its own icon
+- 65 checks across core and extensions, configuration, files and permissions, accounts, network and transport, and transparency, each with its own icon
 - Weighted grading where one failing critical check cannot be hidden by passing minor ones
 - A priority list of at most five items, derived deterministically from urgency and score
 - A comparison with the previous run: newly failing, resolved, changed

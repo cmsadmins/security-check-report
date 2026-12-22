@@ -110,6 +110,16 @@ class Test_CASCR_REST extends WP_UnitTestCase {
 		$this->assertSame( 403, $this->call( 'POST', '/consent' )->get_status() );
 	}
 
+	public function test_a_mute_checks_its_time_limit_and_cleans_the_reason() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+
+		$this->assertSame( 400, $this->call( 'POST', '/ignore', array( 'id' => 'wp_debug', 'days' => 7 ) )->get_status() );
+		$this->assertSame( 400, $this->call( 'POST', '/ignore', array( 'id' => 'wp_debug', 'reason' => str_repeat( 'a', 201 ) ) )->get_status() );
+
+		$this->assertSame( 200, $this->call( 'POST', '/ignore', array( 'id' => 'wp_debug', 'days' => 30, 'reason' => '<b>Staging</b>' ) )->get_status() );
+		$this->assertSame( 'Staging', CASCR_Store::ignored()['wp_debug']['reason'] );
+	}
+
 	public function test_an_unknown_check_cannot_be_muted() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 

@@ -104,6 +104,7 @@ class CASCR_Icons {
 		'cors_configuration'             => 'M3 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M13 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M11 12h2',
 		'php_version_in_headers'         => 'M3 3h8l10 10-8 8L3 11Z M7.5 7.5h.01',
 		'legacy_meta_exposure'           => 'M9 8l-5 4 5 4 M15 8l5 4-5 4',
+		'security_txt'                   => 'M6 3h8l4 4v14H6Z M14 3v4h4 M9 12h6 M9 16h4',
 		'xmlrpc'                         => 'M5 8.5a10 10 0 0 1 14 0 M8 11.5a5.5 5.5 0 0 1 8 0 M12 15v.01 M12 15v6',
 		'user_enumeration'               => 'M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0 M15.5 15.5L21 21 M8.7 8.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0 M7.5 14c.6-1.4 1.7-2 3-2s2.4.6 3 2',
 		'rest_open_routes'               => 'M12 21v-8 M12 13L6 6 M12 13l6-7 M6 10V6h4 M18 10V6h-4',

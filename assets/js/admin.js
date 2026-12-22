@@ -149,10 +149,10 @@
             return Api.request('/consent', { method: 'POST' });
         }
 
-        static setIgnore(id, ignore) {
+        static setIgnore(id, ignore, options = {}) {
             return Api.request('/ignore', {
                 method: 'POST',
-                body: JSON.stringify({ id, ignore }),
+                body: JSON.stringify({ id, ignore, ...options }),
             });
         }
     }
@@ -650,7 +650,12 @@
             button.disabled = true;
 
             try {
-                await Api.setIgnore(button.dataset.cascrMute, row.dataset.cascrStatus !== 'ignored');
+                const ignore = row.dataset.cascrStatus !== 'ignored';
+
+                await Api.setIgnore(button.dataset.cascrMute, ignore, ignore ? {
+                    days: Number(row.querySelector('[data-cascr-mute-days]').value),
+                    reason: row.querySelector('[data-cascr-mute-reason]').value,
+                } : {});
                 reloadTo(row.id);
             } catch (error) {
                 notify(error.message || i18n.error, 'error');
