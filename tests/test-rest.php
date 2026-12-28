@@ -78,6 +78,7 @@ class Test_CASCR_REST extends WP_UnitTestCase {
 			'/run/(?P<id>[a-z0-9_]+)',
 			'/recheck/(?P<id>[a-z0-9_]+)',
 			'/consent',
+			'/lookup-consent',
 			'/report',
 			'/ignore',
 		);
@@ -96,6 +97,7 @@ class Test_CASCR_REST extends WP_UnitTestCase {
 		$this->assertSame( 401, $this->call( 'POST', '/ignore', array( 'id' => 'wp_debug' ) )->get_status() );
 		$this->assertSame( 401, $this->call( 'POST', '/recheck/wp_debug' )->get_status() );
 		$this->assertSame( 401, $this->call( 'POST', '/consent' )->get_status() );
+		$this->assertSame( 401, $this->call( 'POST', '/lookup-consent', array( 'allow' => true ) )->get_status() );
 	}
 
 	public function test_a_subscriber_is_rejected() {
@@ -108,6 +110,8 @@ class Test_CASCR_REST extends WP_UnitTestCase {
 		$this->assertSame( 403, $this->call( 'POST', '/ignore', array( 'id' => 'wp_debug' ) )->get_status() );
 		$this->assertSame( 403, $this->call( 'POST', '/recheck/wp_debug' )->get_status() );
 		$this->assertSame( 403, $this->call( 'POST', '/consent' )->get_status() );
+		$this->assertSame( 403, $this->call( 'POST', '/lookup-consent', array( 'allow' => true ) )->get_status() );
+		$this->assertFalse( CASCR_Store::lookup_consent() );
 	}
 
 	public function test_a_mute_checks_its_time_limit_and_cleans_the_reason() {
@@ -229,6 +233,24 @@ class Test_CASCR_REST extends WP_UnitTestCase {
 
 		$this->assertSame( $data['result']['status'], $stored['tests']['wp_debug']['status'] );
 		$this->assertSame( $data['summary']['grade'], $stored['grade'] );
+	}
+
+	public function test_the_lookup_permission_is_given_and_withdrawn() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+
+		$results = array( 'ip_reputation' => CASCR_Result::inconclusive( 'off' ) );
+		CASCR_Store::save_run( $results, CASCR_Scoring::summarize( $results ) );
+
+		$this->assertSame( 400, $this->call( 'POST', '/lookup-consent' )->get_status() );
+		$this->assertFalse( CASCR_Store::lookup_consent() );
+
+		$response = $this->call( 'POST', '/lookup-consent', array( 'allow' => true ) );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( 'ip_reputation', $response->get_data()['id'] );
+		$this->assertTrue( CASCR_Store::lookup_consent() );
+
+		$this->assertSame( 200, $this->call( 'POST', '/lookup-consent', array( 'allow' => false ) )->get_status() );
+		$this->assertFalse( CASCR_Store::lookup_consent() );
 	}
 
 	public function test_consent_is_recorded() {

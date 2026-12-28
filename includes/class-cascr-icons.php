@@ -109,6 +109,7 @@ class CASCR_Icons {
 		'user_enumeration'               => 'M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0 M15.5 15.5L21 21 M8.7 8.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0 M7.5 14c.6-1.4 1.7-2 3-2s2.4.6 3 2',
 		'rest_open_routes'               => 'M12 21v-8 M12 13L6 6 M12 13l6-7 M6 10V6h4 M18 10V6h-4',
 		'proxy_ip_configuration'         => 'M10 3h4v4h-4Z M3 17h4v4H3Z M17 17h4v4h-4Z M12 7v5 M5 17v-5h14v5',
+		'ip_reputation'                  => 'M12 21s7-6.2 7-11a7 7 0 0 0 -14 0c0 4.8 7 11 7 11Z M12 6.5v4 M12 13.2v.01',
 
 		// Transparency.
 		'ai_content_disclosure'          => 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8Z',

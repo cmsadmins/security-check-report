@@ -34,6 +34,16 @@ class CASCR_Checks_Network extends CASCR_Checks_Base {
 	const CERT_WARN_DAYS = 30;
 
 	/**
+	 * Confidence from which ReportedIP puts an address on its blocklist.
+	 */
+	const REPUTATION_FAIL = 75;
+
+	/**
+	 * Confidence from which ReportedIP rates an address as suspicious.
+	 */
+	const REPUTATION_WARN = 50;
+
+	/**
 	 * Is the whole site served over HTTPS?
 	 *
 	 * The previous version called is_ssl(), which only says whether the
@@ -1138,6 +1148,121 @@ class CASCR_Checks_Network extends CASCR_Checks_Base {
 			),
 			__( 'If nothing sits in front of the site, have the security plugins read REMOTE_ADDR. If a proxy does, make sure it overwrites these headers rather than passing on whatever arrived.', 'security-check-report' )
 		);
+	}
+
+	/**
+	 * Does ReportedIP know the address of this server as a source of attacks?
+	 *
+	 * The only check that asks somebody other than WordPress.org and the site
+	 * itself, which is why it does nothing before it was allowed.
+	 *
+	 * @return array
+	 */
+	public static function ip_reputation() {
+		if ( ! CASCR_Store::lookup_consent() ) {
+			return CASCR_Result::inconclusive(
+				__( 'This check is off. It asks ReportedIP, our own service, about the address of this server and needs your permission first.', 'security-check-report' ),
+				__( 'Allow it below if you want to know whether attacks from this server have been reported.', 'security-check-report' )
+			);
+		}
+
+		$ip = self::server_address();
+
+		if ( '' === $ip ) {
+			return CASCR_Result::inconclusive(
+				__( 'The public address of this server could not be determined, so nothing was sent.', 'security-check-report' ),
+				__( 'This happens behind a proxy or a content delivery network. Look the address up at reportedip.com by hand, your host can tell you which one it is.', 'security-check-report' )
+			);
+		}
+
+		// The default user agent names the site, and the permission does not cover that.
+		$response = CASCR_Http::get(
+			'https://reportedip.com/wp-json/reportedip/v2/check-public?ip=' . rawurlencode( $ip ),
+			array(
+				'redirection' => 0,
+				'user-agent'  => 'CMS ADMINS Security Check Report/' . CASCR_VERSION,
+			)
+		);
+		$code     = (int) wp_remote_retrieve_response_code( $response );
+
+		if ( 429 === $code ) {
+			return CASCR_Result::inconclusive(
+				__( 'ReportedIP answers a limited number of questions per address and day, and today they are used up.', 'security-check-report' ),
+				__( 'Check again tomorrow. On shared hosting other sites count towards the same limit.', 'security-check-report' )
+			);
+		}
+
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+		$data = isset( $body['data'] ) && is_array( $body['data'] ) ? $body['data'] : array();
+
+		if ( 200 !== $code || ! isset( $data['abuseConfidencePercentage'] ) || ! is_numeric( $data['abuseConfidencePercentage'] ) ) {
+			return CASCR_Result::inconclusive( __( 'ReportedIP could not be reached or gave no usable answer.', 'security-check-report' ) );
+		}
+
+		$confidence = empty( $data['isWhitelisted'] ) ? (int) $data['abuseConfidencePercentage'] : 0;
+		$reports    = isset( $data['totalReports'] ) ? (int) $data['totalReports'] : 0;
+
+		if ( $confidence < self::REPUTATION_WARN ) {
+			return CASCR_Result::pass(
+				/* translators: 1: confidence from 0 to 100, 2: number of reports. */
+				sprintf( __( 'ReportedIP has no warning for the address of this server. Confidence: %1$d of 100, reports: %2$d.', 'security-check-report' ), $confidence, $reports ),
+				array( $ip )
+			);
+		}
+
+		$fix  = __( 'Look for malware and for scheduled tasks and accounts you do not know. On shared hosting the cause can be another customer on the same address, so ask your host.', 'security-check-report' );
+		$link = array(
+			'url'   => 'https://reportedip.com/ip/' . $ip . '/',
+			'label' => __( 'Reports and delisting for this address at ReportedIP, our own service', 'security-check-report' ),
+		);
+
+		if ( $confidence < self::REPUTATION_FAIL ) {
+			return CASCR_Result::warn(
+				/* translators: 1: confidence from 0 to 100, 2: number of reports. */
+				sprintf( __( 'ReportedIP has reports of suspicious traffic from the address of this server. Confidence: %1$d of 100, reports: %2$d.', 'security-check-report' ), $confidence, $reports ),
+				5,
+				array( $ip ),
+				$fix,
+				$link
+			);
+		}
+
+		return CASCR_Result::fail(
+			/* translators: 1: confidence from 0 to 100, 2: number of reports. */
+			sprintf( __( 'ReportedIP lists the address of this server as a source of attacks. Confidence: %1$d of 100, reports: %2$d.', 'security-check-report' ), $confidence, $reports ),
+			7,
+			array( $ip ),
+			$fix,
+			$link
+		);
+	}
+
+	/**
+	 * The public address of this server, or an empty string.
+	 *
+	 * The web server knows it best. Behind a load balancer or in a container it
+	 * only knows a private one, and WP-CLI knows none, so the DNS entry of the
+	 * site is next, unless that one belongs to a content delivery network.
+	 *
+	 * @return string
+	 */
+	private static function server_address() {
+		$flags  = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
+		$server = isset( $_SERVER['SERVER_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_ADDR'] ) ) : '';
+
+		if ( filter_var( $server, FILTER_VALIDATE_IP, $flags ) ) {
+			return $server;
+		}
+
+		foreach ( array( 'cf-ray', 'x-amz-cf-id', 'x-sucuri-id', 'x-fastly-request-id', 'x-akamai-transformed', 'cdn-requestid' ) as $edge ) {
+			if ( '' !== self::header( CASCR_Http::home(), $edge ) ) {
+				return '';
+			}
+		}
+
+		$resolved = gethostbyname( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+
+		return filter_var( $resolved, FILTER_VALIDATE_IP, $flags ) ? $resolved : '';
 	}
 
 	/**

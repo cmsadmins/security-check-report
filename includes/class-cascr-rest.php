@@ -78,6 +78,22 @@ class CASCR_REST {
 
 		register_rest_route(
 			self::NAMESPACE_V1,
+			'/lookup-consent',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'set_lookup_consent' ),
+				'permission_callback' => array( __CLASS__, 'can_manage' ),
+				'args'                => array(
+					'allow' => array(
+						'required' => true,
+						'type'     => 'boolean',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE_V1,
 			'/report',
 			array(
 				array(
@@ -250,6 +266,20 @@ class CASCR_REST {
 		return rest_ensure_response(
 			array( 'consent' => CASCR_Store::set_consent() )
 		);
+	}
+
+	/**
+	 * Allows or stops the ReportedIP lookup and answers with the fresh result.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public static function set_lookup_consent( $request ) {
+		CASCR_Store::set_lookup_consent( $request['allow'] );
+
+		$request->set_param( 'id', 'ip_reputation' );
+
+		return self::recheck_test( $request );
 	}
 
 	/**

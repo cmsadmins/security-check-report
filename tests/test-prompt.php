@@ -26,6 +26,10 @@ class Test_CASCR_Prompt extends WP_UnitTestCase {
 		CASCR_Runner::finish( $results );
 	}
 
+	public function test_the_server_address_stays_out() {
+		$this->assertSame( array(), CASCR_Prompt::items( 'ip_reputation', CASCR_Result::fail( 'listed', 7, array( '8.8.4.4' ) ) ) );
+	}
+
 	public function test_before_the_first_run_there_is_no_prompt() {
 		$this->assertSame( '', CASCR_Prompt::build() );
 	}

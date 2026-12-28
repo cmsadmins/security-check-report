@@ -692,6 +692,12 @@ class CASCR_Registry {
 				'severity' => self::SEVERITY_LOW,
 				'callback' => array( $c, 'proxy_ip_configuration' ),
 			),
+			'ip_reputation'          => array(
+				'label'    => __( 'IP address reputation', 'security-check-report' ),
+				'category' => self::CATEGORY_NETWORK,
+				'severity' => self::SEVERITY_MEDIUM,
+				'callback' => array( $c, 'ip_reputation' ),
+			),
 		);
 	}
 

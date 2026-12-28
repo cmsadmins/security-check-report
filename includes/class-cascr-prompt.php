@@ -142,8 +142,9 @@ class CASCR_Prompt {
 	public static function items( $id, $result ) {
 		$test = CASCR_Registry::get( $id );
 
+		// The server address stays out as well: behind a proxy it is the one thing nobody outside should learn.
 		// shortcut: the account checks are the ones whose items are user names, so the whole category stays out; filter per field once another check lists people.
-		if ( empty( $result['items'] ) || ! $test || CASCR_Registry::CATEGORY_ACCOUNT === $test['category'] ) {
+		if ( empty( $result['items'] ) || ! $test || CASCR_Registry::CATEGORY_ACCOUNT === $test['category'] || 'ip_reputation' === $id ) {
 			return array();
 		}
 

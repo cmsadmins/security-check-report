@@ -24,6 +24,7 @@ class CASCR_Store {
 	const OPTION_BASELINE = 'cascr_baseline';
 	const OPTION_CONSENT  = 'cascr_consent';
 	const OPTION_BADGE    = 'cascr_badge';
+	const OPTION_LOOKUP   = 'cascr_lookup_consent';
 
 	/**
 	 * First version whose stored run carries the findings of each test.
@@ -195,6 +196,31 @@ class CASCR_Store {
 		update_option( self::OPTION_CONSENT, $now, false );
 
 		return $now;
+	}
+
+	/**
+	 * Whether the address of this server may be sent to ReportedIP.
+	 *
+	 * Kept apart from consent(), which covers checks that stay on this site and
+	 * at WordPress.org. A stored run never implies this one.
+	 *
+	 * @return bool
+	 */
+	public static function lookup_consent() {
+		return (int) get_option( self::OPTION_LOOKUP, 0 ) > 0;
+	}
+
+	/**
+	 * Records or withdraws that permission.
+	 *
+	 * @param bool $allow Whether the lookup is allowed.
+	 */
+	public static function set_lookup_consent( $allow ) {
+		if ( $allow ) {
+			update_option( self::OPTION_LOOKUP, time(), false );
+		} else {
+			delete_option( self::OPTION_LOOKUP );
+		}
 	}
 
 	/**
@@ -678,6 +704,7 @@ class CASCR_Store {
 			self::OPTION_BASELINE,
 			self::OPTION_CONSENT,
 			self::OPTION_BADGE,
+			self::OPTION_LOOKUP,
 			CASCR_History::OPTION,
 			CASCR_Milestones::OPTION,
 		);

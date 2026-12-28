@@ -1,6 +1,6 @@
 # CMS ADMINS Security Check Report
 
-Read-only security audit for WordPress: 65 checks, a weighted A to F grade, a short list of what to fix first, and a prompt that hands the findings to your AI coding assistant.
+Read-only security audit for WordPress: 66 checks, a weighted A to F grade, a short list of what to fix first, and a prompt that hands the findings to your AI coding assistant.
 
 - WordPress.org: https://wordpress.org/plugins/security-check-report/
 - Author: [CMS ADMINS](https://www.cms-admins.de/), WordPress maintenance, hosting and security from Munich
@@ -14,7 +14,7 @@ Read-only security audit for WordPress: 65 checks, a weighted A to F grade, a sh
 
 ## What it does
 
-- 65 checks across core and extensions, configuration, files and permissions, accounts, network and transport, and transparency, each with its own icon
+- 66 checks across core and extensions, configuration, files and permissions, accounts, network and transport, and transparency, each with its own icon
 - Weighted grading where one failing critical check cannot be hidden by passing minor ones
 - A priority list of at most five items, derived deterministically from urgency and score
 - A comparison with the previous run: newly failing, resolved, changed
@@ -22,11 +22,13 @@ Read-only security audit for WordPress: 65 checks, a weighted A to F grade, a sh
 - `inconclusive` as a real outcome, so a blocked request never becomes a finding
 - Exports as text, JSON and CSV, plus `wp security-check run`
 
+One check, IP address reputation, asks ReportedIP (our own service) about the address of the server. It is off until it is allowed in the report and sends the IP address of the server and the plugin version, never the site address.
+
 It changes nothing. The only write is a temporary file in the uploads folder for the PHP execution check, removed in the same request.
 
 ## Built with vibe coding?
 
-Many sites are now built with an AI assistant such as Claude Code, Codex or Cursor. After a run the overview has a "Copy prompt" button next to the grade. The prompt carries every open finding with its fix, the most important first, and rules for working safely: back up first, fix the cause where it belongs, never edit core files, never mute a finding to improve the grade, check every fix again. Paths and plugin names are included so the assistant knows where to look. User names are left out, because the prompt leaves the site.
+Many sites are now built with an AI assistant such as Claude Code, Codex or Cursor. After a run the overview has a "Copy prompt" button next to the grade. The prompt carries every open finding with its fix, the most important first, and rules for working safely: back up first, fix the cause where it belongs, never edit core files, never mute a finding to improve the grade, check every fix again. Paths and plugin names are included so the assistant knows where to look. User names and the server address are left out, because the prompt leaves the site.
 
 ![The prompt for an AI coding assistant](.wordpress-org/screenshot-8.png)
 

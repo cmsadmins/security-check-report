@@ -1743,7 +1743,7 @@ msgstr ""
 "Isso não é uma brecha, é um atalho. Diz ao atacante quais falhas conhecidas "
 "valem a pena tentar antes de ele tentar qualquer coisa."
 
-#: config/docs.php:347 includes/checks/class-cascr-checks-network.php:674
+#: config/docs.php:347 includes/checks/class-cascr-checks-network.php:684
 msgid ""
 "Set expose_php to Off in php.ini and trim the server token in the web server"
 " configuration."
@@ -1928,7 +1928,7 @@ msgstr ""
 " linha de comando, é o que dá a esta verificação uma requisição para "
 "analisar."
 
-#: config/docs.php:383
+#: config/docs.php:389
 msgid ""
 "Whether a plugin that labels AI-generated content and discloses AI systems "
 "to visitors is active, and whether its settings have actually been saved. "
@@ -1938,7 +1938,7 @@ msgstr ""
 "visitantes sobre sistemas de IA, e se as configurações dele foram realmente "
 "salvas. Só o estado local é lido; nada é enviado para lugar nenhum."
 
-#: config/docs.php:384
+#: config/docs.php:390
 msgid ""
 "Since 2 August 2026, Article 50 of the EU AI Act asks for a machine-readable"
 " label on AI-generated text, images, audio and video, and for a notice when "
@@ -1954,7 +1954,7 @@ msgstr ""
 "verificação não consegue distinguir esses sites dos demais, e é por isso que"
 " ela só emite aviso e tem uma fração do peso normal."
 
-#: config/docs.php:385
+#: config/docs.php:391
 msgid ""
 "If the site publishes AI-generated content or runs a chatbot, install one of"
 " the disclosure plugins from the directory and switch the labelling on. EU "
@@ -3903,7 +3903,7 @@ msgstr ""
 "Mantenha %s: são configurações em uso, não restos. Bloqueie o acesso a eles "
 "no servidor em vez de excluí-los."
 
-#: includes/checks/class-cascr-checks-network.php:52
+#: includes/checks/class-cascr-checks-network.php:62
 msgid ""
 "The site address still uses http, so every login and every form submission "
 "travels in the clear."
@@ -3911,7 +3911,7 @@ msgstr ""
 "O endereço do site ainda usa http, então todo login e todo envio de "
 "formulário trafega sem criptografia."
 
-#: includes/checks/class-cascr-checks-network.php:55
+#: includes/checks/class-cascr-checks-network.php:65
 msgid ""
 "Get a certificate, switch the site and home addresses to https and redirect "
 "http to https."
@@ -3919,11 +3919,11 @@ msgstr ""
 "Obtenha um certificado, mude os endereços do site e do WordPress para https "
 "e redirecione http para https."
 
-#: includes/checks/class-cascr-checks-network.php:62
+#: includes/checks/class-cascr-checks-network.php:72
 msgid "FORCE_SSL_ADMIN is not set"
 msgstr "FORCE_SSL_ADMIN não está definido"
 
-#: includes/checks/class-cascr-checks-network.php:63
+#: includes/checks/class-cascr-checks-network.php:73
 msgid ""
 "The site is served over HTTPS, but the dashboard can still be reached over "
 "http: FORCE_SSL_ADMIN is not set."
@@ -3931,11 +3931,11 @@ msgstr ""
 "O site é servido via HTTPS, mas o painel ainda pode ser acessado via http: "
 "FORCE_SSL_ADMIN não está definido."
 
-#: includes/checks/class-cascr-checks-network.php:74
+#: includes/checks/class-cascr-checks-network.php:84
 msgid "the http address does not redirect permanently to https"
 msgstr "o endereço http não redireciona permanentemente para https"
 
-#: includes/checks/class-cascr-checks-network.php:75
+#: includes/checks/class-cascr-checks-network.php:85
 msgid ""
 "The http address does not redirect permanently to https, so a visitor who "
 "types the bare domain can still be served over http."
@@ -3943,11 +3943,11 @@ msgstr ""
 "O endereço http não redireciona permanentemente para https, então um "
 "visitante que digita apenas o domínio ainda pode ser atendido via http."
 
-#: includes/checks/class-cascr-checks-network.php:80
+#: includes/checks/class-cascr-checks-network.php:90
 msgid "The site is served over HTTPS and http is redirected."
 msgstr "O site é servido via HTTPS e o http é redirecionado."
 
-#: includes/checks/class-cascr-checks-network.php:90
+#: includes/checks/class-cascr-checks-network.php:100
 msgid ""
 "Add define( 'FORCE_SSL_ADMIN', true ); to wp-config.php and redirect http to"
 " https with a 301."
@@ -3955,39 +3955,39 @@ msgstr ""
 "Adicione define( 'FORCE_SSL_ADMIN', true ); ao wp-config.php e redirecione "
 "http para https com um 301."
 
-#: includes/checks/class-cascr-checks-network.php:108
+#: includes/checks/class-cascr-checks-network.php:118
 msgid "The site does not use HTTPS, so there is no certificate to inspect."
 msgstr "O site não usa HTTPS, então não há certificado para inspecionar."
 
-#: includes/checks/class-cascr-checks-network.php:112
+#: includes/checks/class-cascr-checks-network.php:122
 msgid "This server cannot inspect TLS certificates."
 msgstr "Este servidor não consegue inspecionar certificados TLS."
 
-#: includes/checks/class-cascr-checks-network.php:140
+#: includes/checks/class-cascr-checks-network.php:150
 msgid "No TLS connection to the site could be opened from the server itself."
 msgstr ""
 "Não foi possível abrir uma conexão TLS com o site a partir do próprio "
 "servidor."
 
-#: includes/checks/class-cascr-checks-network.php:152
+#: includes/checks/class-cascr-checks-network.php:162
 msgid "The certificate could not be read."
 msgstr "Não foi possível ler o certificado."
 
-#: includes/checks/class-cascr-checks-network.php:158
+#: includes/checks/class-cascr-checks-network.php:168
 msgid "The certificate could not be parsed."
 msgstr "Não foi possível interpretar o certificado."
 
 #. translators: %s: certificate expiry date.
-#: includes/checks/class-cascr-checks-network.php:180
+#: includes/checks/class-cascr-checks-network.php:190
 #, php-format
 msgid "valid until %s"
 msgstr "válido até %s"
 
-#: includes/checks/class-cascr-checks-network.php:183
+#: includes/checks/class-cascr-checks-network.php:193
 msgid "the trust chain and the host name are not checked here"
 msgstr "a cadeia de confiança e o nome do host não são verificados aqui"
 
-#: includes/checks/class-cascr-checks-network.php:192
+#: includes/checks/class-cascr-checks-network.php:202
 msgid ""
 "The TLS certificate has expired. Visitors get a browser warning instead of "
 "the site."
@@ -3995,7 +3995,7 @@ msgstr ""
 "O certificado TLS expirou. Os visitantes recebem um aviso do navegador em "
 "vez do site."
 
-#: includes/checks/class-cascr-checks-network.php:195
+#: includes/checks/class-cascr-checks-network.php:205
 msgid ""
 "Renew the certificate now and check that automatic renewal actually runs."
 msgstr ""
@@ -4003,17 +4003,17 @@ msgstr ""
 "executada."
 
 #. translators: %s: human readable time until expiry.
-#: includes/checks/class-cascr-checks-network.php:203
+#: includes/checks/class-cascr-checks-network.php:213
 #, php-format
 msgid "The TLS certificate expires in %s."
 msgstr "O certificado TLS expira em %s."
 
-#: includes/checks/class-cascr-checks-network.php:208
+#: includes/checks/class-cascr-checks-network.php:218
 msgid "Renew it and check that automatic renewal runs."
 msgstr "Renove-o e confira se a renovação automática é executada."
 
 #. translators: %s: human readable time until expiry.
-#: includes/checks/class-cascr-checks-network.php:216
+#: includes/checks/class-cascr-checks-network.php:226
 #, php-format
 msgid ""
 "The TLS certificate expires in %s, which leaves little room if a renewal "
@@ -4022,7 +4022,7 @@ msgstr ""
 "O certificado TLS expira em %s, o que deixa pouca margem se uma renovação "
 "falhar."
 
-#: includes/checks/class-cascr-checks-network.php:221
+#: includes/checks/class-cascr-checks-network.php:231
 msgid ""
 "Renew it and let the renewal run automatically. Certificate lifetimes drop "
 "to 100 days in March 2027 and to 47 days in 2029, so a manual renewal will "
@@ -4033,53 +4033,53 @@ msgstr ""
 "então renovar manualmente vai ficar apertado."
 
 #. translators: %s: negotiated TLS protocol version.
-#: includes/checks/class-cascr-checks-network.php:229
+#: includes/checks/class-cascr-checks-network.php:239
 #, php-format
 msgid "The connection was negotiated over %s, which browsers have retired."
 msgstr "A conexão foi negociada com %s, que os navegadores já aposentaram."
 
-#: includes/checks/class-cascr-checks-network.php:234
+#: includes/checks/class-cascr-checks-network.php:244
 msgid "Ask the host to allow TLS 1.2 and 1.3 only."
 msgstr "Peça ao provedor de hospedagem para permitir apenas TLS 1.2 e 1.3."
 
-#: includes/checks/class-cascr-checks-network.php:239
+#: includes/checks/class-cascr-checks-network.php:249
 msgid ""
 "The TLS certificate is within its validity period and not about to expire."
 msgstr ""
 "O certificado TLS está dentro do período de validade e não está perto de "
 "expirar."
 
-#: includes/checks/class-cascr-checks-network.php:257
-#: includes/checks/class-cascr-checks-network.php:341
-#: includes/checks/class-cascr-checks-network.php:420
-#: includes/checks/class-cascr-checks-network.php:610
-#: includes/checks/class-cascr-checks-network.php:653
+#: includes/checks/class-cascr-checks-network.php:267
+#: includes/checks/class-cascr-checks-network.php:351
+#: includes/checks/class-cascr-checks-network.php:430
+#: includes/checks/class-cascr-checks-network.php:620
+#: includes/checks/class-cascr-checks-network.php:663
 msgid "The response headers could not be retrieved."
 msgstr "Não foi possível obter os cabeçalhos de resposta."
 
-#: includes/checks/class-cascr-checks-network.php:297
+#: includes/checks/class-cascr-checks-network.php:307
 msgid "All recommended security headers are present."
 msgstr "Todos os cabeçalhos de segurança recomendados estão presentes."
 
 #. translators: %s: comma separated list of optional headers.
-#: includes/checks/class-cascr-checks-network.php:303
+#: includes/checks/class-cascr-checks-network.php:313
 #, php-format
 msgid "optional and not set: %s"
 msgstr "opcionais e não definidos: %s"
 
 #. translators: %d: number of missing security headers.
-#: includes/checks/class-cascr-checks-network.php:314
+#: includes/checks/class-cascr-checks-network.php:324
 #, php-format
 msgid "%d recommended security header is missing."
 msgid_plural "%d recommended security headers are missing."
 msgstr[0] "%d cabeçalho de segurança recomendado está ausente."
 msgstr[1] "%d cabeçalhos de segurança recomendados estão ausentes."
 
-#: includes/checks/class-cascr-checks-network.php:335
+#: includes/checks/class-cascr-checks-network.php:345
 msgid "HSTS only applies to sites served over HTTPS."
 msgstr "O HSTS só se aplica a sites servidos via HTTPS."
 
-#: includes/checks/class-cascr-checks-network.php:348
+#: includes/checks/class-cascr-checks-network.php:358
 msgid ""
 "No HSTS header is sent, so the first request of a visit can still be "
 "downgraded to http."
@@ -4087,7 +4087,7 @@ msgstr ""
 "Nenhum cabeçalho HSTS é enviado, então a primeira requisição de uma visita "
 "ainda pode ser rebaixada para http."
 
-#: includes/checks/class-cascr-checks-network.php:351
+#: includes/checks/class-cascr-checks-network.php:361
 msgid ""
 "Send Strict-Transport-Security: max-age=31536000; includeSubDomains once the"
 " whole site is reliably on HTTPS."
@@ -4096,7 +4096,7 @@ msgstr ""
 "que o site inteiro estiver de forma confiável em HTTPS."
 
 #. translators: %s: recommended minimum lifetime, already formatted.
-#: includes/checks/class-cascr-checks-network.php:368
+#: includes/checks/class-cascr-checks-network.php:378
 #, php-format
 msgid ""
 "the header carries no usable max-age, so it expires immediately instead of "
@@ -4105,42 +4105,42 @@ msgstr ""
 "o cabeçalho não traz um max-age utilizável, então expira imediatamente em "
 "vez de durar pelo menos %s"
 
-#: includes/checks/class-cascr-checks-network.php:372
+#: includes/checks/class-cascr-checks-network.php:382
 msgid "no usable max-age"
 msgstr "sem max-age utilizável"
 
 #. translators: 1: current max-age as a duration, 2: recommended minimum as a
 #. duration.
-#: includes/checks/class-cascr-checks-network.php:376
+#: includes/checks/class-cascr-checks-network.php:386
 #, php-format
 msgid "max-age lasts %1$s, the recommendation is at least %2$s"
 msgstr "o max-age dura %1$s, o recomendado é pelo menos %2$s"
 
 #. translators: %s: current max-age as a duration.
-#: includes/checks/class-cascr-checks-network.php:383
+#: includes/checks/class-cascr-checks-network.php:393
 #, php-format
 msgid "a max-age of only %s"
 msgstr "um max-age de apenas %s"
 
-#: includes/checks/class-cascr-checks-network.php:389
+#: includes/checks/class-cascr-checks-network.php:399
 msgid "includeSubDomains is not set"
 msgstr "includeSubDomains não está definido"
 
-#: includes/checks/class-cascr-checks-network.php:390
+#: includes/checks/class-cascr-checks-network.php:400
 msgid "no includeSubDomains"
 msgstr "sem includeSubDomains"
 
-#: includes/checks/class-cascr-checks-network.php:394
+#: includes/checks/class-cascr-checks-network.php:404
 msgid "The HSTS header is set up properly."
 msgstr "O cabeçalho HSTS está configurado corretamente."
 
 #. translators: %s: comma separated list of what the header is missing.
-#: includes/checks/class-cascr-checks-network.php:402
+#: includes/checks/class-cascr-checks-network.php:412
 #, php-format
 msgid "The HSTS header is present but weak: %s."
 msgstr "O cabeçalho HSTS está presente, mas fraco: %s."
 
-#: includes/checks/class-cascr-checks-network.php:407
+#: includes/checks/class-cascr-checks-network.php:417
 msgid ""
 "Use max-age=31536000; includeSubDomains, which is one year. Anything shorter"
 " than six months counts as weak here. Add preload only when every subdomain "
@@ -4150,7 +4150,7 @@ msgstr ""
 "valor abaixo de seis meses é considerado fraco aqui. Adicione preload "
 "somente quando todos os subdomínios estiverem em HTTPS de forma definitiva."
 
-#: includes/checks/class-cascr-checks-network.php:428
+#: includes/checks/class-cascr-checks-network.php:438
 msgid ""
 "No Content Security Policy is sent, so an injected script runs with no "
 "restriction."
@@ -4158,7 +4158,7 @@ msgstr ""
 "Nenhuma Content Security Policy é enviada, então um script injetado roda sem"
 " nenhuma restrição."
 
-#: includes/checks/class-cascr-checks-network.php:431
+#: includes/checks/class-cascr-checks-network.php:441
 msgid ""
 "Start with Content-Security-Policy-Report-Only, watch the reports for a "
 "while, then switch it to the enforcing header."
@@ -4166,7 +4166,7 @@ msgstr ""
 "Comece com Content-Security-Policy-Report-Only, acompanhe os relatórios por "
 "um tempo e depois troque para o cabeçalho que aplica a política."
 
-#: includes/checks/class-cascr-checks-network.php:437
+#: includes/checks/class-cascr-checks-network.php:447
 msgid ""
 "The Content Security Policy is only sent in report-only mode, so nothing is "
 "actually blocked."
@@ -4174,58 +4174,58 @@ msgstr ""
 "A Content Security Policy só é enviada no modo report-only, então nada é "
 "bloqueado de fato."
 
-#: includes/checks/class-cascr-checks-network.php:440
+#: includes/checks/class-cascr-checks-network.php:450
 msgid ""
 "Once the reports are quiet, send the same policy as Content-Security-Policy."
 msgstr ""
 "Quando os relatórios ficarem silenciosos, envie a mesma política como "
 "Content-Security-Policy."
 
-#: includes/checks/class-cascr-checks-network.php:481
+#: includes/checks/class-cascr-checks-network.php:491
 msgid "'unsafe-inline' allows injected inline scripts to run"
 msgstr "'unsafe-inline' permite que scripts inline injetados sejam executados"
 
-#: includes/checks/class-cascr-checks-network.php:482
+#: includes/checks/class-cascr-checks-network.php:492
 msgid "inline scripts ('unsafe-inline')"
 msgstr "scripts inline ('unsafe-inline')"
 
-#: includes/checks/class-cascr-checks-network.php:486
+#: includes/checks/class-cascr-checks-network.php:496
 msgid "'unsafe-eval' allows strings to be executed as code"
 msgstr "'unsafe-eval' permite que strings sejam executadas como código"
 
-#: includes/checks/class-cascr-checks-network.php:487
+#: includes/checks/class-cascr-checks-network.php:497
 msgid "eval ('unsafe-eval')"
 msgstr "eval ('unsafe-eval')"
 
-#: includes/checks/class-cascr-checks-network.php:491
+#: includes/checks/class-cascr-checks-network.php:501
 msgid "a wildcard source allows scripts from anywhere"
 msgstr "uma origem curinga permite scripts de qualquer lugar"
 
-#: includes/checks/class-cascr-checks-network.php:492
+#: includes/checks/class-cascr-checks-network.php:502
 msgid "a wildcard script source"
 msgstr "uma origem de script curinga"
 
-#: includes/checks/class-cascr-checks-network.php:496
+#: includes/checks/class-cascr-checks-network.php:506
 msgid "neither default-src nor object-src is set"
 msgstr "nem default-src nem object-src estão definidos"
 
-#: includes/checks/class-cascr-checks-network.php:497
+#: includes/checks/class-cascr-checks-network.php:507
 msgid "no fallback directive"
 msgstr "nenhuma diretiva de fallback"
 
-#: includes/checks/class-cascr-checks-network.php:501
+#: includes/checks/class-cascr-checks-network.php:511
 msgid ""
 "A Content Security Policy is enforced and contains no obvious escape hatch."
 msgstr ""
 "Uma Content Security Policy é aplicada e não contém nenhuma brecha óbvia."
 
 #. translators: %s: comma separated list of the weak parts of the policy.
-#: includes/checks/class-cascr-checks-network.php:509
+#: includes/checks/class-cascr-checks-network.php:519
 #, php-format
 msgid "A Content Security Policy is enforced but leaves openings: %s."
 msgstr "Uma Content Security Policy é aplicada, mas deixa brechas: %s."
 
-#: includes/checks/class-cascr-checks-network.php:514
+#: includes/checks/class-cascr-checks-network.php:524
 msgid ""
 "Replace unsafe-inline with a nonce or a hash for the scripts the site really"
 " needs."
@@ -4233,34 +4233,34 @@ msgstr ""
 "Substitua unsafe-inline por um nonce ou um hash para os scripts de que o "
 "site realmente precisa."
 
-#: includes/checks/class-cascr-checks-network.php:533
+#: includes/checks/class-cascr-checks-network.php:543
 msgid "The login page could not be requested."
 msgstr "Não foi possível acessar a página de login."
 
-#: includes/checks/class-cascr-checks-network.php:540
+#: includes/checks/class-cascr-checks-network.php:550
 msgid "The login page set no cookies that could be inspected."
 msgstr ""
 "A página de login não definiu nenhum cookie que pudesse ser inspecionado."
 
 #. translators: %s: cookie name.
-#: includes/checks/class-cascr-checks-network.php:564
+#: includes/checks/class-cascr-checks-network.php:574
 #, php-format
 msgid "%s is not marked Secure"
 msgstr "%s não está marcado como Secure"
 
 #. translators: %s: cookie name.
-#: includes/checks/class-cascr-checks-network.php:575
+#: includes/checks/class-cascr-checks-network.php:585
 #, php-format
 msgid "%s is readable from JavaScript, it has no HttpOnly attribute"
 msgstr "%s pode ser lido pelo JavaScript, não tem o atributo HttpOnly"
 
 #. translators: %s: cookie name.
-#: includes/checks/class-cascr-checks-network.php:583
+#: includes/checks/class-cascr-checks-network.php:593
 #, php-format
 msgid "%s has no SameSite attribute"
 msgstr "%s não tem o atributo SameSite"
 
-#: includes/checks/class-cascr-checks-network.php:590
+#: includes/checks/class-cascr-checks-network.php:600
 msgid ""
 "The cookies the login page hands out before sign-in carry the right "
 "attributes."
@@ -4268,7 +4268,7 @@ msgstr ""
 "Os cookies que a página de login entrega antes do acesso têm os atributos "
 "corretos."
 
-#: includes/checks/class-cascr-checks-network.php:594
+#: includes/checks/class-cascr-checks-network.php:604
 msgid ""
 "The login page hands out cookies without the attributes that limit where a "
 "browser will send them back."
@@ -4276,7 +4276,7 @@ msgstr ""
 "A página de login entrega cookies sem os atributos que limitam para onde o "
 "navegador os envia de volta."
 
-#: includes/checks/class-cascr-checks-network.php:597
+#: includes/checks/class-cascr-checks-network.php:607
 msgid ""
 "Set HttpOnly, SameSite=Lax and, on an HTTPS site, Secure at the server. The "
 "session cookies appear only after a successful sign-in and are not part of "
@@ -4286,40 +4286,40 @@ msgstr ""
 "cookies de sessão só aparecem após um login bem-sucedido e não fazem parte "
 "desta medição."
 
-#: includes/checks/class-cascr-checks-network.php:617
+#: includes/checks/class-cascr-checks-network.php:627
 msgid "No cross-origin headers are sent, which is the right default."
 msgstr ""
 "Nenhum cabeçalho de origem cruzada é enviado, o que é o padrão correto."
 
-#: includes/checks/class-cascr-checks-network.php:622
+#: includes/checks/class-cascr-checks-network.php:632
 msgid ""
 "Every origin is allowed to read responses and to send credentials along."
 msgstr "Qualquer origem pode ler as respostas e enviar credenciais junto."
 
-#: includes/checks/class-cascr-checks-network.php:625
+#: includes/checks/class-cascr-checks-network.php:635
 msgid "Never combine the two. Name the origins that are actually allowed."
 msgstr ""
 "Nunca combine os dois. Indique as origens que realmente têm permissão."
 
-#: includes/checks/class-cascr-checks-network.php:631
+#: includes/checks/class-cascr-checks-network.php:641
 msgid "Every origin is allowed to read responses from this site."
 msgstr "Qualquer origem pode ler as respostas deste site."
 
-#: includes/checks/class-cascr-checks-network.php:634
+#: includes/checks/class-cascr-checks-network.php:644
 msgid ""
 "Name the origins that are actually allowed instead of using the wildcard."
 msgstr ""
 "Indique as origens que realmente têm permissão em vez de usar o curinga."
 
-#: includes/checks/class-cascr-checks-network.php:639
+#: includes/checks/class-cascr-checks-network.php:649
 msgid "Cross-origin access is limited to a named origin."
 msgstr "O acesso de origem cruzada está limitado a uma origem específica."
 
-#: includes/checks/class-cascr-checks-network.php:667
+#: includes/checks/class-cascr-checks-network.php:677
 msgid "The response headers do not name software versions."
 msgstr "Os cabeçalhos de resposta não revelam versões de software."
 
-#: includes/checks/class-cascr-checks-network.php:671
+#: includes/checks/class-cascr-checks-network.php:681
 msgid ""
 "The response headers name the exact software versions in use, which saves an"
 " attacker the work of finding out."
@@ -4327,33 +4327,33 @@ msgstr ""
 "Os cabeçalhos de resposta revelam as versões exatas do software em uso, o "
 "que poupa um atacante do trabalho de descobri-las."
 
-#: includes/checks/class-cascr-checks-network.php:687
+#: includes/checks/class-cascr-checks-network.php:697
 msgid "The front page could not be retrieved."
 msgstr "Não foi possível obter a página inicial."
 
 #. translators: %s: WordPress version number.
-#: includes/checks/class-cascr-checks-network.php:697
+#: includes/checks/class-cascr-checks-network.php:707
 #, php-format
 msgid "generator tag naming WordPress %s"
 msgstr "tag generator indicando o WordPress %s"
 
-#: includes/checks/class-cascr-checks-network.php:700
+#: includes/checks/class-cascr-checks-network.php:710
 msgid "generator tag naming WordPress"
 msgstr "tag generator indicando o WordPress"
 
-#: includes/checks/class-cascr-checks-network.php:704
+#: includes/checks/class-cascr-checks-network.php:714
 msgid "Windows Live Writer manifest link"
 msgstr "link para o manifesto do Windows Live Writer"
 
-#: includes/checks/class-cascr-checks-network.php:708
+#: includes/checks/class-cascr-checks-network.php:718
 msgid "Really Simple Discovery link"
 msgstr "link do Really Simple Discovery"
 
-#: includes/checks/class-cascr-checks-network.php:712
+#: includes/checks/class-cascr-checks-network.php:722
 msgid "The front page emits no legacy discovery tags."
 msgstr "A página inicial não emite tags de descoberta antigas."
 
-#: includes/checks/class-cascr-checks-network.php:716
+#: includes/checks/class-cascr-checks-network.php:726
 msgid ""
 "The front page emits discovery tags that give away details about the "
 "installation."
@@ -4361,7 +4361,7 @@ msgstr ""
 "A página inicial emite tags de descoberta que revelam detalhes da "
 "instalação."
 
-#: includes/checks/class-cascr-checks-network.php:719
+#: includes/checks/class-cascr-checks-network.php:729
 msgid ""
 "Remove the generator, wlwmanifest and RSD hooks from wp_head. This is "
 "fingerprinting, not a hole in itself."
@@ -4369,19 +4369,19 @@ msgstr ""
 "Remova os hooks generator, wlwmanifest e RSD do wp_head. Isso é "
 "fingerprinting, não uma falha em si."
 
-#: includes/checks/class-cascr-checks-network.php:822
+#: includes/checks/class-cascr-checks-network.php:832
 msgid "The XML-RPC endpoint could not be reached."
 msgstr "Não foi possível acessar o endpoint XML-RPC."
 
-#: includes/checks/class-cascr-checks-network.php:829
+#: includes/checks/class-cascr-checks-network.php:839
 msgid "The XML-RPC endpoint is blocked."
 msgstr "O endpoint XML-RPC está bloqueado."
 
-#: includes/checks/class-cascr-checks-network.php:833
+#: includes/checks/class-cascr-checks-network.php:843
 msgid "The XML-RPC endpoint does not answer method calls."
 msgstr "O endpoint XML-RPC não responde a chamadas de métodos."
 
-#: includes/checks/class-cascr-checks-network.php:846
+#: includes/checks/class-cascr-checks-network.php:856
 msgid ""
 "the xmlrpc_enabled filter refuses every method that needs a login, but the "
 "endpoint keeps answering"
@@ -4389,7 +4389,7 @@ msgstr ""
 "o filtro xmlrpc_enabled recusa todos os métodos que exigem login, mas o "
 "endpoint continua respondendo"
 
-#: includes/checks/class-cascr-checks-network.php:850
+#: includes/checks/class-cascr-checks-network.php:860
 msgid ""
 "system.multicall bundles many calls into one request. Since WordPress 4.4 "
 "the first failed login ends the rest, so it no longer multiplies password "
@@ -4400,18 +4400,18 @@ msgstr ""
 "multiplica mais as tentativas de senha, mas uma requisição ainda faz o "
 "trabalho de muitas"
 
-#: includes/checks/class-cascr-checks-network.php:854
+#: includes/checks/class-cascr-checks-network.php:864
 msgid ""
 "pingback.ping is available, which lets the site be used to probe other hosts"
 msgstr ""
 "pingback.ping está disponível, o que permite usar o site para sondar outros "
 "hosts"
 
-#: includes/checks/class-cascr-checks-network.php:859
+#: includes/checks/class-cascr-checks-network.php:869
 msgid "The XML-RPC endpoint answers method calls."
 msgstr "O endpoint XML-RPC responde a chamadas de métodos."
 
-#: includes/checks/class-cascr-checks-network.php:862
+#: includes/checks/class-cascr-checks-network.php:872
 msgid ""
 "If nothing uses XML-RPC, block xmlrpc.php in the web server, which is the "
 "only place that stops the requests before WordPress handles them. The "
@@ -4423,7 +4423,7 @@ msgstr ""
 "xmlrpc_enabled só recusa os métodos que exigem login. Jetpack e os "
 "aplicativos móveis são os motivos comuns para deixá-lo aberto."
 
-#: includes/checks/class-cascr-checks-network.php:914
+#: includes/checks/class-cascr-checks-network.php:924
 msgid ""
 "the ?author=N parameter redirects to the author archive and gives the login "
 "name away"
@@ -4431,7 +4431,7 @@ msgstr ""
 "o parâmetro ?author=N redireciona para o arquivo do autor e revela o nome de"
 " login"
 
-#: includes/checks/class-cascr-checks-network.php:916
+#: includes/checks/class-cascr-checks-network.php:926
 msgid ""
 "the ?author=N parameter answers with an author archive, which confirms which"
 " account IDs exist"
@@ -4440,26 +4440,26 @@ msgstr ""
 " IDs de conta existem"
 
 #. translators: %d: number of user records returned by the REST API.
-#: includes/checks/class-cascr-checks-network.php:929
+#: includes/checks/class-cascr-checks-network.php:939
 #, php-format
 msgid "the REST endpoint /wp/v2/users lists %d account"
 msgid_plural "the REST endpoint /wp/v2/users lists %d accounts"
 msgstr[0] "o endpoint REST /wp/v2/users lista %d conta"
 msgstr[1] "o endpoint REST /wp/v2/users lista %d contas"
 
-#: includes/checks/class-cascr-checks-network.php:946
+#: includes/checks/class-cascr-checks-network.php:956
 msgid "the oEmbed endpoint reveals the author"
 msgstr "o endpoint oEmbed revela o autor"
 
-#: includes/checks/class-cascr-checks-network.php:952
+#: includes/checks/class-cascr-checks-network.php:962
 msgid "User enumeration could not be checked."
 msgstr "Não foi possível verificar a enumeração de usuários."
 
-#: includes/checks/class-cascr-checks-network.php:953
+#: includes/checks/class-cascr-checks-network.php:963
 msgid "The usual ways of reading out user names are closed."
 msgstr "As formas usuais de descobrir nomes de usuário estão fechadas."
 
-#: includes/checks/class-cascr-checks-network.php:957
+#: includes/checks/class-cascr-checks-network.php:967
 msgid ""
 "User names can be read without logging in, which turns password guessing "
 "from two unknowns into one."
@@ -4467,7 +4467,7 @@ msgstr ""
 "É possível ler nomes de usuário sem fazer login, o que reduz a adivinhação "
 "de senhas de duas incógnitas para uma."
 
-#: includes/checks/class-cascr-checks-network.php:960
+#: includes/checks/class-cascr-checks-network.php:970
 msgid ""
 "Require authentication on the users endpoint and stop the ?author redirect. "
 "A different display name changes nothing here: the author slug keeps the "
@@ -4479,28 +4479,28 @@ msgstr ""
 "mantém o nome de login a partir do qual foi gerado, e é isso que o "
 "redirecionamento e a resposta REST carregam."
 
-#: includes/checks/class-cascr-checks-network.php:971
+#: includes/checks/class-cascr-checks-network.php:981
 msgid "The REST API is not available."
 msgstr "A REST API não está disponível."
 
 #. translators: 1: REST route, 2: comma separated HTTP methods.
-#: includes/checks/class-cascr-checks-network.php:996
+#: includes/checks/class-cascr-checks-network.php:1006
 #, php-format
 msgid "%1$s accepts %2$s and names no permission callback at all"
 msgstr "%1$s aceita %2$s e não indica nenhum callback de permissão"
 
 #. translators: 1: REST route, 2: comma separated HTTP methods.
-#: includes/checks/class-cascr-checks-network.php:1003
+#: includes/checks/class-cascr-checks-network.php:1013
 #, php-format
 msgid "%1$s is registered as open to anyone for %2$s"
 msgstr "%1$s está registrada como aberta a qualquer pessoa para %2$s"
 
-#: includes/checks/class-cascr-checks-network.php:1015
+#: includes/checks/class-cascr-checks-network.php:1025
 msgid "Every REST route that changes data decides who may call it."
 msgstr "Toda rota REST que altera dados define quem pode chamá-la."
 
 #. translators: %d: number of write routes without a permission callback.
-#: includes/checks/class-cascr-checks-network.php:1025
+#: includes/checks/class-cascr-checks-network.php:1035
 #, php-format
 msgid "%d REST route accepts changes without naming a permission callback."
 msgid_plural ""
@@ -4510,7 +4510,7 @@ msgstr[0] ""
 msgstr[1] ""
 "%d rotas REST aceitam alterações sem indicar um callback de permissão."
 
-#: includes/checks/class-cascr-checks-network.php:1035
+#: includes/checks/class-cascr-checks-network.php:1045
 msgid ""
 "Since WordPress 5.5 every route has to name one. The route belongs to "
 "whichever plugin registered it, so report it to the author and remove the "
@@ -4521,14 +4521,14 @@ msgstr ""
 " corrigido."
 
 #. translators: %d: number of write routes that are open on purpose.
-#: includes/checks/class-cascr-checks-network.php:1042
+#: includes/checks/class-cascr-checks-network.php:1052
 #, php-format
 msgid "%d REST route accepts changes from anyone who asks."
 msgid_plural "%d REST routes accept changes from anyone who asks."
 msgstr[0] "%d rota REST aceita alterações de qualquer pessoa que pedir."
 msgstr[1] "%d rotas REST aceitam alterações de qualquer pessoa que pedir."
 
-#: includes/checks/class-cascr-checks-network.php:1052
+#: includes/checks/class-cascr-checks-network.php:1062
 msgid ""
 "Some routes are open on purpose and check the request inside the callback, a"
 " contact form or a shop cart for instance. Ask the plugin that registered "
@@ -4540,18 +4540,18 @@ msgstr ""
 "autor do plugin que registrou a rota se ela deve mesmo ser aberta e, se não "
 "for, remova o plugin até que seja corrigido."
 
-#: includes/checks/class-cascr-checks-network.php:1095
+#: includes/checks/class-cascr-checks-network.php:1105
 msgid ""
 "This check reads the headers of the current request, and this run has none."
 msgstr ""
 "Esta verificação lê os cabeçalhos da requisição atual, e esta análise não "
 "tem nenhum."
 
-#: includes/checks/class-cascr-checks-network.php:1096
+#: includes/checks/class-cascr-checks-network.php:1106
 msgid "Open the report in the browser to have it checked."
 msgstr "Abra o relatório no navegador para que isso seja verificado."
 
-#: includes/checks/class-cascr-checks-network.php:1110
+#: includes/checks/class-cascr-checks-network.php:1120
 msgid ""
 "No forwarded address headers arrive, so the client address cannot be faked "
 "through them."
@@ -4559,7 +4559,7 @@ msgstr ""
 "Nenhum cabeçalho de endereço encaminhado chega, então o endereço do cliente "
 "não pode ser falsificado por meio deles."
 
-#: includes/checks/class-cascr-checks-network.php:1127
+#: includes/checks/class-cascr-checks-network.php:1137
 msgid ""
 "Forwarded address headers arrive from a proxy in front of the site, which is"
 " the expected setup."
@@ -4569,7 +4569,7 @@ msgstr ""
 
 #. translators: 1: comma separated list of forwarded address headers, 2:
 #. remote IP address of the current request.
-#: includes/checks/class-cascr-checks-network.php:1135
+#: includes/checks/class-cascr-checks-network.php:1145
 #, php-format
 msgid ""
 "Forwarded address headers arrive (%1$s) from %2$s, and a header written by a"
@@ -4578,7 +4578,7 @@ msgstr ""
 "Cabeçalhos de endereço encaminhado chegam (%1$s) de %2$s, e daqui um "
 "cabeçalho escrito por um proxy parece igual a um enviado por um visitante."
 
-#: includes/checks/class-cascr-checks-network.php:1139
+#: includes/checks/class-cascr-checks-network.php:1149
 msgid ""
 "If nothing sits in front of the site, have the security plugins read "
 "REMOTE_ADDR. If a proxy does, make sure it overwrites these headers rather "
@@ -4588,7 +4588,7 @@ msgstr ""
 "REMOTE_ADDR. Se houver um proxy, garanta que ele sobrescreva esses "
 "cabeçalhos em vez de repassar o que chegou."
 
-#: includes/checks/class-cascr-checks-network.php:1177
+#: includes/checks/class-cascr-checks-network.php:1302
 msgid ""
 "Send the headers from the web server so they cover static files too. Start "
 "with X-Content-Type-Options and Referrer-Policy, they never break anything."
@@ -4730,7 +4730,7 @@ msgid "later"
 msgstr "depois"
 
 #: includes/class-cascr-admin-dashboard.php:594
-#: includes/class-cascr-admin.php:559
+#: includes/class-cascr-admin.php:563
 msgid "Read more about this check"
 msgstr "Saiba mais sobre esta verificação"
 
@@ -4782,22 +4782,22 @@ msgid "This check could not be completed."
 msgstr "Não foi possível concluir esta verificação."
 
 #: includes/class-cascr-admin.php:105 includes/class-cascr-admin.php:440
-#: includes/class-cascr-admin.php:708
+#: includes/class-cascr-admin.php:735
 msgid "Passed"
 msgstr "Aprovado"
 
 #: includes/class-cascr-admin.php:106 includes/class-cascr-admin.php:439
-#: includes/class-cascr-admin.php:709
+#: includes/class-cascr-admin.php:736
 msgid "Warning"
 msgstr "Aviso"
 
 #: includes/class-cascr-admin.php:107 includes/class-cascr-admin.php:438
-#: includes/class-cascr-admin.php:710
+#: includes/class-cascr-admin.php:737
 msgid "Failed"
 msgstr "Reprovado"
 
 #: includes/class-cascr-admin.php:108 includes/class-cascr-admin.php:441
-#: includes/class-cascr-admin.php:711
+#: includes/class-cascr-admin.php:738
 msgid "Not determined"
 msgstr "Não determinado"
 
@@ -4978,51 +4978,51 @@ msgstr "Nenhuma verificação corresponde a esse filtro."
 msgid "Details"
 msgstr "Detalhes"
 
-#: includes/class-cascr-admin.php:563
+#: includes/class-cascr-admin.php:567
 msgid "Unmute"
 msgstr "Mostrar novamente"
 
-#: includes/class-cascr-admin.php:568
+#: includes/class-cascr-admin.php:572
 msgid "Mute this finding"
 msgstr "Silenciar este achado"
 
-#: includes/class-cascr-admin.php:605
+#: includes/class-cascr-admin.php:632
 msgid "Muted until the finding changes."
 msgstr "Silenciado até o achado mudar."
 
-#: includes/class-cascr-admin.php:625
+#: includes/class-cascr-admin.php:652
 msgid "Download as text"
 msgstr "Baixar como texto"
 
-#: includes/class-cascr-admin.php:626
+#: includes/class-cascr-admin.php:653
 msgid "Download as JSON"
 msgstr "Baixar como JSON"
 
-#: includes/class-cascr-admin.php:627
+#: includes/class-cascr-admin.php:654
 msgid "Download as CSV"
 msgstr "Baixar como CSV"
 
-#: includes/class-cascr-admin.php:628
+#: includes/class-cascr-admin.php:655
 msgid "Copy report"
 msgstr "Copiar relatório"
 
-#: includes/class-cascr-admin.php:632
+#: includes/class-cascr-admin.php:659
 msgid "Take the report with you"
 msgstr "Leve o relatório com você"
 
-#: includes/class-cascr-admin.php:691 includes/class-cascr-scoring.php:356
+#: includes/class-cascr-admin.php:718 includes/class-cascr-scoring.php:356
 msgid "Critical"
 msgstr "Crítico"
 
-#: includes/class-cascr-admin.php:692
+#: includes/class-cascr-admin.php:719
 msgid "High"
 msgstr "Alto"
 
-#: includes/class-cascr-admin.php:693
+#: includes/class-cascr-admin.php:720
 msgid "Medium"
 msgstr "Médio"
 
-#: includes/class-cascr-admin.php:694
+#: includes/class-cascr-admin.php:721
 msgid "Low"
 msgstr "Baixo"
 
@@ -5347,20 +5347,20 @@ msgstr "Rotas REST sem autenticação"
 msgid "Client IP detection"
 msgstr "Detecção do IP do cliente"
 
-#: includes/class-cascr-registry.php:706
+#: includes/class-cascr-registry.php:712
 msgid "AI content disclosure"
 msgstr "Divulgação de conteúdo de IA"
 
-#: includes/class-cascr-rest.php:153
+#: includes/class-cascr-rest.php:169
 msgid "You are not allowed to run security checks on this site."
 msgstr ""
 "Você não tem permissão para executar verificações de segurança neste site."
 
-#: includes/class-cascr-rest.php:185 includes/class-cascr-rest.php:210
+#: includes/class-cascr-rest.php:201 includes/class-cascr-rest.php:226
 msgid "There is no check with that identifier."
 msgstr "Não existe nenhuma verificação com esse identificador."
 
-#: includes/class-cascr-rest.php:220
+#: includes/class-cascr-rest.php:236
 msgid "There is no stored report to update. Run all checks once first."
 msgstr ""
 "Não há relatório salvo para atualizar. Execute todas as verificações uma vez"
@@ -6463,11 +6463,11 @@ msgstr ""
 "Pergunte ao seu provedor de hospedagem se os backports estão instalados, ou "
 "migre o site para o PHP 8.3 ou mais recente."
 
-#: includes/checks/class-cascr-checks-network.php:752
+#: includes/checks/class-cascr-checks-network.php:762
 msgid "Whether the site has a security.txt could not be determined."
 msgstr "Não foi possível determinar se o site tem um security.txt."
 
-#: includes/checks/class-cascr-checks-network.php:753
+#: includes/checks/class-cascr-checks-network.php:763
 msgid ""
 "Open /.well-known/security.txt in the browser. A redirect, a firewall or a "
 "blocked request to your own site prevents the check."
@@ -6476,7 +6476,7 @@ msgstr ""
 "firewall ou uma solicitação bloqueada ao seu próprio site impede a "
 "verificação."
 
-#: includes/checks/class-cascr-checks-network.php:764
+#: includes/checks/class-cascr-checks-network.php:774
 msgid ""
 "The site has no security.txt. The file is optional and tells people who find"
 " a flaw whom to contact."
@@ -6484,7 +6484,7 @@ msgstr ""
 "O site não tem security.txt. O arquivo é opcional e informa a quem encontra "
 "uma falha com quem entrar em contato."
 
-#: includes/checks/class-cascr-checks-network.php:766
+#: includes/checks/class-cascr-checks-network.php:776
 msgid ""
 "Put a text file with a Contact line and an Expires line at /.well-"
 "known/security.txt."
@@ -6492,29 +6492,29 @@ msgstr ""
 "Coloque um arquivo de texto com uma linha Contact e uma linha Expires em "
 "/.well-known/security.txt."
 
-#: includes/checks/class-cascr-checks-network.php:773
+#: includes/checks/class-cascr-checks-network.php:783
 msgid "The Contact line is missing."
 msgstr "A linha Contact está faltando."
 
-#: includes/checks/class-cascr-checks-network.php:779
+#: includes/checks/class-cascr-checks-network.php:789
 msgid "The Expires line is missing."
 msgstr "A linha Expires está faltando."
 
-#: includes/checks/class-cascr-checks-network.php:781
+#: includes/checks/class-cascr-checks-network.php:791
 msgid "The date in the Expires line cannot be read."
 msgstr "A data na linha Expires não pode ser lida."
 
 #. translators: %s: date.
-#: includes/checks/class-cascr-checks-network.php:785
+#: includes/checks/class-cascr-checks-network.php:795
 #, php-format
 msgid "The file expired on %s."
 msgstr "O arquivo venceu em %s."
 
-#: includes/checks/class-cascr-checks-network.php:792
+#: includes/checks/class-cascr-checks-network.php:802
 msgid "The security.txt of this site is incomplete or out of date."
 msgstr "O security.txt deste site está incompleto ou desatualizado."
 
-#: includes/checks/class-cascr-checks-network.php:795
+#: includes/checks/class-cascr-checks-network.php:805
 msgid ""
 "Name a reachable contact and set the Expires line to a date less than a year"
 " ahead, in the form 2027-12-31T23:59:59Z."
@@ -6522,42 +6522,42 @@ msgstr ""
 "Informe um contato acessível e defina a linha Expires com uma data a menos "
 "de um ano, no formato 2027-12-31T23:59:59Z."
 
-#: includes/checks/class-cascr-checks-network.php:800
+#: includes/checks/class-cascr-checks-network.php:810
 msgid "The security.txt names a contact and is up to date."
 msgstr "O security.txt informa um contato e está atualizado."
 
-#: includes/class-cascr-admin.php:571
+#: includes/class-cascr-admin.php:575
 msgid "Until"
 msgstr "Até"
 
-#: includes/class-cascr-admin.php:573
+#: includes/class-cascr-admin.php:577
 msgid "the finding changes"
 msgstr "o achado mudar"
 
-#: includes/class-cascr-admin.php:574
+#: includes/class-cascr-admin.php:578
 msgid "it changes, 30 days at most"
 msgstr "ele mudar, no máximo 30 dias"
 
-#: includes/class-cascr-admin.php:575
+#: includes/class-cascr-admin.php:579
 msgid "it changes, 90 days at most"
 msgstr "ele mudar, no máximo 90 dias"
 
-#: includes/class-cascr-admin.php:579
+#: includes/class-cascr-admin.php:583
 msgid "Reason (optional)"
 msgstr "Motivo (opcional)"
 
-#: includes/class-cascr-admin.php:583
+#: includes/class-cascr-admin.php:587
 msgid "Mute"
 msgstr "Silenciar"
 
 #. translators: %s: date.
-#: includes/class-cascr-admin.php:608
+#: includes/class-cascr-admin.php:635
 #, php-format
 msgid "Muted until the finding changes, but no longer than %s."
 msgstr "Silenciado até o achado mudar, mas não além de %s."
 
 #. translators: %s: reason the site owner entered.
-#: includes/class-cascr-admin.php:614
+#: includes/class-cascr-admin.php:641
 #, php-format
 msgid "Reason: %s"
 msgstr "Motivo: %s"
@@ -6575,3 +6575,182 @@ msgstr ""
 #: includes/class-cascr-admin.php:234
 msgid "Write a review"
 msgstr "Escrever uma avaliação"
+
+#: config/docs.php:381
+msgid ""
+"Whether ReportedIP, our own service, has reports of attacks that came from "
+"the address of this server. The check is off until you allow it in its row "
+"of the report. From then on every run sends the IP address of the server and"
+" the version of the plugin to reportedip.com, never the address of the site,"
+" and you can withdraw the permission in the same place."
+msgstr ""
+"Se o ReportedIP, nosso próprio serviço, tem relatos de ataques vindos do "
+"endereço deste servidor. A verificação fica desativada até você permiti-la "
+"na linha dela no relatório. A partir daí, cada execução envia o endereço IP "
+"do servidor e a versão do plugin para reportedip.com, nunca o endereço do "
+"site, e você pode retirar a permissão no mesmo lugar."
+
+#: config/docs.php:382
+msgid ""
+"A hacked site is often used to attack others, and its owner is the last to "
+"notice. Mail servers and firewalls that read such lists turn the server "
+"away. On shared hosting many sites use the same address, so the cause can be"
+" a neighbour."
+msgstr ""
+"Um site invadido costuma ser usado para atacar outros, e o dono é o último a"
+" perceber. Servidores de e-mail e firewalls que leem essas listas passam a "
+"recusar o servidor. Em hospedagem compartilhada, muitos sites usam o mesmo "
+"endereço, então a causa pode ser um vizinho."
+
+#: config/docs.php:383
+msgid ""
+"Look for malware and for scheduled tasks and accounts you do not know. If "
+"the site is clean and the hosting is shared, ask your host about the "
+"address. The rating falls by itself once the attacks stop, and the page of "
+"the address at ReportedIP shows the reports and lets you request a "
+"delisting."
+msgstr ""
+"Procure malware, além de tarefas agendadas e contas que você não conhece. Se"
+" o site estiver limpo e a hospedagem for compartilhada, pergunte ao seu "
+"provedor de hospedagem sobre o endereço. A avaliação cai sozinha quando os "
+"ataques param, e a página do endereço no ReportedIP mostra os relatos e "
+"permite solicitar a remoção da lista."
+
+#: includes/checks/class-cascr-checks-network.php:1164
+msgid ""
+"This check is off. It asks ReportedIP, our own service, about the address of"
+" this server and needs your permission first."
+msgstr ""
+"Esta verificação está desativada. Ela consulta o ReportedIP, nosso próprio "
+"serviço, sobre o endereço deste servidor e precisa antes da sua permissão."
+
+#: includes/checks/class-cascr-checks-network.php:1165
+msgid ""
+"Allow it below if you want to know whether attacks from this server have "
+"been reported."
+msgstr ""
+"Permita-a abaixo se quiser saber se ataques vindos deste servidor foram "
+"relatados."
+
+#: includes/checks/class-cascr-checks-network.php:1173
+msgid ""
+"The public address of this server could not be determined, so nothing was "
+"sent."
+msgstr ""
+"Não foi possível determinar o endereço público deste servidor, então nada "
+"foi enviado."
+
+#: includes/checks/class-cascr-checks-network.php:1174
+msgid ""
+"This happens behind a proxy or a content delivery network. Look the address "
+"up at reportedip.com by hand, your host can tell you which one it is."
+msgstr ""
+"Isso acontece atrás de um proxy ou de uma rede de distribuição de conteúdo. "
+"Consulte o endereço manualmente em reportedip.com; seu provedor de "
+"hospedagem pode informar qual é."
+
+#: includes/checks/class-cascr-checks-network.php:1190
+msgid ""
+"ReportedIP answers a limited number of questions per address and day, and "
+"today they are used up."
+msgstr ""
+"O ReportedIP responde a um número limitado de consultas por endereço e por "
+"dia, e as de hoje se esgotaram."
+
+#: includes/checks/class-cascr-checks-network.php:1191
+msgid ""
+"Check again tomorrow. On shared hosting other sites count towards the same "
+"limit."
+msgstr ""
+"Verifique novamente amanhã. Em hospedagem compartilhada, outros sites contam"
+" para o mesmo limite."
+
+#: includes/checks/class-cascr-checks-network.php:1199
+msgid "ReportedIP could not be reached or gave no usable answer."
+msgstr ""
+"Não foi possível acessar o ReportedIP ou ele não deu uma resposta "
+"utilizável."
+
+#. translators: 1: confidence from 0 to 100, 2: number of reports.
+#: includes/checks/class-cascr-checks-network.php:1208
+#, php-format
+msgid ""
+"ReportedIP has no warning for the address of this server. Confidence: %1$d "
+"of 100, reports: %2$d."
+msgstr ""
+"O ReportedIP não tem nenhum aviso para o endereço deste servidor. Confiança:"
+" %1$d de 100, relatos: %2$d."
+
+#: includes/checks/class-cascr-checks-network.php:1213
+msgid ""
+"Look for malware and for scheduled tasks and accounts you do not know. On "
+"shared hosting the cause can be another customer on the same address, so ask"
+" your host."
+msgstr ""
+"Procure malware, além de tarefas agendadas e contas que você não conhece. Em"
+" hospedagem compartilhada, a causa pode ser outro cliente no mesmo endereço,"
+" então pergunte ao seu provedor de hospedagem."
+
+#: includes/checks/class-cascr-checks-network.php:1216
+msgid "Reports and delisting for this address at ReportedIP, our own service"
+msgstr ""
+"Relatos e remoção da lista para este endereço no ReportedIP, nosso próprio "
+"serviço"
+
+#. translators: 1: confidence from 0 to 100, 2: number of reports.
+#: includes/checks/class-cascr-checks-network.php:1222
+#, php-format
+msgid ""
+"ReportedIP has reports of suspicious traffic from the address of this "
+"server. Confidence: %1$d of 100, reports: %2$d."
+msgstr ""
+"O ReportedIP tem relatos de tráfego suspeito vindo do endereço deste "
+"servidor. Confiança: %1$d de 100, relatos: %2$d."
+
+#. translators: 1: confidence from 0 to 100, 2: number of reports.
+#: includes/checks/class-cascr-checks-network.php:1232
+#, php-format
+msgid ""
+"ReportedIP lists the address of this server as a source of attacks. "
+"Confidence: %1$d of 100, reports: %2$d."
+msgstr ""
+"O ReportedIP lista o endereço deste servidor como origem de ataques. "
+"Confiança: %1$d de 100, relatos: %2$d."
+
+#: includes/class-cascr-admin.php:608
+msgid ""
+"You allowed this. Every run sends the IP address of this server and the "
+"version of the plugin to reportedip.com, our own service."
+msgstr ""
+"Você permitiu isto. Cada execução envia o endereço IP deste servidor e a "
+"versão do plugin para reportedip.com, nosso próprio serviço."
+
+#: includes/class-cascr-admin.php:609
+msgid ""
+"If you allow this, every run sends the IP address of this server and the "
+"version of the plugin to reportedip.com, our own service. The address of "
+"your site is not sent."
+msgstr ""
+"Se você permitir, cada execução envia o endereço IP deste servidor e a "
+"versão do plugin para reportedip.com, nosso próprio serviço. O endereço do "
+"seu site não é enviado."
+
+#: includes/class-cascr-admin.php:611
+msgid "Privacy policy"
+msgstr "Política de privacidade"
+
+#: includes/class-cascr-admin.php:612
+msgid "Terms of use"
+msgstr "Termos de uso"
+
+#: includes/class-cascr-admin.php:615
+msgid "Withdraw permission"
+msgstr "Retirar a permissão"
+
+#: includes/class-cascr-admin.php:615
+msgid "Allow and check now"
+msgstr "Permitir e verificar agora"
+
+#: includes/class-cascr-registry.php:696
+msgid "IP address reputation"
+msgstr "Reputação do endereço IP"

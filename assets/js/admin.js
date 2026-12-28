@@ -149,6 +149,13 @@
             return Api.request('/consent', { method: 'POST' });
         }
 
+        static lookupConsent(allow) {
+            return Api.request('/lookup-consent', {
+                method: 'POST',
+                body: JSON.stringify({ allow }),
+            });
+        }
+
         static setIgnore(id, ignore, options = {}) {
             return Api.request('/ignore', {
                 method: 'POST',
@@ -552,6 +559,12 @@
                 return;
             }
 
+            const lookup = event.target.closest('[data-cascr-lookup]');
+            if (lookup) {
+                this.#lookup(lookup);
+                return;
+            }
+
             const exportButton = event.target.closest('[data-cascr-export]');
             if (exportButton) {
                 this.#export(exportButton);
@@ -660,6 +673,32 @@
             } catch (error) {
                 notify(error.message || i18n.error, 'error');
                 button.disabled = false;
+            }
+        }
+
+        /**
+         * Allows or stops the ReportedIP lookup. The server checks again right
+         * away, so the row the page comes back on shows the new state.
+         */
+        async #lookup(button) {
+            if (this.busy) {
+                return;
+            }
+
+            const caption = button.textContent;
+
+            this.#lock(true);
+            button.disabled = true;
+            button.textContent = i18n.taskChecking;
+
+            try {
+                await Api.lookupConsent(button.dataset.cascrLookup === '1');
+                reloadTo(button.closest('[data-cascr-row]').id);
+            } catch (error) {
+                notify(error.message || i18n.error, 'error');
+                this.#lock(false);
+                button.disabled = false;
+                button.textContent = caption;
             }
         }
 

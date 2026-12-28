@@ -554,6 +554,10 @@ class CASCR_Admin {
 					</a>
 				<?php endif; ?>
 
+				<?php if ( 'ip_reputation' === $id ) : ?>
+					<?php self::render_lookup_consent(); ?>
+				<?php endif; ?>
+
 				<div class="cascr-result__actions">
 					<a class="cascr-result__link" href="#cascr-doc-<?php echo esc_attr( $id ); ?>" data-cascr-doc="<?php echo esc_attr( $id ); ?>" aria-describedby="cascr-label-<?php echo esc_attr( $id ); ?>">
 						<?php esc_html_e( 'Read more about this check', 'security-check-report' ); ?>
@@ -588,6 +592,29 @@ class CASCR_Admin {
 				</div>
 			</div>
 		</details>
+		<?php
+	}
+
+	/**
+	 * The permission for the one check that asks a service outside WordPress.org.
+	 */
+	private static function render_lookup_consent() {
+		$allowed = CASCR_Store::lookup_consent();
+		?>
+		<div class="cascr-result__lookup">
+			<p id="cascr-lookup-note">
+				<?php
+				echo $allowed
+					? esc_html__( 'You allowed this. Every run sends the IP address of this server and the version of the plugin to reportedip.com, our own service.', 'security-check-report' )
+					: esc_html__( 'If you allow this, every run sends the IP address of this server and the version of the plugin to reportedip.com, our own service. The address of your site is not sent.', 'security-check-report' );
+				?>
+				<a href="https://reportedip.com/datenschutzerklaerung/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy policy', 'security-check-report' ); ?></a>,
+				<a href="https://reportedip.com/nutzungsbedingungen/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms of use', 'security-check-report' ); ?></a>
+			</p>
+			<button type="button" class="button" data-cascr-lookup="<?php echo $allowed ? '0' : '1'; ?>" aria-describedby="cascr-lookup-note">
+				<?php $allowed ? esc_html_e( 'Withdraw permission', 'security-check-report' ) : esc_html_e( 'Allow and check now', 'security-check-report' ); ?>
+			</button>
+		</div>
 		<?php
 	}
 

@@ -1493,6 +1493,122 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Runs the reputation check against a canned ReportedIP answer.
+	 *
+	 * @param array|null $data     Payload, or null for an answer without one.
+	 * @param int        $code     HTTP status.
+	 * @param string     $address  What the web server reports as its address.
+	 * @return array Keys: result, requests (arguments of every call to ReportedIP).
+	 */
+	private function reputation( $data, $code = 200, $address = '8.8.4.4' ) {
+		$restore                = isset( $_SERVER['SERVER_ADDR'] ) ? $_SERVER['SERVER_ADDR'] : null;
+		$_SERVER['SERVER_ADDR'] = $address;
+		$requests               = array();
+
+		$this->answer(
+			'reportedip.com',
+			array(
+				'body'     => null === $data ? '<html>' : wp_json_encode( array( 'data' => $data ) ),
+				'response' => array(
+					'code'    => $code,
+					'message' => '',
+				),
+			)
+		);
+
+		$spy = function ( $preempt, $args, $url ) use ( &$requests ) {
+			if ( false !== strpos( $url, 'reportedip.com' ) ) {
+				$requests[] = array( $url, $args );
+			}
+			return $preempt;
+		};
+		add_filter( 'pre_http_request', $spy, 30, 3 );
+
+		$result = CASCR_Checks_Network::ip_reputation();
+
+		remove_filter( 'pre_http_request', $spy, 30 );
+
+		if ( null === $restore ) {
+			unset( $_SERVER['SERVER_ADDR'] );
+		} else {
+			$_SERVER['SERVER_ADDR'] = $restore;
+		}
+
+		return array(
+			'result'   => $result,
+			'requests' => $requests,
+		);
+	}
+
+	public function test_the_reputation_check_sends_nothing_without_permission() {
+		CASCR_Store::set_consent();
+
+		$run = $this->reputation( array( 'abuseConfidencePercentage' => 100 ) );
+
+		$this->assertSame( 'inconclusive', $run['result']['status'] );
+		$this->assertSame( array(), $run['requests'], 'The agreement to the run does not cover ReportedIP.' );
+	}
+
+	public function test_the_reputation_check_sends_the_address_and_not_the_site() {
+		CASCR_Store::set_lookup_consent( true );
+
+		$run = $this->reputation( array( 'abuseConfidencePercentage' => 0 ) );
+
+		$this->assertCount( 1, $run['requests'] );
+		$this->assertStringEndsWith( '/check-public?ip=8.8.4.4', $run['requests'][0][0] );
+		$this->assertStringNotContainsString(
+			(string) wp_parse_url( home_url(), PHP_URL_HOST ),
+			$run['requests'][0][0] . wp_json_encode( $run['requests'][0][1] )
+		);
+	}
+
+	/**
+	 * @dataProvider reputation_answers
+	 *
+	 * @param array|null $data   Payload.
+	 * @param int        $code   HTTP status.
+	 * @param string     $status Expected status.
+	 */
+	public function test_the_reputation_check_reads_the_answer( $data, $code, $status ) {
+		CASCR_Store::set_lookup_consent( true );
+
+		$this->assertSame( $status, $this->reputation( $data, $code )['result']['status'] );
+	}
+
+	public function reputation_answers() {
+		return array(
+			'clean'           => array( array( 'abuseConfidencePercentage' => 0 ), 200, 'pass' ),
+			'below suspicion' => array( array( 'abuseConfidencePercentage' => 49 ), 200, 'pass' ),
+			'suspicious'      => array( array( 'abuseConfidencePercentage' => 50 ), 200, 'warn' ),
+			'listed'          => array( array( 'abuseConfidencePercentage' => 75 ), 200, 'fail' ),
+			'whitelisted'     => array(
+				array(
+					'abuseConfidencePercentage' => 90,
+					'isWhitelisted'             => true,
+				),
+				200,
+				'pass',
+			),
+			'limit reached'   => array( null, 429, 'inconclusive' ),
+			'service down'    => array( null, 503, 'inconclusive' ),
+			'not json'        => array( null, 200, 'inconclusive' ),
+			'no confidence'   => array( array( 'ip' => '8.8.4.4' ), 200, 'inconclusive' ),
+		);
+	}
+
+	public function test_a_private_server_address_is_never_sent() {
+		CASCR_Store::set_lookup_consent( true );
+
+		// The edge header keeps the check from falling back to a real DNS lookup.
+		$this->answer( home_url( '/' ), array( 'headers' => array( 'cf-ray' => '8d1f0000abcd0001-FRA' ) ) );
+
+		$run = $this->reputation( array( 'abuseConfidencePercentage' => 0 ), 200, '10.0.0.5' );
+
+		$this->assertSame( 'inconclusive', $run['result']['status'] );
+		$this->assertSame( array(), $run['requests'] );
+	}
+
+	/**
 	 * Under WP-CLI there is no request to read, and the friendly branch would
 	 * report a clean result for a measurement that never happened.
 	 */

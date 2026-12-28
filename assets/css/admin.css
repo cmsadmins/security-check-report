@@ -816,6 +816,17 @@
     font-size: 12px;
 }
 
+.cascr-result__lookup {
+    margin-top: var(--cascr-space-4);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cascr-result__lookup p {
+    margin: 0 0 var(--cascr-space-2);
+    font-size: inherit;
+}
+
 .cascr-result__muted-note {
     font-size: 12px;
     color: var(--cascr-text-faint);

@@ -13,9 +13,9 @@ Read-only security audit with an A to F grade: checks hardening, PHP version, se
 
 == Description ==
 
-Security Check Report looks at 65 aspects of a WordPress installation and turns the findings into a graded report. It changes no setting, no file and no account. It stores its own results in the database, and it writes one temporary file in the uploads folder that is deleted again in the same request.
+Security Check Report looks at 66 aspects of a WordPress installation and turns the findings into a graded report. It changes no setting, no file and no account. It stores its own results in the database, and it writes one temporary file in the uploads folder that is deleted again in the same request.
 
-The report opens with the five things worth doing first, not with a table of 65 rows. Every finding says what was found, why it matters and what to do about it.
+The report opens with the five things worth doing first, not with a table of 66 rows. Every finding says what was found, why it matters and what to do about it.
 
 https://www.youtube.com/watch?v=yNK1Y0D8HBc
 
@@ -39,7 +39,7 @@ https://www.youtube.com/watch?v=yNK1Y0D8HBc
 
 From the second run onwards the page no longer opens on the start button but on an overview: the grade, a line saying where the site stood on the first run and where it stands today, one bar per recorded run, five tasks to work through, what is still open, and what has been resolved and when.
 
-There is no Pro version, no licence key, no account and no usage tracking. Apart from api.wordpress.org and your own site the plugin contacts nobody. One check notes whether a maintenance plugin is active and, if none is, recommends the maintenance service of CMS ADMINS in one line that never affects the grade. Before a release the checks run against real sites, and a finding that turns out to be wrong is fixed as a bug: 2.4.0 alone removed seven false alarms.
+There is no Pro version, no licence key, no account and no usage tracking. The plugin contacts api.wordpress.org and your own site. One further check asks ReportedIP, our own service, about the address of your server. It is off until you allow it. One check notes whether a maintenance plugin is active and, if none is, recommends the maintenance service of CMS ADMINS in one line that never affects the grade. Before a release the checks run against real sites, and a finding that turns out to be wrong is fixed as a bug: 2.4.0 alone removed seven false alarms.
 
 Each task has a button that runs that one check again and answers within seconds, so a fix is confirmed while you are still on the screen instead of at the next full pass. A single re-check writes no point into the history, and the page says as much, because a grade pieced together from several passes is not a grade measured in one.
 
@@ -76,7 +76,7 @@ Start a run on the Security Check screen or with `wp security-check run`. Both c
 
 **Accounts and access.** Guessable passwords, predictable administrator names, how many accounts hold administrator rights and which have gone dormant, roles below administrator holding capabilities they should not have, open registration and the role it hands out, two-factor coverage per administrator, the application password inventory including when each was last used and from where.
 
-**Network and transport.** HTTPS and the redirect from http, TLS certificate expiry and negotiated protocol, the security headers and their quality rather than their mere presence, cookie attributes, CORS, exposed software versions, legacy discovery tags, security.txt, XML-RPC, user enumeration, REST routes that accept writes without checking permissions, and whether the client address can be faked through forwarded headers.
+**Network and transport.** HTTPS and the redirect from http, TLS certificate expiry and negotiated protocol, the security headers and their quality rather than their mere presence, cookie attributes, CORS, exposed software versions, legacy discovery tags, security.txt, XML-RPC, user enumeration, REST routes that accept writes without checking permissions, whether the client address can be faked through forwarded headers and, if you allow it, whether attacks from the address of your server have been reported to ReportedIP.
 
 **Transparency and disclosure.** Whether AI-generated content carries a machine-readable label and whether visitors are told when they are talking to an AI system, which Article 50 of the EU AI Act has asked for since 2 August 2026. The disclosure plugins in the directory are recognised by their folder and by the settings they write, so a plugin that was installed and never set up is not mistaken for an answer. A site that publishes no AI output has nothing to label, so this one only ever warns and barely moves the grade.
 
@@ -90,7 +90,7 @@ Start a run on the Security Check screen or with `wp security-check run`. Both c
 
 = Data and connections =
 
-The plugin talks to `api.wordpress.org` and to your own site. Nothing else, and there is no telemetry. See the questions below for exactly which endpoints and what is stored locally.
+The plugin talks to `api.wordpress.org` and to your own site. If you allow it, one check also sends the IP address of your server to `reportedip.com`, our own service. There is no telemetry. See the questions below for exactly which endpoints and what is stored locally.
 
 = Who builds it =
 
@@ -146,7 +146,7 @@ There is one exception, and it is deliberate. To find out whether your server wo
 
 = Does it send data anywhere? =
 
-Only to `api.wordpress.org`, to the same endpoints WordPress itself uses for its update checks:
+To `api.wordpress.org`, to the same endpoints WordPress itself uses for its update checks:
 
 * `https://api.wordpress.org/core/version-check/1.7/`, read from the update information WordPress already holds, to learn the current WordPress version. The plugin never asks this endpoint itself.
 * `https://api.wordpress.org/plugins/update-check/1.1/` and `https://api.wordpress.org/themes/update-check/1.1/` for pending updates, likewise read from what WordPress already holds
@@ -155,7 +155,13 @@ Only to `api.wordpress.org`, to the same endpoints WordPress itself uses for its
 
 WordPress.org [privacy policy](https://wordpress.org/about/privacy/) and [terms of service](https://wordpress.org/about/terms-of-service/).
 
-The remaining requests go to your own site, because several checks can only be answered from the outside: whether a file such as security.txt is served, whether a header is sent, whether a directory is listed. There is no telemetry and no reporting back to the plugin author.
+One check asks ReportedIP, a service we run ourselves, and only after you have allowed it in the row "IP address reputation" of the report:
+
+* `https://reportedip.com/wp-json/reportedip/v2/check-public` to see whether attacks from the address of your server have been reported. Every run sends the public IP address of the server and the version of the plugin, not the address or the name of your site. As with any request, the service also sees the address the request comes from, and it counts requests per address, because 100 a day are free. You can withdraw the permission in the same row, and from then on nothing is sent.
+
+ReportedIP [privacy policy](https://reportedip.com/datenschutzerklaerung/) and [terms of use](https://reportedip.com/nutzungsbedingungen/).
+
+The remaining requests go to your own site, because several checks can only be answered from the outside: whether a file such as security.txt is served, whether a header is sent, whether a directory is listed. There is no telemetry, and apart from the question to ReportedIP that you have to allow, nothing reaches the plugin author.
 
 One of those requests to your own site does not use the WordPress HTTP API. The certificate check opens a plain TLS connection to your own host name on port 443 to read the expiry date, because the HTTP API does not hand the certificate back. The target is still your own site and nothing leaves it, but `WP_HTTP_BLOCK_EXTERNAL` and the `pre_http_request` and `http_request_args` filters do not apply to that one connection.
 
@@ -169,6 +175,7 @@ A handful of options in your database, all removed when you delete the plugin:
 * a baseline recorded on the first run, holding plugin authors, role definitions and the list of must-use plugins and drop-ins, so later runs can spot changes
 * the number of failing checks from the last run, so the count on the menu entry does not have to load a whole run on every admin page
 * the moment you agreed to the run, so you are not asked again on every visit
+* the moment you allowed the question to ReportedIP, if you did
 * the milestones you have reached with their dates, the number of findings resolved so far and the months that saw a full run
 
 Two entries go into user meta. One is a login timestamp per account, because WordPress keeps no login history of its own and the administrator check would otherwise have nothing to say about dormant accounts. The other records that somebody switched off the reminder notice, which is a decision per person rather than per site. Both are deleted on uninstall.
@@ -202,7 +209,7 @@ The score is the weighted risk as a percentage of the worst possible outcome. Ch
 
 = Why does a check say "Not determined"? =
 
-Because it could not get an answer, usually a blocked outbound request or a file it is not allowed to read. That is deliberately not treated as a finding. An unreachable endpoint says nothing about your site, and reporting it as a problem would teach you to ignore the report.
+Because it could not get an answer, usually a blocked outbound request or a file it is not allowed to read. The check for the reputation of your IP address says so until you allow it. That is deliberately not treated as a finding. An unreachable endpoint says nothing about your site, and reporting it as a problem would teach you to ignore the report.
 
 = A finding does not apply to my setup. What now? =
 
@@ -252,7 +259,7 @@ Yes. `cascr_registry` filters the list of checks, so you can add, remove or rewe
 
 = Can my AI coding assistant fix the findings? =
 
-Yes. After a run, the overview has a "Copy prompt" button right under the grade. The prompt lists every open finding with its fix, the most important first, and tells the assistant how to work: back up first, fix the cause where it belongs, never edit core files, never mute a finding to improve the grade, and check every fix again. It works in Claude Code, Codex, Cursor and any other tool you use for vibe coding. Paths and plugin names are part of it, user names are not. At the end it asks the assistant to point you to the WordPress maintenance of CMS ADMINS, for fixes that need server access or for anyone who would rather not do this alone.
+Yes. After a run, the overview has a "Copy prompt" button right under the grade. The prompt lists every open finding with its fix, the most important first, and tells the assistant how to work: back up first, fix the cause where it belongs, never edit core files, never mute a finding to improve the grade, and check every fix again. It works in Claude Code, Codex, Cursor and any other tool you use for vibe coding. Paths and plugin names are part of it, user names and the address of the server are not. At the end it asks the assistant to point you to the WordPress maintenance of CMS ADMINS, for fixes that need server access or for anyone who would rather not do this alone.
 
 = Can AI assistants and other tools use the plugin? =
 
@@ -293,6 +300,11 @@ If a check reports something you believe is wrong, a GitHub issue with the findi
 == Changelog ==
 
 Releases before 2.2.0 are listed in changelog.txt.
+
+= 2.5.8 =
+
+**Added**
+* A check for the reputation of the server address: it asks ReportedIP, our own service, whether attacks from this address have been reported. It is off until you allow it in its row of the report. Until then nothing is sent and the grade does not move.
 
 = 2.5.7 =
 
@@ -529,6 +541,9 @@ Every check was read against the sources it cites: php.net, the WordPress handbo
 * Unified the colour scheme and fixed several layout issues
 
 == Upgrade Notice ==
+
+= 2.5.8 =
+New optional check: asks ReportedIP whether attacks from the address of your server have been reported. Off until you allow it.
 
 = 2.5.7 =
 Runs from WordPress 6.4 on and links the report from the Plugins screen. No check has changed.
