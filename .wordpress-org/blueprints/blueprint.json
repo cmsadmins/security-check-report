@@ -1,0 +1,43 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/admin.php?page=security-check-report",
+	"preferredVersions": {
+		"php": "8.4",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/live-preview.php",
+			"data": "<?php\n/* Plugin Name: Live Preview limits */\n// The Playground runs PHP and SQLite in the browser, so these two checks would describe the preview and not a site.\nadd_filter( 'cascr_test_result', function ( $result, $id ) {\n\tif ( in_array( $id, array( 'core_file_integrity', 'database_user_privileges' ), true ) ) {\n\t\treturn CASCR_Result::inconclusive( 'Not available in the Live Preview.' );\n\t}\n\treturn $result;\n}, 10, 2 );\n"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "security-check-report"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n// A preview should show findings of WordPress, not of the Playground: strong password, normal file permissions.\nwp_set_password( wp_generate_password( 32 ), 1 );\n$root = '/wordpress';\nchmod( $root, 0755 );\nforeach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::SELF_FIRST ) as $file ) {\n\t@chmod( $file->getPathname(), $file->isDir() ? 0755 : 0644 );\n}\n@chmod( $root . '/wp-config.php', 0600 );\n"
+		},
+		{
+			"step": "login",
+			"username": "admin"
+		},
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Running the security check"
+			},
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\nwp_set_current_user( 1 );\nCASCR_Store::set_consent();\nCASCR_Runner::scan();\n"
+		}
+	]
+}

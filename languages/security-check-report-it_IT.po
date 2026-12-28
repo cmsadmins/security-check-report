@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Security Check Report 0\n"
+"Project-Id-Version: CMS ADMINS Security Check Report: Site Audit & Hardening Checklist 2.5.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security-check-report\n"
 "Last-Translator: Patrick Schlesinger <ps@cms-admins.de>\n"
 "Language-Team: it_IT\n"
@@ -11,11 +11,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Domain: security-check-report\n"
-
-#. Plugin Name of the plugin
-#: security-check-report.php:3
-msgid "CMS ADMINS Security Check Report"
-msgstr "CMS ADMINS Security Check Report"
 
 #. Plugin URI of the plugin
 #: security-check-report.php:4
@@ -52,7 +47,7 @@ msgid "Why it matters"
 msgstr "Perché è importante"
 
 #: config/docs.php:17 includes/class-cascr-admin.php:115
-#: includes/class-cascr-admin.php:545
+#: includes/class-cascr-admin.php:547
 msgid "What to do"
 msgstr "Cosa fare"
 
@@ -2287,8 +2282,8 @@ msgstr ""
 "utente."
 
 #: includes/checks/class-cascr-checks-accounts.php:697
-#: includes/checks/class-cascr-checks-core.php:1299
-#: includes/checks/class-cascr-checks-core.php:1308
+#: includes/checks/class-cascr-checks-core.php:1335
+#: includes/checks/class-cascr-checks-core.php:1344
 msgid "no name"
 msgstr "senza nome"
 
@@ -2887,44 +2882,44 @@ msgstr ""
 "amministrare. Se questo avviene già al di fuori di WordPress, silenzia "
 "questo controllo."
 
-#: includes/checks/class-cascr-checks-core.php:189
+#: includes/checks/class-cascr-checks-core.php:190
 msgid "The latest WordPress version could not be determined."
 msgstr "Non è stato possibile determinare l'ultima versione di WordPress."
 
-#: includes/checks/class-cascr-checks-core.php:190
+#: includes/checks/class-cascr-checks-core.php:191
 msgid "Check that the site can reach api.wordpress.org."
 msgstr "Verifica che il sito riesca a raggiungere api.wordpress.org."
 
 #. translators: %s: WordPress version number.
-#: includes/checks/class-cascr-checks-core.php:209
+#: includes/checks/class-cascr-checks-core.php:210
 #, php-format
 msgid "WordPress %s is up to date."
 msgstr "WordPress %s è aggiornato."
 
 #. translators: 1: installed WordPress version, 2: latest available version.
-#: includes/checks/class-cascr-checks-core.php:218
+#: includes/checks/class-cascr-checks-core.php:219
 #, php-format
 msgid "WordPress %1$s is outdated, %2$s is available."
 msgstr "WordPress %1$s non è aggiornato, è disponibile la %2$s."
 
-#: includes/checks/class-cascr-checks-core.php:224
+#: includes/checks/class-cascr-checks-core.php:225
 msgid "Install the update from Dashboard, Updates. Take a backup first."
 msgstr ""
 "Installa l'aggiornamento da Bacheca, Aggiornamenti. Prima fai un backup."
 
 #. translators: %s: PHP version number.
-#: includes/checks/class-cascr-checks-core.php:244
+#: includes/checks/class-cascr-checks-core.php:245
 #, php-format
 msgid "PHP %s is in use."
 msgstr "È in uso PHP %s."
 
 #. translators: 1: PHP version number, 2: end of support date.
-#: includes/checks/class-cascr-checks-core.php:256
+#: includes/checks/class-cascr-checks-core.php:257
 #, php-format
 msgid "PHP %1$s stopped receiving security fixes on %2$s."
 msgstr "PHP %1$s non riceve più correzioni di sicurezza dal %2$s."
 
-#: includes/checks/class-cascr-checks-core.php:262
+#: includes/checks/class-cascr-checks-core.php:263
 msgid ""
 "Ask your host to move the site to a supported PHP branch. Test on a staging "
 "copy first."
@@ -2933,18 +2928,18 @@ msgstr ""
 "supportato. Prima fai una prova su una copia di staging."
 
 #. translators: 1: PHP version number, 2: end of support date.
-#: includes/checks/class-cascr-checks-core.php:270
+#: includes/checks/class-cascr-checks-core.php:271
 #, php-format
 msgid "PHP %1$s reaches end of security support on %2$s."
 msgstr "Il supporto di sicurezza di PHP %1$s termina il %2$s."
 
-#: includes/checks/class-cascr-checks-core.php:276
+#: includes/checks/class-cascr-checks-core.php:277
 msgid "Plan the upgrade to a newer PHP branch before that date."
 msgstr ""
 "Pianifica l'aggiornamento a un ramo PHP più recente prima di quella data."
 
 #. translators: 1: PHP version number, 2: end of support date.
-#: includes/checks/class-cascr-checks-core.php:284
+#: includes/checks/class-cascr-checks-core.php:285
 #, php-format
 msgid ""
 "PHP %1$s only receives security fixes, no more bug fixes. Support ends on "
@@ -2954,12 +2949,12 @@ msgstr ""
 "supporto termina il %2$s."
 
 #. translators: %s: PHP version number.
-#: includes/checks/class-cascr-checks-core.php:295
+#: includes/checks/class-cascr-checks-core.php:296
 #, php-format
 msgid "PHP %s is fully supported."
 msgstr "PHP %s è pienamente supportato."
 
-#: includes/checks/class-cascr-checks-core.php:637
+#: includes/checks/class-cascr-checks-core.php:673
 msgid ""
 "The automatic updater cannot run, so security releases are not installed on "
 "their own."
@@ -2967,7 +2962,7 @@ msgstr ""
 "L'aggiornamento automatico non può essere eseguito, quindi le release di "
 "sicurezza non vengono installate da sole."
 
-#: includes/checks/class-cascr-checks-core.php:640
+#: includes/checks/class-cascr-checks-core.php:676
 msgid ""
 "Allow file modifications again, or install core updates another way, for "
 "example over WP-CLI or the hosting platform."
@@ -2976,7 +2971,7 @@ msgstr ""
 "del core in altro modo, per esempio tramite WP-CLI o la piattaforma di "
 "hosting."
 
-#: includes/checks/class-cascr-checks-core.php:653
+#: includes/checks/class-cascr-checks-core.php:689
 msgid ""
 "Automatic core updates are switched off, so security releases are not "
 "installed on their own."
@@ -2984,7 +2979,7 @@ msgstr ""
 "Gli aggiornamenti automatici del core sono disattivati, quindi le release di"
 " sicurezza non vengono installate da sole."
 
-#: includes/checks/class-cascr-checks-core.php:656
+#: includes/checks/class-cascr-checks-core.php:692
 msgid ""
 "Remove the WP_AUTO_UPDATE_CORE constant from wp-config.php or set it to "
 "minor."
@@ -2992,26 +2987,26 @@ msgstr ""
 "Rimuovi la costante WP_AUTO_UPDATE_CORE da wp-config.php o impostala su "
 "minor."
 
-#: includes/checks/class-cascr-checks-core.php:662
+#: includes/checks/class-cascr-checks-core.php:698
 msgid "This installation receives pre-release core updates."
 msgstr ""
 "Questa installazione riceve aggiornamenti del core in versione preliminare."
 
-#: includes/checks/class-cascr-checks-core.php:665
+#: includes/checks/class-cascr-checks-core.php:701
 msgid "Set WP_AUTO_UPDATE_CORE to minor on production sites."
 msgstr "Sui siti in produzione imposta WP_AUTO_UPDATE_CORE su minor."
 
-#: includes/checks/class-cascr-checks-core.php:672
+#: includes/checks/class-cascr-checks-core.php:708
 msgid "All automatic core updates are enabled."
 msgstr "Tutti gli aggiornamenti automatici del core sono attivi."
 
-#: includes/checks/class-cascr-checks-core.php:677
+#: includes/checks/class-cascr-checks-core.php:713
 msgid "Automatic minor and security updates are switched off for this site."
 msgstr ""
 "Gli aggiornamenti automatici minori e di sicurezza sono disattivati per "
 "questo sito."
 
-#: includes/checks/class-cascr-checks-core.php:680
+#: includes/checks/class-cascr-checks-core.php:716
 msgid ""
 "Re-enable automatic updates for maintenance and security releases under "
 "Dashboard, Updates."
@@ -3019,16 +3014,16 @@ msgstr ""
 "Riattiva gli aggiornamenti automatici per le release di manutenzione e di "
 "sicurezza in Bacheca, Aggiornamenti."
 
-#: includes/checks/class-cascr-checks-core.php:684
+#: includes/checks/class-cascr-checks-core.php:720
 msgid "Automatic minor and security updates are enabled."
 msgstr "Gli aggiornamenti automatici minori e di sicurezza sono attivi."
 
-#: includes/checks/class-cascr-checks-core.php:697
+#: includes/checks/class-cascr-checks-core.php:733
 msgid "No official checksums are available for this WordPress version."
 msgstr ""
 "Non sono disponibili checksum ufficiali per questa versione di WordPress."
 
-#: includes/checks/class-cascr-checks-core.php:698
+#: includes/checks/class-cascr-checks-core.php:734
 msgid ""
 "Checksums are only published for release builds. Nightly or patched builds "
 "cannot be verified."
@@ -3037,7 +3032,7 @@ msgstr ""
 "nightly o modificate non possono essere verificate."
 
 #. translators: %d: number of files verified.
-#: includes/checks/class-cascr-checks-core.php:731
+#: includes/checks/class-cascr-checks-core.php:767
 #, php-format
 msgid "The %d core file matches the official checksums."
 msgid_plural "All %d core files match the official checksums."
@@ -3045,27 +3040,27 @@ msgstr[0] "%d file del core corrisponde ai checksum ufficiali."
 msgstr[1] "I %d file del core corrispondono ai checksum ufficiali."
 
 #. translators: %s: file path relative to the WordPress root.
-#: includes/checks/class-cascr-checks-core.php:745
+#: includes/checks/class-cascr-checks-core.php:781
 #, php-format
 msgid "modified: %s"
 msgstr "modificato: %s"
 
 #. translators: %s: file path relative to the WordPress root.
-#: includes/checks/class-cascr-checks-core.php:749
+#: includes/checks/class-cascr-checks-core.php:785
 #, php-format
 msgid "missing: %s"
 msgstr "mancante: %s"
 
 #. translators: %d: number of core files that differ from the official
 #. release.
-#: includes/checks/class-cascr-checks-core.php:758
+#: includes/checks/class-cascr-checks-core.php:794
 #, php-format
 msgid "%d core file differs from the official release."
 msgid_plural "%d core files differ from the official release."
 msgstr[0] "%d file del core differisce dalla release ufficiale."
 msgstr[1] "%d file del core differiscono dalla release ufficiale."
 
-#: includes/checks/class-cascr-checks-core.php:768
+#: includes/checks/class-cascr-checks-core.php:804
 msgid ""
 "Reinstall WordPress from Dashboard, Updates, Reinstall. If files keep "
 "changing, treat the site as compromised."
@@ -3073,19 +3068,19 @@ msgstr ""
 "Reinstalla WordPress da Bacheca, Aggiornamenti, Reinstalla. Se i file "
 "continuano a cambiare, considera il sito compromesso."
 
-#: includes/checks/class-cascr-checks-core.php:789
+#: includes/checks/class-cascr-checks-core.php:825
 msgid "No official file list is available for this WordPress version."
 msgstr ""
 "Non è disponibile un elenco ufficiale dei file per questa versione di "
 "WordPress."
 
-#: includes/checks/class-cascr-checks-core.php:839
+#: includes/checks/class-cascr-checks-core.php:875
 msgid "The core directories could not be read completely."
 msgstr "Non è stato possibile leggere completamente le directory del core."
 
 #. translators: %d: number of executable files that were compared before the
 #. scan stopped.
-#: includes/checks/class-cascr-checks-core.php:851
+#: includes/checks/class-cascr-checks-core.php:887
 #, php-format
 msgid ""
 "The scan stopped after %d executable files, so the core directories were "
@@ -3094,7 +3089,7 @@ msgstr ""
 "La scansione si è fermata dopo %d file eseguibili, quindi le directory del "
 "core sono state confrontate solo in parte."
 
-#: includes/checks/class-cascr-checks-core.php:854
+#: includes/checks/class-cascr-checks-core.php:890
 msgid ""
 "Nothing unexpected turned up in the part that was read. Compare the "
 "remaining files with a fresh copy of this WordPress release."
@@ -3102,14 +3097,14 @@ msgstr ""
 "Nella parte letta non è emerso nulla di inatteso. Confronta i file rimanenti"
 " con una copia pulita di questa release di WordPress."
 
-#: includes/checks/class-cascr-checks-core.php:859
+#: includes/checks/class-cascr-checks-core.php:895
 msgid "The core directories contain no files beyond the official release."
 msgstr ""
 "Le directory del core non contengono file oltre a quelli della release "
 "ufficiale."
 
 #. translators: %d: number of unexpected executable files.
-#: includes/checks/class-cascr-checks-core.php:866
+#: includes/checks/class-cascr-checks-core.php:902
 #, php-format
 msgid "%d executable file in the core directories is not part of WordPress."
 msgid_plural ""
@@ -3119,87 +3114,87 @@ msgstr[0] ""
 msgstr[1] ""
 "%d file eseguibili nelle directory del core non fanno parte di WordPress."
 
-#: includes/checks/class-cascr-checks-core.php:876
+#: includes/checks/class-cascr-checks-core.php:912
 msgid ""
 "Inspect each file. Nothing but WordPress itself belongs in wp-admin or wp-"
 "includes."
 msgstr ""
 "Esamina ogni file. In wp-admin e wp-includes deve esserci solo WordPress."
 
-#: includes/checks/class-cascr-checks-core.php:892
+#: includes/checks/class-cascr-checks-core.php:928
 msgid "Plugin update information is not available."
 msgstr "Le informazioni sugli aggiornamenti dei plugin non sono disponibili."
 
 #. translators: 1: plugin name, 2: installed version, 3: available version.
-#: includes/checks/class-cascr-checks-core.php:909
+#: includes/checks/class-cascr-checks-core.php:945
 #, php-format
 msgid "%1$s (%2$s to %3$s)"
 msgstr "%1$s (da %2$s a %3$s)"
 
-#: includes/checks/class-cascr-checks-core.php:917
+#: includes/checks/class-cascr-checks-core.php:953
 msgid "All active plugins are up to date."
 msgstr "Tutti i plugin attivi sono aggiornati."
 
 #. translators: %d: number of active plugins with a pending update.
-#: includes/checks/class-cascr-checks-core.php:923
+#: includes/checks/class-cascr-checks-core.php:959
 #, php-format
 msgid "%d active plugin has an update waiting."
 msgid_plural "%d active plugins have updates waiting."
 msgstr[0] "%d plugin attivo ha un aggiornamento in attesa."
 msgstr[1] "%d plugin attivi hanno un aggiornamento in attesa."
 
-#: includes/checks/class-cascr-checks-core.php:933
-#: includes/checks/class-cascr-checks-core.php:987
+#: includes/checks/class-cascr-checks-core.php:969
+#: includes/checks/class-cascr-checks-core.php:1023
 msgid "Install the updates from Dashboard, Updates."
 msgstr "Installa gli aggiornamenti da Bacheca, Aggiornamenti."
 
-#: includes/checks/class-cascr-checks-core.php:952
+#: includes/checks/class-cascr-checks-core.php:988
 msgid "Theme update information is not available."
 msgstr "Le informazioni sugli aggiornamenti dei temi non sono disponibili."
 
 #. translators: 1: theme name, 2: available version.
-#: includes/checks/class-cascr-checks-core.php:964
+#: includes/checks/class-cascr-checks-core.php:1000
 #, php-format
 msgid "%1$s (update to %2$s)"
 msgstr "%1$s (aggiornamento a %2$s)"
 
-#: includes/checks/class-cascr-checks-core.php:971
+#: includes/checks/class-cascr-checks-core.php:1007
 msgid "All themes are up to date."
 msgstr "Tutti i temi sono aggiornati."
 
 #. translators: %d: number of themes with a pending update.
-#: includes/checks/class-cascr-checks-core.php:977
+#: includes/checks/class-cascr-checks-core.php:1013
 #, php-format
 msgid "%d theme has an update waiting."
 msgid_plural "%d themes have updates waiting."
 msgstr[0] "%d tema ha un aggiornamento in attesa."
 msgstr[1] "%d temi hanno un aggiornamento in attesa."
 
-#: includes/checks/class-cascr-checks-core.php:1018
+#: includes/checks/class-cascr-checks-core.php:1054
 msgid "No inactive plugins or unused themes are installed."
 msgstr "Non sono installati plugin inattivi o temi inutilizzati."
 
 #. translators: %s: plugin name.
-#: includes/checks/class-cascr-checks-core.php:1024
+#: includes/checks/class-cascr-checks-core.php:1060
 #, php-format
 msgid "inactive plugin: %s"
 msgstr "plugin inattivo: %s"
 
 #. translators: %s: theme name.
-#: includes/checks/class-cascr-checks-core.php:1028
+#: includes/checks/class-cascr-checks-core.php:1064
 #, php-format
 msgid "unused theme: %s"
 msgstr "tema inutilizzato: %s"
 
 #. translators: %d: number of inactive plugins and unused themes.
-#: includes/checks/class-cascr-checks-core.php:1034
+#: includes/checks/class-cascr-checks-core.php:1070
 #, php-format
 msgid "%d inactive plugin or unused theme is installed."
 msgid_plural "%d inactive plugins or unused themes are installed."
 msgstr[0] "%d plugin inattivo o tema inutilizzato è installato."
 msgstr[1] "%d plugin inattivi o temi inutilizzati sono installati."
 
-#: includes/checks/class-cascr-checks-core.php:1044
+#: includes/checks/class-cascr-checks-core.php:1080
 msgid ""
 "Delete what is not needed. Deactivated code still sits on disk and stops "
 "receiving attention."
@@ -3207,47 +3202,47 @@ msgstr ""
 "Elimina ciò che non serve. Il codice disattivato resta comunque sul disco e "
 "nessuno se ne occupa più."
 
-#: includes/checks/class-cascr-checks-core.php:1080
+#: includes/checks/class-cascr-checks-core.php:1116
 msgid "no release in over two years"
 msgstr "nessuna release da oltre due anni"
 
-#: includes/checks/class-cascr-checks-core.php:1082
+#: includes/checks/class-cascr-checks-core.php:1118
 msgid "no release in over a year"
 msgstr "nessuna release da oltre un anno"
 
 #. translators: %s: WordPress version the plugin was last tested against.
-#: includes/checks/class-cascr-checks-core.php:1092
+#: includes/checks/class-cascr-checks-core.php:1128
 #, php-format
 msgid "last tested against WordPress %s"
 msgstr "testato l'ultima volta con WordPress %s"
 
 #. translators: 1: plugin name, 2: comma separated list of reasons.
-#: includes/checks/class-cascr-checks-core.php:1100
+#: includes/checks/class-cascr-checks-core.php:1136
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: includes/checks/class-cascr-checks-core.php:1109
-#: includes/checks/class-cascr-checks-core.php:1195
+#: includes/checks/class-cascr-checks-core.php:1145
+#: includes/checks/class-cascr-checks-core.php:1231
 msgid "No plugin information could be retrieved from the directory."
 msgstr ""
 "Non è stato possibile recuperare informazioni sui plugin dalla directory."
 
-#: includes/checks/class-cascr-checks-core.php:1114
+#: includes/checks/class-cascr-checks-core.php:1150
 msgid "Every active plugin from the directory is actively maintained."
 msgstr ""
 "Tutti i plugin attivi provenienti dalla directory sono mantenuti "
 "attivamente."
 
 #. translators: %d: number of plugins that look abandoned.
-#: includes/checks/class-cascr-checks-core.php:1120
+#: includes/checks/class-cascr-checks-core.php:1156
 #, php-format
 msgid "%d active plugin looks abandoned."
 msgid_plural "%d active plugins look abandoned."
 msgstr[0] "%d plugin attivo sembra abbandonato."
 msgstr[1] "%d plugin attivi sembrano abbandonati."
 
-#: includes/checks/class-cascr-checks-core.php:1130
+#: includes/checks/class-cascr-checks-core.php:1166
 msgid ""
 "Look for a maintained alternative. Abandoned plugins do not get security "
 "fixes."
@@ -3256,7 +3251,7 @@ msgstr ""
 " di sicurezza."
 
 #. translators: %d: number of plugins whose listing could not be retrieved.
-#: includes/checks/class-cascr-checks-core.php:1181
+#: includes/checks/class-cascr-checks-core.php:1217
 #, php-format
 msgid ""
 "The listing of %d active plugin could not be retrieved, so the directory "
@@ -3271,19 +3266,19 @@ msgstr[1] ""
 "Non è stato possibile recuperare la scheda di %d plugin attivi, quindi lo "
 "stato nella directory resta in sospeso."
 
-#: includes/checks/class-cascr-checks-core.php:1189
+#: includes/checks/class-cascr-checks-core.php:1225
 msgid ""
 "Run the report again once api.wordpress.org can be reached from this server."
 msgstr ""
 "Esegui di nuovo il report quando questo server riesce a raggiungere "
 "api.wordpress.org."
 
-#: includes/checks/class-cascr-checks-core.php:1200
+#: includes/checks/class-cascr-checks-core.php:1236
 msgid "No active plugin has been removed from the directory."
 msgstr "Nessun plugin attivo è stato rimosso dalla directory."
 
 #. translators: %d: number of plugins that were removed from the directory.
-#: includes/checks/class-cascr-checks-core.php:1206
+#: includes/checks/class-cascr-checks-core.php:1242
 #, php-format
 msgid "%d active plugin has been removed from the WordPress directory."
 msgid_plural ""
@@ -3291,7 +3286,7 @@ msgid_plural ""
 msgstr[0] "%d plugin attivo è stato rimosso dalla directory di WordPress."
 msgstr[1] "%d plugin attivi sono stati rimossi dalla directory di WordPress."
 
-#: includes/checks/class-cascr-checks-core.php:1216
+#: includes/checks/class-cascr-checks-core.php:1252
 msgid ""
 "Remove the plugin and replace it. A closed listing usually means an unfixed "
 "security problem."
@@ -3299,7 +3294,7 @@ msgstr ""
 "Rimuovi il plugin e sostituiscilo. Una scheda chiusa di solito indica un "
 "problema di sicurezza non risolto."
 
-#: includes/checks/class-cascr-checks-core.php:1239
+#: includes/checks/class-cascr-checks-core.php:1275
 msgid ""
 "The plugin authors have been recorded. Changes will be reported from the "
 "next scan on."
@@ -3308,29 +3303,29 @@ msgstr ""
 " a partire dalla prossima analisi."
 
 #. translators: 1: plugin file, 2: previous author, 3: current author.
-#: includes/checks/class-cascr-checks-core.php:1253
+#: includes/checks/class-cascr-checks-core.php:1289
 #, php-format
 msgid "%1$s: %2$s became %3$s"
 msgstr "%1$s: %2$s è diventato %3$s"
 
-#: includes/checks/class-cascr-checks-core.php:1255
-#: includes/checks/class-cascr-checks-core.php:1256
+#: includes/checks/class-cascr-checks-core.php:1291
+#: includes/checks/class-cascr-checks-core.php:1292
 msgid "(none)"
 msgstr "(nessuno)"
 
-#: includes/checks/class-cascr-checks-core.php:1261
+#: includes/checks/class-cascr-checks-core.php:1297
 msgid "No installed plugin changed its author."
 msgstr "Nessun plugin installato ha cambiato autore."
 
 #. translators: %d: number of plugins whose author changed.
-#: includes/checks/class-cascr-checks-core.php:1267
+#: includes/checks/class-cascr-checks-core.php:1303
 #, php-format
 msgid "%d plugin changed its author."
 msgid_plural "%d plugins changed their author."
 msgstr[0] "%d plugin ha cambiato autore."
 msgstr[1] "%d plugin hanno cambiato autore."
 
-#: includes/checks/class-cascr-checks-core.php:1277
+#: includes/checks/class-cascr-checks-core.php:1313
 msgid ""
 "Confirm the handover is legitimate and read the changelog of the release "
 "that came with it."
@@ -3339,24 +3334,24 @@ msgstr ""
 "release con cui è avvenuto."
 
 #. translators: 1: file name, 2: plugin name.
-#: includes/checks/class-cascr-checks-core.php:1297
+#: includes/checks/class-cascr-checks-core.php:1333
 #, php-format
 msgid "must-use plugin %1$s (%2$s)"
 msgstr "plugin must-use %1$s (%2$s)"
 
 #. translators: 1: file name, 2: plugin name.
-#: includes/checks/class-cascr-checks-core.php:1306
+#: includes/checks/class-cascr-checks-core.php:1342
 #, php-format
 msgid "drop-in %1$s (%2$s)"
 msgstr "drop-in %1$s (%2$s)"
 
-#: includes/checks/class-cascr-checks-core.php:1317
-#: includes/checks/class-cascr-checks-core.php:1340
+#: includes/checks/class-cascr-checks-core.php:1353
+#: includes/checks/class-cascr-checks-core.php:1376
 msgid "No must-use plugins or drop-ins are installed."
 msgstr "Non sono installati plugin must-use o drop-in."
 
 #. translators: %d: number of must-use plugins and drop-ins.
-#: includes/checks/class-cascr-checks-core.php:1323
+#: includes/checks/class-cascr-checks-core.php:1359
 #, php-format
 msgid "%d must-use plugin or drop-in is installed and has been recorded."
 msgid_plural ""
@@ -3366,7 +3361,7 @@ msgstr[1] ""
 "%d plugin must-use o drop-in sono installati e sono stati registrati."
 
 #. translators: %d: number of must-use plugins and drop-ins.
-#: includes/checks/class-cascr-checks-core.php:1346
+#: includes/checks/class-cascr-checks-core.php:1382
 #, php-format
 msgid "%d known must-use plugin or drop-in is installed."
 msgid_plural "%d known must-use plugins or drop-ins are installed."
@@ -3374,14 +3369,14 @@ msgstr[0] "%d plugin must-use o drop-in noto è installato."
 msgstr[1] "%d plugin must-use o drop-in noti sono installati."
 
 #. translators: %d: number of newly appeared must-use plugins or drop-ins.
-#: includes/checks/class-cascr-checks-core.php:1366
+#: includes/checks/class-cascr-checks-core.php:1402
 #, php-format
 msgid "%d must-use plugin or drop-in appeared since the first scan."
 msgid_plural "%d must-use plugins or drop-ins appeared since the first scan."
 msgstr[0] "%d plugin must-use o drop-in è comparso dalla prima analisi."
 msgstr[1] "%d plugin must-use o drop-in sono comparsi dalla prima analisi."
 
-#: includes/checks/class-cascr-checks-core.php:1376
+#: includes/checks/class-cascr-checks-core.php:1412
 msgid ""
 "Open each file. This code runs on every request and cannot be switched off "
 "from the dashboard."
@@ -3389,22 +3384,22 @@ msgstr ""
 "Apri ogni file. Questo codice viene eseguito a ogni richiesta e non può "
 "essere disattivato dalla bacheca."
 
-#: includes/checks/class-cascr-checks-core.php:1396
+#: includes/checks/class-cascr-checks-core.php:1432
 msgid "The parent directory could not be read."
 msgstr "Non è stato possibile leggere la directory superiore."
 
-#: includes/checks/class-cascr-checks-core.php:1426
+#: includes/checks/class-cascr-checks-core.php:1462
 msgid "The scan for other installations could not be completed."
 msgstr "Non è stato possibile completare la ricerca di altre installazioni."
 
-#: includes/checks/class-cascr-checks-core.php:1431
+#: includes/checks/class-cascr-checks-core.php:1467
 msgid "No other WordPress installation was found next to this one."
 msgstr ""
 "Non è stata trovata nessun'altra installazione di WordPress accanto a "
 "questa."
 
 #. translators: %d: number of other WordPress installations found.
-#: includes/checks/class-cascr-checks-core.php:1437
+#: includes/checks/class-cascr-checks-core.php:1473
 #, php-format
 msgid "%d other WordPress installation sits in the directory above this one."
 msgid_plural ""
@@ -3416,7 +3411,7 @@ msgstr[1] ""
 "%d altre installazioni di WordPress si trovano nella directory superiore a "
 "questa."
 
-#: includes/checks/class-cascr-checks-core.php:1447
+#: includes/checks/class-cascr-checks-core.php:1483
 msgid ""
 "Keep every installation updated. A neglected one next door is an entry point"
 " into this one."
@@ -3424,7 +3419,7 @@ msgstr ""
 "Mantieni aggiornata ogni installazione. Un'installazione trascurata qui "
 "accanto è una porta d'ingresso per questa."
 
-#: includes/checks/class-cascr-checks-core.php:1560
+#: includes/checks/class-cascr-checks-core.php:1596
 msgid "The plugin directory returned no usable answer."
 msgstr "La directory dei plugin non ha restituito una risposta utilizzabile."
 
@@ -4401,19 +4396,19 @@ msgstr ""
 "Rimuovi gli hook generator, wlwmanifest e RSD da wp_head. Si tratta di "
 "fingerprinting, non di una falla di per sé."
 
-#: includes/checks/class-cascr-checks-network.php:818
+#: includes/checks/class-cascr-checks-network.php:822
 msgid "The XML-RPC endpoint could not be reached."
 msgstr "Non è stato possibile raggiungere l'endpoint XML-RPC."
 
-#: includes/checks/class-cascr-checks-network.php:825
+#: includes/checks/class-cascr-checks-network.php:829
 msgid "The XML-RPC endpoint is blocked."
 msgstr "L'endpoint XML-RPC è bloccato."
 
-#: includes/checks/class-cascr-checks-network.php:829
+#: includes/checks/class-cascr-checks-network.php:833
 msgid "The XML-RPC endpoint does not answer method calls."
 msgstr "L'endpoint XML-RPC non risponde alle chiamate di metodo."
 
-#: includes/checks/class-cascr-checks-network.php:842
+#: includes/checks/class-cascr-checks-network.php:846
 msgid ""
 "the xmlrpc_enabled filter refuses every method that needs a login, but the "
 "endpoint keeps answering"
@@ -4421,7 +4416,7 @@ msgstr ""
 "il filtro xmlrpc_enabled rifiuta ogni metodo che richiede un login, ma "
 "l'endpoint continua a rispondere"
 
-#: includes/checks/class-cascr-checks-network.php:846
+#: includes/checks/class-cascr-checks-network.php:850
 msgid ""
 "system.multicall bundles many calls into one request. Since WordPress 4.4 "
 "the first failed login ends the rest, so it no longer multiplies password "
@@ -4432,18 +4427,18 @@ msgstr ""
 "moltiplica più i tentativi di password, ma una sola richiesta fa ancora il "
 "lavoro di molte"
 
-#: includes/checks/class-cascr-checks-network.php:850
+#: includes/checks/class-cascr-checks-network.php:854
 msgid ""
 "pingback.ping is available, which lets the site be used to probe other hosts"
 msgstr ""
 "pingback.ping è disponibile e consente di usare il sito per sondare altri "
 "host"
 
-#: includes/checks/class-cascr-checks-network.php:855
+#: includes/checks/class-cascr-checks-network.php:859
 msgid "The XML-RPC endpoint answers method calls."
 msgstr "L'endpoint XML-RPC risponde alle chiamate di metodo."
 
-#: includes/checks/class-cascr-checks-network.php:858
+#: includes/checks/class-cascr-checks-network.php:862
 msgid ""
 "If nothing uses XML-RPC, block xmlrpc.php in the web server, which is the "
 "only place that stops the requests before WordPress handles them. The "
@@ -4455,7 +4450,7 @@ msgstr ""
 " respinge solo i metodi che richiedono un login. Jetpack e le app mobili "
 "sono i motivi più comuni per lasciarlo aperto."
 
-#: includes/checks/class-cascr-checks-network.php:910
+#: includes/checks/class-cascr-checks-network.php:914
 msgid ""
 "the ?author=N parameter redirects to the author archive and gives the login "
 "name away"
@@ -4463,7 +4458,7 @@ msgstr ""
 "il parametro ?author=N reindirizza all'archivio dell'autore e rivela il nome"
 " utente di login"
 
-#: includes/checks/class-cascr-checks-network.php:912
+#: includes/checks/class-cascr-checks-network.php:916
 msgid ""
 "the ?author=N parameter answers with an author archive, which confirms which"
 " account IDs exist"
@@ -4472,26 +4467,26 @@ msgstr ""
 "quali ID account esistono"
 
 #. translators: %d: number of user records returned by the REST API.
-#: includes/checks/class-cascr-checks-network.php:925
+#: includes/checks/class-cascr-checks-network.php:929
 #, php-format
 msgid "the REST endpoint /wp/v2/users lists %d account"
 msgid_plural "the REST endpoint /wp/v2/users lists %d accounts"
 msgstr[0] "l'endpoint REST /wp/v2/users elenca %d account"
 msgstr[1] "l'endpoint REST /wp/v2/users elenca %d account"
 
-#: includes/checks/class-cascr-checks-network.php:942
+#: includes/checks/class-cascr-checks-network.php:946
 msgid "the oEmbed endpoint reveals the author"
 msgstr "l'endpoint oEmbed rivela l'autore"
 
-#: includes/checks/class-cascr-checks-network.php:948
+#: includes/checks/class-cascr-checks-network.php:952
 msgid "User enumeration could not be checked."
 msgstr "Non è stato possibile verificare l'enumerazione degli utenti."
 
-#: includes/checks/class-cascr-checks-network.php:949
+#: includes/checks/class-cascr-checks-network.php:953
 msgid "The usual ways of reading out user names are closed."
 msgstr "I metodi abituali per leggere i nomi utente sono chiusi."
 
-#: includes/checks/class-cascr-checks-network.php:953
+#: includes/checks/class-cascr-checks-network.php:957
 msgid ""
 "User names can be read without logging in, which turns password guessing "
 "from two unknowns into one."
@@ -4499,7 +4494,7 @@ msgstr ""
 "I nomi utente si possono leggere senza effettuare l'accesso, e così "
 "indovinare la password passa da due incognite a una sola."
 
-#: includes/checks/class-cascr-checks-network.php:956
+#: includes/checks/class-cascr-checks-network.php:960
 msgid ""
 "Require authentication on the users endpoint and stop the ?author redirect. "
 "A different display name changes nothing here: the author slug keeps the "
@@ -4512,28 +4507,28 @@ msgstr ""
 "generato, ed è proprio quello che trasportano il reindirizzamento e la "
 "risposta REST."
 
-#: includes/checks/class-cascr-checks-network.php:967
+#: includes/checks/class-cascr-checks-network.php:971
 msgid "The REST API is not available."
 msgstr "La REST API non è disponibile."
 
 #. translators: 1: REST route, 2: comma separated HTTP methods.
-#: includes/checks/class-cascr-checks-network.php:992
+#: includes/checks/class-cascr-checks-network.php:996
 #, php-format
 msgid "%1$s accepts %2$s and names no permission callback at all"
 msgstr "%1$s accetta %2$s e non indica alcuna callback di autorizzazione"
 
 #. translators: 1: REST route, 2: comma separated HTTP methods.
-#: includes/checks/class-cascr-checks-network.php:999
+#: includes/checks/class-cascr-checks-network.php:1003
 #, php-format
 msgid "%1$s is registered as open to anyone for %2$s"
 msgstr "%1$s è registrato come aperto a chiunque per %2$s"
 
-#: includes/checks/class-cascr-checks-network.php:1011
+#: includes/checks/class-cascr-checks-network.php:1015
 msgid "Every REST route that changes data decides who may call it."
 msgstr "Ogni route REST che modifica dati stabilisce chi può chiamarla."
 
 #. translators: %d: number of write routes without a permission callback.
-#: includes/checks/class-cascr-checks-network.php:1021
+#: includes/checks/class-cascr-checks-network.php:1025
 #, php-format
 msgid "%d REST route accepts changes without naming a permission callback."
 msgid_plural ""
@@ -4545,7 +4540,7 @@ msgstr[1] ""
 "%d route REST accettano modifiche senza indicare una callback di "
 "autorizzazione."
 
-#: includes/checks/class-cascr-checks-network.php:1031
+#: includes/checks/class-cascr-checks-network.php:1035
 msgid ""
 "Since WordPress 5.5 every route has to name one. The route belongs to "
 "whichever plugin registered it, so report it to the author and remove the "
@@ -4556,14 +4551,14 @@ msgstr ""
 "finché non viene corretto."
 
 #. translators: %d: number of write routes that are open on purpose.
-#: includes/checks/class-cascr-checks-network.php:1038
+#: includes/checks/class-cascr-checks-network.php:1042
 #, php-format
 msgid "%d REST route accepts changes from anyone who asks."
 msgid_plural "%d REST routes accept changes from anyone who asks."
 msgstr[0] "%d route REST accetta modifiche da chiunque le richieda."
 msgstr[1] "%d route REST accettano modifiche da chiunque le richieda."
 
-#: includes/checks/class-cascr-checks-network.php:1048
+#: includes/checks/class-cascr-checks-network.php:1052
 msgid ""
 "Some routes are open on purpose and check the request inside the callback, a"
 " contact form or a shop cart for instance. Ask the plugin that registered "
@@ -4575,18 +4570,18 @@ msgstr ""
 "plugin che ha registrato la route se questa deve essere aperta e, se non è "
 "così, rimuovi il plugin finché non viene corretto."
 
-#: includes/checks/class-cascr-checks-network.php:1091
+#: includes/checks/class-cascr-checks-network.php:1095
 msgid ""
 "This check reads the headers of the current request, and this run has none."
 msgstr ""
 "Questo controllo legge gli header della richiesta corrente, e questa analisi"
 " non ne ha."
 
-#: includes/checks/class-cascr-checks-network.php:1092
+#: includes/checks/class-cascr-checks-network.php:1096
 msgid "Open the report in the browser to have it checked."
 msgstr "Apri il report nel browser per farlo verificare."
 
-#: includes/checks/class-cascr-checks-network.php:1106
+#: includes/checks/class-cascr-checks-network.php:1110
 msgid ""
 "No forwarded address headers arrive, so the client address cannot be faked "
 "through them."
@@ -4594,7 +4589,7 @@ msgstr ""
 "Non arrivano header con indirizzi inoltrati, quindi l'indirizzo del client "
 "non può essere falsificato tramite essi."
 
-#: includes/checks/class-cascr-checks-network.php:1123
+#: includes/checks/class-cascr-checks-network.php:1127
 msgid ""
 "Forwarded address headers arrive from a proxy in front of the site, which is"
 " the expected setup."
@@ -4604,7 +4599,7 @@ msgstr ""
 
 #. translators: 1: comma separated list of forwarded address headers, 2:
 #. remote IP address of the current request.
-#: includes/checks/class-cascr-checks-network.php:1131
+#: includes/checks/class-cascr-checks-network.php:1135
 #, php-format
 msgid ""
 "Forwarded address headers arrive (%1$s) from %2$s, and a header written by a"
@@ -4613,7 +4608,7 @@ msgstr ""
 "Gli header con indirizzi inoltrati arrivano (%1$s) da %2$s, e da qui un "
 "header scritto da un proxy appare identico a uno inviato da un visitatore."
 
-#: includes/checks/class-cascr-checks-network.php:1135
+#: includes/checks/class-cascr-checks-network.php:1139
 msgid ""
 "If nothing sits in front of the site, have the security plugins read "
 "REMOTE_ADDR. If a proxy does, make sure it overwrites these headers rather "
@@ -4623,7 +4618,7 @@ msgstr ""
 "sicurezza. Se c'è un proxy, assicurati che sovrascriva questi header invece "
 "di inoltrare qualunque cosa arrivi."
 
-#: includes/checks/class-cascr-checks-network.php:1173
+#: includes/checks/class-cascr-checks-network.php:1177
 msgid ""
 "Send the headers from the web server so they cover static files too. Start "
 "with X-Content-Type-Options and Referrer-Policy, they never break anything."
@@ -4766,7 +4761,7 @@ msgid "later"
 msgstr "più tardi"
 
 #: includes/class-cascr-admin-dashboard.php:594
-#: includes/class-cascr-admin.php:557
+#: includes/class-cascr-admin.php:559
 msgid "Read more about this check"
 msgstr "Scopri di più su questo controllo"
 
@@ -4797,13 +4792,13 @@ msgstr "Per categoria"
 msgid "%1$d of %2$d passed"
 msgstr "%1$d di %2$d superati"
 
-#: includes/class-cascr-admin.php:24 includes/class-cascr-nudges.php:188
+#: includes/class-cascr-admin.php:24 includes/class-cascr-nudges.php:212
 msgid "Security Check"
 msgstr "Security Check"
 
 #: includes/class-cascr-abilities.php:70 includes/class-cascr-admin.php:27
 #: includes/class-cascr-admin.php:120 includes/class-cascr-admin.php:170
-#: includes/class-cascr-nudges.php:61
+#: includes/class-cascr-nudges.php:85
 msgid "Security Check Report"
 msgstr "Security Check Report"
 
@@ -4817,27 +4812,27 @@ msgstr "Controllo %1$d di %2$d"
 msgid "This check could not be completed."
 msgstr "Non è stato possibile completare questo controllo."
 
-#: includes/class-cascr-admin.php:105 includes/class-cascr-admin.php:438
-#: includes/class-cascr-admin.php:706
+#: includes/class-cascr-admin.php:105 includes/class-cascr-admin.php:440
+#: includes/class-cascr-admin.php:708
 msgid "Passed"
 msgstr "Superato"
 
-#: includes/class-cascr-admin.php:106 includes/class-cascr-admin.php:437
-#: includes/class-cascr-admin.php:707
+#: includes/class-cascr-admin.php:106 includes/class-cascr-admin.php:439
+#: includes/class-cascr-admin.php:709
 msgid "Warning"
 msgstr "Avviso"
 
-#: includes/class-cascr-admin.php:107 includes/class-cascr-admin.php:436
-#: includes/class-cascr-admin.php:708
+#: includes/class-cascr-admin.php:107 includes/class-cascr-admin.php:438
+#: includes/class-cascr-admin.php:710
 msgid "Failed"
 msgstr "Non superato"
 
-#: includes/class-cascr-admin.php:108 includes/class-cascr-admin.php:439
-#: includes/class-cascr-admin.php:709
+#: includes/class-cascr-admin.php:108 includes/class-cascr-admin.php:441
+#: includes/class-cascr-admin.php:711
 msgid "Not determined"
 msgstr "Non determinato"
 
-#: includes/class-cascr-admin.php:112 includes/class-cascr-admin.php:440
+#: includes/class-cascr-admin.php:112 includes/class-cascr-admin.php:442
 msgid "Muted"
 msgstr "Silenziato"
 
@@ -4933,56 +4928,56 @@ msgstr "Segnala un falso positivo"
 msgid "Support"
 msgstr "Supporto"
 
-#: includes/class-cascr-admin.php:250
+#: includes/class-cascr-admin.php:252
 msgid "Step 1:"
 msgstr "Passo 1:"
 
-#: includes/class-cascr-admin.php:251
+#: includes/class-cascr-admin.php:253
 msgid "Start the check"
 msgstr "Avvia il controllo"
 
 #. translators: %d: number of checks the plugin runs.
-#: includes/class-cascr-admin.php:257
+#: includes/class-cascr-admin.php:259
 #, php-format
 msgid "%d checks, about a minute. Nothing on your site is changed."
 msgstr ""
 "%d controlli, circa un minuto. Sul tuo sito non viene modificato nulla."
 
-#: includes/class-cascr-admin.php:268
+#: includes/class-cascr-admin.php:270
 msgid "Start the security check"
 msgstr "Avvia il controllo di sicurezza"
 
-#: includes/class-cascr-admin.php:279
+#: includes/class-cascr-admin.php:281
 msgid "Step 2:"
 msgstr "Passo 2:"
 
-#: includes/class-cascr-admin.php:280
+#: includes/class-cascr-admin.php:282
 msgid "Your result"
 msgstr "Il tuo risultato"
 
-#: includes/class-cascr-admin.php:282
+#: includes/class-cascr-admin.php:284
 msgid "A grade, what it means, and the short list to work through."
 msgstr "Un voto, cosa significa e la breve lista da affrontare."
 
-#: includes/class-cascr-admin.php:287 includes/class-cascr-admin.php:304
+#: includes/class-cascr-admin.php:289 includes/class-cascr-admin.php:306
 msgid "Appears once the check has run."
 msgstr "Compare dopo l'esecuzione del controllo."
 
-#: includes/class-cascr-admin.php:296
+#: includes/class-cascr-admin.php:298
 msgid "Step 3:"
 msgstr "Passo 3:"
 
-#: includes/class-cascr-admin.php:297
+#: includes/class-cascr-admin.php:299
 msgid "Go through everything else"
 msgstr "Passa in rassegna tutto il resto"
 
-#: includes/class-cascr-admin.php:299
+#: includes/class-cascr-admin.php:301
 msgid "Every check with its detail, filterable, and the report to take away."
 msgstr ""
 "Ogni controllo con i suoi dettagli, filtrabile, e il report da portare con "
 "te."
 
-#: includes/class-cascr-admin.php:320
+#: includes/class-cascr-admin.php:322
 msgid ""
 "These checks read the site, write one temporary file to the uploads folder "
 "and delete it again. The result is an assessment rather than a guarantee."
@@ -4991,75 +4986,75 @@ msgstr ""
 " uploads e poi lo eliminano. Il risultato è una valutazione, non una "
 "garanzia."
 
-#: includes/class-cascr-admin.php:331
+#: includes/class-cascr-admin.php:333
 msgid "I understand."
 msgstr "Ho capito."
 
-#: includes/class-cascr-admin.php:349
+#: includes/class-cascr-admin.php:351
 msgid "Tick the box above to start."
 msgstr "Spunta la casella qui sopra per iniziare."
 
-#: includes/class-cascr-admin.php:435
+#: includes/class-cascr-admin.php:437
 msgid "All"
 msgstr "Tutti"
 
-#: includes/class-cascr-admin.php:185 includes/class-cascr-admin.php:444
+#: includes/class-cascr-admin.php:185 includes/class-cascr-admin.php:446
 msgid "All checks"
 msgstr "Tutti i controlli"
 
-#: includes/class-cascr-admin.php:493
+#: includes/class-cascr-admin.php:495
 msgid "No check matches that filter."
 msgstr "Nessun controllo corrisponde al filtro."
 
-#: includes/class-cascr-admin.php:536
+#: includes/class-cascr-admin.php:538
 msgid "Details"
 msgstr "Dettagli"
 
-#: includes/class-cascr-admin.php:561
+#: includes/class-cascr-admin.php:563
 msgid "Unmute"
 msgstr "Mostra di nuovo"
 
-#: includes/class-cascr-admin.php:566
+#: includes/class-cascr-admin.php:568
 msgid "Mute this finding"
 msgstr "Silenzia questo problema rilevato"
 
-#: includes/class-cascr-admin.php:603
+#: includes/class-cascr-admin.php:605
 msgid "Muted until the finding changes."
 msgstr "Silenziato finché il problema rilevato non cambia."
 
-#: includes/class-cascr-admin.php:623
+#: includes/class-cascr-admin.php:625
 msgid "Download as text"
 msgstr "Scarica come testo"
 
-#: includes/class-cascr-admin.php:624
+#: includes/class-cascr-admin.php:626
 msgid "Download as JSON"
 msgstr "Scarica come JSON"
 
-#: includes/class-cascr-admin.php:625
+#: includes/class-cascr-admin.php:627
 msgid "Download as CSV"
 msgstr "Scarica come CSV"
 
-#: includes/class-cascr-admin.php:626
+#: includes/class-cascr-admin.php:628
 msgid "Copy report"
 msgstr "Copia il report"
 
-#: includes/class-cascr-admin.php:630
+#: includes/class-cascr-admin.php:632
 msgid "Take the report with you"
 msgstr "Porta il report con te"
 
-#: includes/class-cascr-admin.php:689 includes/class-cascr-scoring.php:356
+#: includes/class-cascr-admin.php:691 includes/class-cascr-scoring.php:356
 msgid "Critical"
 msgstr "Critico"
 
-#: includes/class-cascr-admin.php:690
+#: includes/class-cascr-admin.php:692
 msgid "High"
 msgstr "Alto"
 
-#: includes/class-cascr-admin.php:691
+#: includes/class-cascr-admin.php:693
 msgid "Medium"
 msgstr "Medio"
 
-#: includes/class-cascr-admin.php:692
+#: includes/class-cascr-admin.php:694
 msgid "Low"
 msgstr "Basso"
 
@@ -5072,23 +5067,23 @@ msgid "Nothing needs your attention."
 msgstr "Non c'è nulla che richieda la tua attenzione."
 
 #. translators: %s: number of failed checks.
-#: includes/class-cascr-nudges.php:165
+#: includes/class-cascr-nudges.php:189
 #, php-format
 msgid "%s failed check"
 msgid_plural "%s failed checks"
 msgstr[0] "%s controllo non superato"
 msgstr[1] "%s controlli non superati"
 
-#: includes/class-cascr-nudges.php:202
+#: includes/class-cascr-nudges.php:226
 msgid "This site has not been checked yet."
 msgstr "Questo sito non è ancora stato controllato."
 
-#: includes/class-cascr-nudges.php:207
+#: includes/class-cascr-nudges.php:67 includes/class-cascr-nudges.php:231
 msgid "Run the first check"
 msgstr "Esegui il primo controllo"
 
 #. translators: %d: number of findings still open.
-#: includes/class-cascr-nudges.php:227
+#: includes/class-cascr-nudges.php:251
 #, php-format
 msgid "%d open task"
 msgid_plural "%d open tasks"
@@ -5096,29 +5091,29 @@ msgstr[0] "%d attività aperta"
 msgstr[1] "%d attività aperte"
 
 #. translators: %s: length of time, for example "2 weeks".
-#: includes/class-cascr-nudges.php:241
+#: includes/class-cascr-nudges.php:265
 #, php-format
 msgid "Last full check %s ago."
 msgstr "Ultimo controllo completo %s fa."
 
-#: includes/class-cascr-nudges.php:86 includes/class-cascr-nudges.php:251
-#: includes/class-cascr-nudges.php:284
+#: includes/class-cascr-nudges.php:68 includes/class-cascr-nudges.php:110
+#: includes/class-cascr-nudges.php:275 includes/class-cascr-nudges.php:308
 msgid "Open the report"
 msgstr "Apri il report"
 
 #. translators: %s: length of time, for example "2 months".
-#: includes/class-cascr-nudges.php:279
+#: includes/class-cascr-nudges.php:303
 #, php-format
 msgid "The last full security check on this site ran %s ago."
 msgstr ""
 "L'ultimo controllo di sicurezza completo su questo sito è stato eseguito %s "
 "fa."
 
-#: includes/class-cascr-nudges.php:286
+#: includes/class-cascr-nudges.php:310
 msgid "Stop reminding me"
 msgstr "Non ricordarmelo più"
 
-#: includes/class-cascr-nudges.php:322
+#: includes/class-cascr-nudges.php:346
 msgid "You are not allowed to do that."
 msgstr "Non hai i permessi per farlo."
 
@@ -5462,13 +5457,13 @@ msgid "Poor"
 msgstr "Scarso"
 
 #. translators: %s: PHP version string as reported by the server.
-#: includes/checks/class-cascr-checks-core.php:319
+#: includes/checks/class-cascr-checks-core.php:320
 #, php-format
 msgid "PHP version: %s"
 msgstr "Versione di PHP: %s"
 
 #. translators: %s: PHP server API, e.g. fpm-fcgi or apache2handler.
-#: includes/checks/class-cascr-checks-core.php:321
+#: includes/checks/class-cascr-checks-core.php:322
 #, php-format
 msgid "Server API: %s"
 msgstr "API del server: %s"
@@ -5499,7 +5494,7 @@ msgstr[1] "%d risolti"
 msgid "Since the run before: %s."
 msgstr "Dalla scansione precedente: %s."
 
-#: includes/class-cascr-admin.php:524
+#: includes/class-cascr-admin.php:526
 #, php-format
 msgid "Muted, was %s"
 msgstr "Silenziato (%s)"
@@ -5514,41 +5509,41 @@ msgstr ""
 "%1$d superati, %2$d avvisi, %3$d non superati, %4$d non determinati, %5$d "
 "silenziati"
 
-#: includes/class-cascr-nudges.php:76
+#: includes/class-cascr-nudges.php:100
 msgid "The security check found nothing urgent"
 msgstr "Il controllo di sicurezza non ha trovato nulla di urgente"
 
-#: includes/class-cascr-nudges.php:79
+#: includes/class-cascr-nudges.php:103
 msgid "Security"
 msgstr "Sicurezza"
 
-#: includes/class-cascr-nudges.php:93
+#: includes/class-cascr-nudges.php:117
 msgid "This site has not been checked yet"
 msgstr "Questo sito non è ancora stato controllato"
 
-#: includes/class-cascr-nudges.php:94
+#: includes/class-cascr-nudges.php:118
 msgid "Run the security check once to see where the site stands."
 msgstr ""
 "Esegui un primo controllo di sicurezza per sapere a che punto è il sito."
 
 #. translators: 1: grade letter, 2: grade label such as Good, 3: number of
 #. open tasks.
-#: includes/class-cascr-nudges.php:105
+#: includes/class-cascr-nudges.php:129
 #, php-format
 msgid "Grade %1$s (%2$s), %3$d open task."
 msgid_plural "Grade %1$s (%2$s), %3$d open tasks."
 msgstr[0] "Voto %1$s (%2$s), %3$d attività aperta."
 msgstr[1] "Voto %1$s (%2$s), %3$d attività aperte."
 
-#: includes/class-cascr-nudges.php:119
+#: includes/class-cascr-nudges.php:143
 msgid "The security check found serious problems"
 msgstr "Il controllo di sicurezza ha trovato problemi gravi"
 
-#: includes/class-cascr-nudges.php:122
+#: includes/class-cascr-nudges.php:146
 msgid "The security check found problems worth fixing"
 msgstr "Il controllo di sicurezza ha trovato problemi da correggere"
 
-#: includes/class-cascr-nudges.php:125
+#: includes/class-cascr-nudges.php:149
 msgid "The last security check is more than a month old"
 msgstr "L’ultimo controllo di sicurezza risale a più di un mese fa"
 
@@ -5679,7 +5674,7 @@ msgstr "Controllato ogni mese per 6 mesi"
 msgid "Checked every month for 12 months"
 msgstr "Controllato ogni mese per 12 mesi"
 
-#: includes/class-cascr-nudges.php:134
+#: includes/class-cascr-nudges.php:158
 msgid "The security check found a critical finding"
 msgstr "Il controllo di sicurezza ha trovato un problema critico"
 
@@ -5763,11 +5758,11 @@ msgstr ""
 "tuo provider di hosting. Fino ad allora, disattivare HTTP/2 blocca la falla "
 "con la portata più ampia, ma non le altre quattro."
 
-#: includes/checks/class-cascr-checks-core.php:357
+#: includes/checks/class-cascr-checks-core.php:358
 msgid "not set"
 msgstr "non impostato"
 
-#: includes/checks/class-cascr-checks-core.php:362
+#: includes/checks/class-cascr-checks-core.php:363
 msgid ""
 "Install the PHP update from your distribution or host, then restart PHP-FPM "
 "or the web server and run this check again. Until then: keep "
@@ -5782,7 +5777,7 @@ msgstr ""
 "fastcgi_keep_conn, Apache enablereuse) e, su PHP 8.5, imposta "
 "zend.exception_ignore_args a 1."
 
-#: includes/checks/class-cascr-checks-core.php:365
+#: includes/checks/class-cascr-checks-core.php:366
 msgid ""
 "PHP security release of 19 November 2026: fixed versions and status per "
 "distribution (German)"
@@ -5791,7 +5786,7 @@ msgstr ""
 "per distribuzione (in tedesco)"
 
 #. translators: %s: PHP version number.
-#: includes/checks/class-cascr-checks-core.php:397
+#: includes/checks/class-cascr-checks-core.php:398
 #, php-format
 msgid ""
 "PHP %s contains the PHP2Shell fix, but whether it also contains the PHP "
@@ -5802,7 +5797,7 @@ msgstr ""
 " 2026."
 
 #. translators: 1: PHP version number, 2: first fixed version of that branch.
-#: includes/checks/class-cascr-checks-core.php:402
+#: includes/checks/class-cascr-checks-core.php:403
 #, php-format
 msgid ""
 "PHP %1$s contains the PHP2Shell fix but not the PHP security release of 19 "
@@ -5815,7 +5810,7 @@ msgstr ""
 " provider di hosting non confermi un backport."
 
 #. translators: %s: PHP version number.
-#: includes/checks/class-cascr-checks-core.php:417
+#: includes/checks/class-cascr-checks-core.php:418
 #, php-format
 msgid ""
 "There is no official fix for PHP %s, neither for PHP2Shell nor for the PHP "
@@ -5829,7 +5824,7 @@ msgstr ""
 "questo server li ha."
 
 #. translators: 1: PHP version number, 2: first fixed version of that branch.
-#: includes/checks/class-cascr-checks-core.php:430
+#: includes/checks/class-cascr-checks-core.php:431
 #, php-format
 msgid ""
 "PHP %1$s shows neither the PHP2Shell fix nor the PHP security release of 19 "
@@ -5840,11 +5835,11 @@ msgstr ""
 "sicurezza PHP del 19 novembre 2026. Aggiorna a %2$s o successivo, a meno che"
 " il tuo provider di hosting non confermi un backport."
 
-#: includes/checks/class-cascr-checks-core.php:436
+#: includes/checks/class-cascr-checks-core.php:437
 msgid "Sites on Apache with mod_php are at the highest risk from PHP2Shell."
 msgstr "I siti su Apache con mod_php sono i più esposti a PHP2Shell."
 
-#: includes/checks/class-cascr-checks-core.php:537
+#: includes/checks/class-cascr-checks-core.php:573
 msgid ""
 "No nginx was found in front of this site. A proxy or CDN further out cannot "
 "be seen from here."
@@ -5852,7 +5847,7 @@ msgstr ""
 "Nessun nginx è stato trovato davanti a questo sito. Un proxy o una CDN più "
 "esterni non si vedono da qui."
 
-#: includes/checks/class-cascr-checks-core.php:540
+#: includes/checks/class-cascr-checks-core.php:576
 msgid ""
 "Install nginx 1.31.9 or 1.30.7, or the fixed package of your distribution, "
 "then restart nginx: a reload keeps the old binary running. Until then, "
@@ -5863,11 +5858,11 @@ msgstr ""
 " vecchio binario. Fino ad allora, disattivare HTTP/2 blocca la falla con la "
 "portata più ampia."
 
-#: includes/checks/class-cascr-checks-core.php:544
+#: includes/checks/class-cascr-checks-core.php:580
 msgid "nginx is in use, but it does not name its version."
 msgstr "nginx è in uso, ma non indica la propria versione."
 
-#: includes/checks/class-cascr-checks-core.php:545
+#: includes/checks/class-cascr-checks-core.php:581
 msgid ""
 "Run nginx -v on the server, or ask your host whether nginx 1.31.9, 1.30.7 or"
 " the fixed distribution package is installed."
@@ -5875,24 +5870,24 @@ msgstr ""
 "Esegui nginx -v sul server, oppure chiedi al tuo provider di hosting se è "
 "installato nginx 1.31.9, 1.30.7 o il pacchetto di distribuzione corretto."
 
-#: includes/checks/class-cascr-checks-core.php:554
+#: includes/checks/class-cascr-checks-core.php:590
 msgid "This request arrived over HTTP/2, which CVE-2026-123007 needs."
 msgstr ""
 "Questa richiesta è arrivata tramite HTTP/2, che è ciò di cui CVE-2026-123007"
 " ha bisogno."
 
 #. translators: %s: nginx version number.
-#: includes/checks/class-cascr-checks-core.php:561
+#: includes/checks/class-cascr-checks-core.php:597
 #, php-format
 msgid "nginx %s contains the fixes for NGINX2Root."
 msgstr "nginx %s contiene le correzioni per NGINX2Root."
 
-#: includes/checks/class-cascr-checks-core.php:570
+#: includes/checks/class-cascr-checks-core.php:606
 msgid "NGINX2Root: fixed versions and status per distribution (German)"
 msgstr "NGINX2Root: versioni corrette e stato per distribuzione (in tedesco)"
 
 #. translators: %s: nginx version number.
-#: includes/checks/class-cascr-checks-core.php:577
+#: includes/checks/class-cascr-checks-core.php:613
 #, php-format
 msgid ""
 "nginx %s is a distribution build. Whether its package contains the "
@@ -5901,7 +5896,7 @@ msgstr ""
 "nginx %s è un pacchetto di distribuzione. Dal numero di versione non si può "
 "capire se il pacchetto contiene le correzioni per NGINX2Root."
 
-#: includes/checks/class-cascr-checks-core.php:582
+#: includes/checks/class-cascr-checks-core.php:618
 msgid ""
 "Compare the full package version with the advisory of your distribution "
 "(Debian DSA-6642-1 and DLA-4918-1, Ubuntu USN-9159-1, AlmaLinux "
@@ -5913,7 +5908,7 @@ msgstr ""
 
 #. translators: 1: nginx version number, 2: first fixed version of that
 #. branch.
-#: includes/checks/class-cascr-checks-core.php:590
+#: includes/checks/class-cascr-checks-core.php:626
 #, php-format
 msgid ""
 "nginx %1$s does not show the NGINX2Root fixes. Update to %2$s or newer."
@@ -6312,7 +6307,7 @@ msgid "ReportedIP Malware Scanner in the plugin directory"
 msgstr "ReportedIP Malware Scanner nella directory dei plugin"
 
 #. translators: %s: PHP version number.
-#: includes/checks/class-cascr-checks-core.php:328
+#: includes/checks/class-cascr-checks-core.php:329
 #, php-format
 msgid ""
 "PHP %s contains the fixes for PHP2Shell and for the PHP security releases of"
@@ -6322,7 +6317,7 @@ msgstr ""
 " del 19 novembre e del 17 dicembre 2026."
 
 #. translators: %s: PHP version number.
-#: includes/checks/class-cascr-checks-core.php:373
+#: includes/checks/class-cascr-checks-core.php:374
 #, php-format
 msgid ""
 "PHP %s contains the fixes for PHP2Shell and for the PHP security release of "
@@ -6470,7 +6465,7 @@ msgstr ""
 "all'anno. Il file è facoltativo, quindi la sua assenza non costa mai punti."
 
 #. translators: 1: PHP version number, 2: first fixed version of that branch.
-#: includes/checks/class-cascr-checks-core.php:378
+#: includes/checks/class-cascr-checks-core.php:379
 #, php-format
 msgid ""
 "PHP %1$s contains the fixes up to November 2026 but not the PHP security "
@@ -6484,7 +6479,7 @@ msgstr ""
 "%2$s o successivo, a meno che il tuo provider di hosting non confermi un "
 "backport."
 
-#: includes/checks/class-cascr-checks-core.php:384
+#: includes/checks/class-cascr-checks-core.php:385
 msgid ""
 "Install the PHP update from your distribution or host, then restart PHP-FPM "
 "or the web server and run this check again."
@@ -6492,11 +6487,11 @@ msgstr ""
 "Installa l'aggiornamento di PHP della tua distribuzione o del tuo provider "
 "di hosting, poi riavvia PHP-FPM o il server web e ripeti questo controllo."
 
-#: includes/checks/class-cascr-checks-core.php:387
+#: includes/checks/class-cascr-checks-core.php:388
 msgid "PHP changelog with the fixes of 17 December 2026"
 msgstr "Changelog di PHP con le correzioni del 17 dicembre 2026"
 
-#: includes/checks/class-cascr-checks-core.php:422
+#: includes/checks/class-cascr-checks-core.php:423
 msgid ""
 "Ask your host whether the backports are installed, or move the site to PHP "
 "8.3 or newer."
@@ -6504,11 +6499,11 @@ msgstr ""
 "Chiedi al tuo provider di hosting se i backport sono installati, oppure "
 "porta il sito a PHP 8.3 o successivo."
 
-#: includes/checks/class-cascr-checks-network.php:748
+#: includes/checks/class-cascr-checks-network.php:752
 msgid "Whether the site has a security.txt could not be determined."
 msgstr "Non è stato possibile determinare se il sito ha un security.txt."
 
-#: includes/checks/class-cascr-checks-network.php:749
+#: includes/checks/class-cascr-checks-network.php:753
 msgid ""
 "Open /.well-known/security.txt in the browser. A redirect, a firewall or a "
 "blocked request to your own site prevents the check."
@@ -6516,7 +6511,7 @@ msgstr ""
 "Apri /.well-known/security.txt nel browser. Un reindirizzamento, un firewall"
 " o una richiesta bloccata verso il tuo stesso sito impedisce il controllo."
 
-#: includes/checks/class-cascr-checks-network.php:760
+#: includes/checks/class-cascr-checks-network.php:764
 msgid ""
 "The site has no security.txt. The file is optional and tells people who find"
 " a flaw whom to contact."
@@ -6524,7 +6519,7 @@ msgstr ""
 "Il sito non ha un security.txt. Il file è facoltativo e dice a chi trova una"
 " falla chi contattare."
 
-#: includes/checks/class-cascr-checks-network.php:762
+#: includes/checks/class-cascr-checks-network.php:766
 msgid ""
 "Put a text file with a Contact line and an Expires line at /.well-"
 "known/security.txt."
@@ -6532,29 +6527,29 @@ msgstr ""
 "Metti un file di testo con una riga Contact e una riga Expires in /.well-"
 "known/security.txt."
 
-#: includes/checks/class-cascr-checks-network.php:769
+#: includes/checks/class-cascr-checks-network.php:773
 msgid "The Contact line is missing."
 msgstr "Manca la riga Contact."
 
-#: includes/checks/class-cascr-checks-network.php:775
+#: includes/checks/class-cascr-checks-network.php:779
 msgid "The Expires line is missing."
 msgstr "Manca la riga Expires."
 
-#: includes/checks/class-cascr-checks-network.php:777
+#: includes/checks/class-cascr-checks-network.php:781
 msgid "The date in the Expires line cannot be read."
 msgstr "La data nella riga Expires non è leggibile."
 
 #. translators: %s: date.
-#: includes/checks/class-cascr-checks-network.php:781
+#: includes/checks/class-cascr-checks-network.php:785
 #, php-format
 msgid "The file expired on %s."
 msgstr "Il file è scaduto il %s."
 
-#: includes/checks/class-cascr-checks-network.php:788
+#: includes/checks/class-cascr-checks-network.php:792
 msgid "The security.txt of this site is incomplete or out of date."
 msgstr "Il security.txt di questo sito è incompleto o non aggiornato."
 
-#: includes/checks/class-cascr-checks-network.php:791
+#: includes/checks/class-cascr-checks-network.php:795
 msgid ""
 "Name a reachable contact and set the Expires line to a date less than a year"
 " ahead, in the form 2027-12-31T23:59:59Z."
@@ -6562,43 +6557,43 @@ msgstr ""
 "Indica un contatto raggiungibile e imposta la riga Expires su una data a "
 "meno di un anno, nel formato 2027-12-31T23:59:59Z."
 
-#: includes/checks/class-cascr-checks-network.php:796
+#: includes/checks/class-cascr-checks-network.php:800
 msgid "The security.txt names a contact and is up to date."
 msgstr "Il security.txt indica un contatto ed è aggiornato."
 
-#: includes/class-cascr-admin.php:569
+#: includes/class-cascr-admin.php:571
 msgid "Until"
 msgstr "Finché"
 
-#: includes/class-cascr-admin.php:571
+#: includes/class-cascr-admin.php:573
 msgid "the finding changes"
 msgstr "il problema rilevato non cambia"
 
-#: includes/class-cascr-admin.php:572
+#: includes/class-cascr-admin.php:574
 msgid "it changes, 30 days at most"
 msgstr "non cambia, al massimo 30 giorni"
 
-#: includes/class-cascr-admin.php:573
+#: includes/class-cascr-admin.php:575
 msgid "it changes, 90 days at most"
 msgstr "non cambia, al massimo 90 giorni"
 
-#: includes/class-cascr-admin.php:577
+#: includes/class-cascr-admin.php:579
 msgid "Reason (optional)"
 msgstr "Motivo (facoltativo)"
 
-#: includes/class-cascr-admin.php:581
+#: includes/class-cascr-admin.php:583
 msgid "Mute"
 msgstr "Silenzia"
 
 #. translators: %s: date.
-#: includes/class-cascr-admin.php:606
+#: includes/class-cascr-admin.php:608
 #, php-format
 msgid "Muted until the finding changes, but no longer than %s."
 msgstr ""
 "Silenziato finché il problema rilevato non cambia, ma non oltre il %s."
 
 #. translators: %s: reason the site owner entered.
-#: includes/class-cascr-admin.php:612
+#: includes/class-cascr-admin.php:614
 #, php-format
 msgid "Reason: %s"
 msgstr "Motivo: %s"
@@ -6606,3 +6601,13 @@ msgstr "Motivo: %s"
 #: includes/class-cascr-registry.php:659
 msgid "security.txt"
 msgstr "security.txt"
+
+#. Plugin Name of the plugin
+#: security-check-report.php:3
+msgid "CMS ADMINS Security Check Report: Site Audit & Hardening Checklist"
+msgstr ""
+"CMS ADMINS Security Check Report: audit del sito e checklist di hardening"
+
+#: includes/class-cascr-admin.php:234
+msgid "Write a review"
+msgstr "Scrivi una recensione"

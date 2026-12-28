@@ -1,15 +1,15 @@
-=== CMS ADMINS Security Check Report ===
+=== CMS ADMINS Security Check Report: Site Audit & Hardening Checklist ===
 Contributors: contexlabs
 Donate link: https://www.cms-admins.de/
-Tags: security, php2shell, audit, hardening, vibe coding
-Requires at least: 7.0
+Tags: security audit, hardening, php2shell, audit, vibe coding
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.6
+Stable tag: 2.5.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Read-only security audit for WordPress: 65 checks including PHP2Shell, the PHP security release of 17 December 2026 and NGINX2Root.
+Read-only security audit with an A to F grade: checks hardening, PHP version, security headers, file permissions, admin accounts and PHP2Shell.
 
 == Description ==
 
@@ -19,9 +19,27 @@ The report opens with the five things worth doing first, not with a table of 65 
 
 https://www.youtube.com/watch?v=yNK1Y0D8HBc
 
-There is no Pro version, no licence key, no account and no usage tracking. Apart from api.wordpress.org and your own site the plugin contacts nobody. One check notes whether a maintenance plugin is active and, if none is, recommends the maintenance service of CMS ADMINS in one line that never affects the grade. Before a release the checks run against real sites, and a finding that turns out to be wrong is fixed as a bug: 2.4.0 alone removed seven false alarms.
+= What you get =
+
+* A weighted grade from A to F, where one failing critical check cannot be hidden by fifty passing minor ones
+* A checklist of five tasks at a time, derived from urgency and score rather than from guesswork, with the next one moving up when you finish one
+* A button per task that re-runs that single check, so you see the result of a fix in seconds
+* A history of the last 24 runs, with the very first one kept for good, so the starting point stays visible
+* A comparison with the previous run, right under the grade: how many findings are new, how many were resolved and whether the grade moved
+* The shortest way to the next grade: how many tasks it takes and which ones, worked out from the same scoring as the grade itself
+* Milestones with the date you reached them, such as the first grade A or 25 findings resolved, and a count of the months in a row with a full run. Muting a finding never counts towards any of them
+* Muting that remembers what a finding said, so an accepted finding comes back the moment it actually changes
+* "Not determined" as a real outcome, so a blocked request is never reported as a problem and never moves the grade
+* A count on the menu entry, a widget on the dashboard home, the grade in Tools, Site Health, and a reminder once the last run is more than 30 days old
+* Exports as plain text, JSON and CSV
+* A WP-CLI command that produces the same grade as the screen
+* An explanation of every check, searchable, right on the page
+
+= How it works =
 
 From the second run onwards the page no longer opens on the start button but on an overview: the grade, a line saying where the site stood on the first run and where it stands today, one bar per recorded run, five tasks to work through, what is still open, and what has been resolved and when.
+
+There is no Pro version, no licence key, no account and no usage tracking. Apart from api.wordpress.org and your own site the plugin contacts nobody. One check notes whether a maintenance plugin is active and, if none is, recommends the maintenance service of CMS ADMINS in one line that never affects the grade. Before a release the checks run against real sites, and a finding that turns out to be wrong is fixed as a bug: 2.4.0 alone removed seven false alarms.
 
 Each task has a button that runs that one check again and answers within seconds, so a fix is confirmed while you are still on the screen instead of at the next full pass. A single re-check writes no point into the history, and the page says as much, because a grade pieced together from several passes is not a grade measured in one.
 
@@ -48,25 +66,9 @@ On 18 November 2026 nginx 1.31.9 and 1.30.7 closed ten flaws, five of them known
 
 Start a run on the Security Check screen or with `wp security-check run`. Both checks send nothing anywhere and only look at the running software.
 
-= What you get =
-
-* A weighted grade from A to F, where one failing critical check cannot be hidden by fifty passing minor ones
-* A checklist of five tasks at a time, derived from urgency and score rather than from guesswork, with the next one moving up when you finish one
-* A button per task that re-runs that single check, so you see the result of a fix in seconds
-* A history of the last 24 runs, with the very first one kept for good, so the starting point stays visible
-* A comparison with the previous run, right under the grade: how many findings are new, how many were resolved and whether the grade moved
-* The shortest way to the next grade: how many tasks it takes and which ones, worked out from the same scoring as the grade itself
-* Milestones with the date you reached them, such as the first grade A or 25 findings resolved, and a count of the months in a row with a full run. Muting a finding never counts towards any of them
-* Muting that remembers what a finding said, so an accepted finding comes back the moment it actually changes
-* "Not determined" as a real outcome, so a blocked request is never reported as a problem and never moves the grade
-* A count on the menu entry, a widget on the dashboard home, the grade in Tools, Site Health, and a reminder once the last run is more than 30 days old
-* Exports as plain text, JSON and CSV
-* A WP-CLI command that produces the same grade as the screen
-* An explanation of every check, searchable, right on the page
-
 = What it checks =
 
-**Core, plugins and themes.** WordPress version, PHP version against the published end-of-life dates, whether PHP carries the fixes for PHP2Shell (CVE-2026-109618 and CVE-2026-109619) and for the security release of 19 November 2026, whether nginx carries the fixes for NGINX2Root (CVE-2026-123007 and four more), automatic core updates, core file integrity against the official checksums, files in the core directories that are not part of WordPress, pending plugin and theme updates, unused plugins and themes, plugins that look abandoned, plugins whose listing was closed, plugins whose author changed, must-use plugins and drop-ins, other WordPress installations sitting next to this one.
+**Core, plugins and themes.** WordPress version, PHP version against the published end-of-life dates, whether PHP carries the fixes for PHP2Shell (CVE-2026-109618 and CVE-2026-109619) and for the security releases of 19 November and 17 December 2026, whether nginx carries the fixes for NGINX2Root (CVE-2026-123007 and four more), automatic core updates, core file integrity against the official checksums, files in the core directories that are not part of WordPress, pending plugin and theme updates, unused plugins and themes, plugins that look abandoned, plugins whose listing was closed, plugins whose author changed, must-use plugins and drop-ins, other WordPress installations sitting next to this one.
 
 **Configuration.** Debug mode, debug log exposure, the theme and plugin editor, installing code from the dashboard, authentication keys and salts, table prefix, database user privileges, whether the scheduler actually runs, autoloaded options size, injected content in the options table, backups, whether a maintenance or site management plugin is active, login protection, password policy.
 
@@ -82,7 +84,7 @@ Start a run on the Security Check screen or with `wp security-check run`. Both c
 
 * Not a firewall. It blocks nothing and intercepts no requests.
 * Not a malware scanner. It compares core files against the official checksums and looks for injected content in the options table, but it does not hunt for signatures in plugin or theme code, and it removes nothing.
-* Not a vulnerability database. It reports that a plugin is outdated, abandoned or delisted; it does not look up individual CVEs. The exceptions are PHP2Shell, the PHP release of 19 November 2026 and NGINX2Root, because they hit the server under every site at once.
+* Not a vulnerability database. It reports that a plugin is outdated, abandoned or delisted; it does not look up individual CVEs. The exceptions are PHP2Shell, the PHP releases of 19 November and 17 December 2026 and NGINX2Root, because they hit the server under every site at once.
 * Not an auto-fixer. Every finding comes with instructions, and you carry them out.
 * Not a monitor. Nothing runs in the background, nothing is scheduled, no mail is sent. A check runs when you start it.
 
@@ -104,7 +106,7 @@ The plugin talks to `api.wordpress.org` and to your own site. Nothing else, and 
 2. Activate it on the Plugins screen.
 3. Open "Security Check" in the admin menu and start a run.
 
-The plugin needs PHP 7.4 or newer and WordPress 7.0 or newer. Running the checks requires the `manage_options` capability, so on a normal site that means an administrator.
+The plugin needs PHP 7.4 or newer and WordPress 6.4 or newer. Running the checks requires the `manage_options` capability, so on a normal site that means an administrator.
 
 == Frequently Asked Questions ==
 
@@ -254,7 +256,7 @@ Yes. After a run, the overview has a "Copy prompt" button right under the grade.
 
 = Can AI assistants and other tools use the plugin? =
 
-Yes, through the Abilities API in WordPress 7.0, and through the WordPress MCP adapter, which offers all four abilities to MCP clients:
+Yes, through the Abilities API in WordPress 6.9 and newer, and through the WordPress MCP adapter, which offers all four abilities to MCP clients:
 
 * `security-check-report/get-report` returns the grade of the last full run, the counts, the five tasks and every open finding with its fix. User names, paths and the other raw details stay out, so an assistant learns that dormant administrators exist but not who they are.
 * `security-check-report/get-fix-prompt` returns the same prompt as the button on the overview.
@@ -265,7 +267,7 @@ Reading never starts a scan. No ability can mute a finding, so an assistant cann
 
 = Which WordPress and PHP versions are supported? =
 
-WordPress 7.0 and newer, PHP 7.4 through 8.5. Every release is tested against WordPress 7.0 and the current version, on single site and on multisite, and linted on all seven PHP branches in between.
+WordPress 6.4 and newer, PHP 7.4 through 8.6. Every release is tested against WordPress 6.4, 7.0 and the current version, the current one on multisite as well, and linted on every PHP branch in between. The abilities for AI assistants need WordPress 6.9, everything else works the same from 6.4 on.
 
 = Who is behind this plugin, and where do I report a problem? =
 
@@ -291,6 +293,17 @@ If a check reports something you believe is wrong, a GitHub issue with the findi
 == Changelog ==
 
 Releases before 2.2.0 are listed in changelog.txt.
+
+= 2.5.7 =
+
+**Added**
+* A link to the report in the row of the plugin on the Plugins screen. Before the first run it leads straight to the start button.
+* A link to the reviews in the footer of the report page.
+* A Live Preview in the plugin directory: a finished report in the browser, without installing anything.
+
+**Changed**
+* Works from WordPress 6.4 on, so far it needed 7.0. The abilities for AI assistants need WordPress 6.9.
+* The name in the directory says what the plugin does: Site Audit & Hardening Checklist. Folder, settings and stored reports stay as they are.
 
 = 2.5.6 =
 
@@ -516,6 +529,9 @@ Every check was read against the sources it cites: php.net, the WordPress handbo
 * Unified the colour scheme and fixed several layout issues
 
 == Upgrade Notice ==
+
+= 2.5.7 =
+Runs from WordPress 6.4 on and links the report from the Plugins screen. No check has changed.
 
 = 2.5.6 =
 Patched Ubuntu servers are green in the PHP2Shell check, muting can end after 30 or 90 days, and security.txt is checked.

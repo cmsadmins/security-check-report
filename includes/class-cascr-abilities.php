@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Lets AI clients and other tools work with the plugin through the Abilities
- * API that ships with WordPress 7.0, and through the WordPress MCP adapter.
+ * API that ships with WordPress 6.9, and through the WordPress MCP adapter.
  *
  * Reading the report never starts a scan, the same rule Site Health follows.
  * Running all checks and re-checking one are separate abilities, so a client

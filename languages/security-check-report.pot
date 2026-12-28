@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T10:18:21+00:00\n"
-"Project-Id-Version: CMS ADMINS Security Check Report 2.5.6\n"
+"POT-Creation-Date: 2026-12-27T23:50:43+00:00\n"
+"Project-Id-Version: CMS ADMINS Security Check Report: Site Audit & Hardening Checklist 2.5.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security-check-report\n"
 "X-Domain: security-check-report\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: security-check-report.php:3
-msgid "CMS ADMINS Security Check Report"
+msgid "CMS ADMINS Security Check Report: Site Audit & Hardening Checklist"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -49,7 +49,7 @@ msgstr ""
 
 #: config/docs.php:17
 #: includes/class-cascr-admin.php:115
-#: includes/class-cascr-admin.php:545
+#: includes/class-cascr-admin.php:547
 msgid "What to do"
 msgstr ""
 
@@ -3035,7 +3035,7 @@ msgstr ""
 #: includes/class-cascr-admin.php:27
 #: includes/class-cascr-admin.php:120
 #: includes/class-cascr-admin.php:170
-#: includes/class-cascr-nudges.php:61
+#: includes/class-cascr-nudges.php:85
 msgid "Security Check Report"
 msgstr ""
 
@@ -3264,7 +3264,7 @@ msgid "later"
 msgstr ""
 
 #: includes/class-cascr-admin-dashboard.php:594
-#: includes/class-cascr-admin.php:557
+#: includes/class-cascr-admin.php:559
 msgid "Read more about this check"
 msgstr ""
 
@@ -3324,7 +3324,7 @@ msgid "%1$d of %2$d passed"
 msgstr ""
 
 #: includes/class-cascr-admin.php:24
-#: includes/class-cascr-nudges.php:188
+#: includes/class-cascr-nudges.php:212
 msgid "Security Check"
 msgstr ""
 
@@ -3339,31 +3339,31 @@ msgid "This check could not be completed."
 msgstr ""
 
 #: includes/class-cascr-admin.php:105
-#: includes/class-cascr-admin.php:438
-#: includes/class-cascr-admin.php:706
+#: includes/class-cascr-admin.php:440
+#: includes/class-cascr-admin.php:708
 msgid "Passed"
 msgstr ""
 
 #: includes/class-cascr-admin.php:106
-#: includes/class-cascr-admin.php:437
-#: includes/class-cascr-admin.php:707
+#: includes/class-cascr-admin.php:439
+#: includes/class-cascr-admin.php:709
 msgid "Warning"
 msgstr ""
 
 #: includes/class-cascr-admin.php:107
-#: includes/class-cascr-admin.php:436
-#: includes/class-cascr-admin.php:708
+#: includes/class-cascr-admin.php:438
+#: includes/class-cascr-admin.php:710
 msgid "Failed"
 msgstr ""
 
 #: includes/class-cascr-admin.php:108
-#: includes/class-cascr-admin.php:439
-#: includes/class-cascr-admin.php:709
+#: includes/class-cascr-admin.php:441
+#: includes/class-cascr-admin.php:711
 msgid "Not determined"
 msgstr ""
 
 #: includes/class-cascr-admin.php:112
-#: includes/class-cascr-admin.php:440
+#: includes/class-cascr-admin.php:442
 msgid "Muted"
 msgstr ""
 
@@ -3487,7 +3487,7 @@ msgid "Tasks"
 msgstr ""
 
 #: includes/class-cascr-admin.php:185
-#: includes/class-cascr-admin.php:444
+#: includes/class-cascr-admin.php:446
 msgid "All checks"
 msgstr ""
 
@@ -3521,164 +3521,168 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: includes/class-cascr-admin.php:250
+#: includes/class-cascr-admin.php:234
+msgid "Write a review"
+msgstr ""
+
+#: includes/class-cascr-admin.php:252
 msgid "Step 1:"
 msgstr ""
 
-#: includes/class-cascr-admin.php:251
+#: includes/class-cascr-admin.php:253
 msgid "Start the check"
 msgstr ""
 
 #. translators: %d: number of checks the plugin runs.
-#: includes/class-cascr-admin.php:257
+#: includes/class-cascr-admin.php:259
 #, php-format
 msgid "%d checks, about a minute. Nothing on your site is changed."
 msgstr ""
 
-#: includes/class-cascr-admin.php:268
+#: includes/class-cascr-admin.php:270
 msgid "Start the security check"
 msgstr ""
 
-#: includes/class-cascr-admin.php:279
+#: includes/class-cascr-admin.php:281
 msgid "Step 2:"
 msgstr ""
 
-#: includes/class-cascr-admin.php:280
+#: includes/class-cascr-admin.php:282
 msgid "Your result"
 msgstr ""
 
-#: includes/class-cascr-admin.php:282
+#: includes/class-cascr-admin.php:284
 msgid "A grade, what it means, and the short list to work through."
 msgstr ""
 
-#: includes/class-cascr-admin.php:287
-#: includes/class-cascr-admin.php:304
+#: includes/class-cascr-admin.php:289
+#: includes/class-cascr-admin.php:306
 msgid "Appears once the check has run."
 msgstr ""
 
-#: includes/class-cascr-admin.php:296
+#: includes/class-cascr-admin.php:298
 msgid "Step 3:"
 msgstr ""
 
-#: includes/class-cascr-admin.php:297
+#: includes/class-cascr-admin.php:299
 msgid "Go through everything else"
 msgstr ""
 
-#: includes/class-cascr-admin.php:299
+#: includes/class-cascr-admin.php:301
 msgid "Every check with its detail, filterable, and the report to take away."
 msgstr ""
 
-#: includes/class-cascr-admin.php:320
+#: includes/class-cascr-admin.php:322
 msgid "These checks read the site, write one temporary file to the uploads folder and delete it again. The result is an assessment rather than a guarantee."
 msgstr ""
 
-#: includes/class-cascr-admin.php:331
+#: includes/class-cascr-admin.php:333
 msgid "I understand."
 msgstr ""
 
-#: includes/class-cascr-admin.php:349
+#: includes/class-cascr-admin.php:351
 msgid "Tick the box above to start."
 msgstr ""
 
-#: includes/class-cascr-admin.php:435
+#: includes/class-cascr-admin.php:437
 msgid "All"
 msgstr ""
 
-#: includes/class-cascr-admin.php:493
+#: includes/class-cascr-admin.php:495
 msgid "No check matches that filter."
 msgstr ""
 
-#: includes/class-cascr-admin.php:524
+#: includes/class-cascr-admin.php:526
 #, php-format
 msgid "Muted, was %s"
 msgstr ""
 
-#: includes/class-cascr-admin.php:536
+#: includes/class-cascr-admin.php:538
 msgid "Details"
 msgstr ""
 
-#: includes/class-cascr-admin.php:561
+#: includes/class-cascr-admin.php:563
 msgid "Unmute"
 msgstr ""
 
-#: includes/class-cascr-admin.php:566
+#: includes/class-cascr-admin.php:568
 msgid "Mute this finding"
 msgstr ""
 
-#: includes/class-cascr-admin.php:569
+#: includes/class-cascr-admin.php:571
 msgid "Until"
 msgstr ""
 
-#: includes/class-cascr-admin.php:571
+#: includes/class-cascr-admin.php:573
 msgid "the finding changes"
 msgstr ""
 
-#: includes/class-cascr-admin.php:572
+#: includes/class-cascr-admin.php:574
 msgid "it changes, 30 days at most"
 msgstr ""
 
-#: includes/class-cascr-admin.php:573
+#: includes/class-cascr-admin.php:575
 msgid "it changes, 90 days at most"
 msgstr ""
 
-#: includes/class-cascr-admin.php:577
+#: includes/class-cascr-admin.php:579
 msgid "Reason (optional)"
 msgstr ""
 
-#: includes/class-cascr-admin.php:581
+#: includes/class-cascr-admin.php:583
 msgid "Mute"
 msgstr ""
 
-#: includes/class-cascr-admin.php:603
+#: includes/class-cascr-admin.php:605
 msgid "Muted until the finding changes."
 msgstr ""
 
 #. translators: %s: date.
-#: includes/class-cascr-admin.php:606
+#: includes/class-cascr-admin.php:608
 #, php-format
 msgid "Muted until the finding changes, but no longer than %s."
 msgstr ""
 
 #. translators: %s: reason the site owner entered.
-#: includes/class-cascr-admin.php:612
+#: includes/class-cascr-admin.php:614
 #, php-format
 msgid "Reason: %s"
 msgstr ""
 
-#: includes/class-cascr-admin.php:623
+#: includes/class-cascr-admin.php:625
 msgid "Download as text"
 msgstr ""
 
-#: includes/class-cascr-admin.php:624
+#: includes/class-cascr-admin.php:626
 msgid "Download as JSON"
 msgstr ""
 
-#: includes/class-cascr-admin.php:625
+#: includes/class-cascr-admin.php:627
 msgid "Download as CSV"
 msgstr ""
 
-#: includes/class-cascr-admin.php:626
+#: includes/class-cascr-admin.php:628
 msgid "Copy report"
 msgstr ""
 
-#: includes/class-cascr-admin.php:630
+#: includes/class-cascr-admin.php:632
 msgid "Take the report with you"
 msgstr ""
 
-#: includes/class-cascr-admin.php:689
+#: includes/class-cascr-admin.php:691
 #: includes/class-cascr-scoring.php:356
 msgid "Critical"
 msgstr ""
 
-#: includes/class-cascr-admin.php:690
+#: includes/class-cascr-admin.php:692
 msgid "High"
 msgstr ""
 
-#: includes/class-cascr-admin.php:691
+#: includes/class-cascr-admin.php:693
 msgid "Medium"
 msgstr ""
 
-#: includes/class-cascr-admin.php:692
+#: includes/class-cascr-admin.php:694
 msgid "Low"
 msgstr ""
 
@@ -3732,70 +3736,72 @@ msgstr ""
 msgid "Checked every month for 12 months"
 msgstr ""
 
-#: includes/class-cascr-nudges.php:76
-msgid "The security check found nothing urgent"
+#: includes/class-cascr-nudges.php:67
+#: includes/class-cascr-nudges.php:231
+msgid "Run the first check"
 msgstr ""
 
-#: includes/class-cascr-nudges.php:79
-msgid "Security"
-msgstr ""
-
-#: includes/class-cascr-nudges.php:86
-#: includes/class-cascr-nudges.php:251
-#: includes/class-cascr-nudges.php:284
+#: includes/class-cascr-nudges.php:68
+#: includes/class-cascr-nudges.php:110
+#: includes/class-cascr-nudges.php:275
+#: includes/class-cascr-nudges.php:308
 msgid "Open the report"
 msgstr ""
 
-#: includes/class-cascr-nudges.php:93
+#: includes/class-cascr-nudges.php:100
+msgid "The security check found nothing urgent"
+msgstr ""
+
+#: includes/class-cascr-nudges.php:103
+msgid "Security"
+msgstr ""
+
+#: includes/class-cascr-nudges.php:117
 msgid "This site has not been checked yet"
 msgstr ""
 
-#: includes/class-cascr-nudges.php:94
+#: includes/class-cascr-nudges.php:118
 msgid "Run the security check once to see where the site stands."
 msgstr ""
 
 #. translators: 1: grade letter, 2: grade label such as Good, 3: number of open tasks.
-#: includes/class-cascr-nudges.php:105
+#: includes/class-cascr-nudges.php:129
 #, php-format
 msgid "Grade %1$s (%2$s), %3$d open task."
 msgid_plural "Grade %1$s (%2$s), %3$d open tasks."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-cascr-nudges.php:119
+#: includes/class-cascr-nudges.php:143
 msgid "The security check found serious problems"
 msgstr ""
 
-#: includes/class-cascr-nudges.php:122
+#: includes/class-cascr-nudges.php:146
 msgid "The security check found problems worth fixing"
 msgstr ""
 
-#: includes/class-cascr-nudges.php:125
+#: includes/class-cascr-nudges.php:149
 msgid "The last security check is more than a month old"
 msgstr ""
 
-#: includes/class-cascr-nudges.php:134
+#: includes/class-cascr-nudges.php:158
 msgid "The security check found a critical finding"
 msgstr ""
 
 #. translators: %s: number of failed checks.
-#: includes/class-cascr-nudges.php:165
+#: includes/class-cascr-nudges.php:189
 #, php-format
 msgid "%s failed check"
 msgid_plural "%s failed checks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-cascr-nudges.php:202
+#: includes/class-cascr-nudges.php:226
 msgid "This site has not been checked yet."
 msgstr ""
 
-#: includes/class-cascr-nudges.php:207
-msgid "Run the first check"
-msgstr ""
-
 #. translators: %d: number of findings still open.
-#: includes/class-cascr-nudges.php:227
+#: includes/class-cascr-nudges.php:251
 #, php-format
 msgid "%d open task"
 msgid_plural "%d open tasks"
@@ -3803,22 +3809,22 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: length of time, for example "2 weeks".
-#: includes/class-cascr-nudges.php:241
+#: includes/class-cascr-nudges.php:265
 #, php-format
 msgid "Last full check %s ago."
 msgstr ""
 
 #. translators: %s: length of time, for example "2 months".
-#: includes/class-cascr-nudges.php:279
+#: includes/class-cascr-nudges.php:303
 #, php-format
 msgid "The last full security check on this site ran %s ago."
 msgstr ""
 
-#: includes/class-cascr-nudges.php:286
+#: includes/class-cascr-nudges.php:310
 msgid "Stop reminding me"
 msgstr ""
 
-#: includes/class-cascr-nudges.php:322
+#: includes/class-cascr-nudges.php:346
 msgid "You are not allowed to do that."
 msgstr ""
 

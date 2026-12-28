@@ -32,7 +32,7 @@ Many sites are now built with an AI assistant such as Claude Code, Codex or Curs
 
 ### Abilities and MCP
 
-The plugin registers four abilities for the Abilities API in WordPress 7.0. All of them are offered to the default server of the [WordPress MCP adapter](https://github.com/WordPress/mcp-adapter) (`meta.mcp.public`), so an assistant connected over MCP can drive the plugin on its own:
+The plugin registers four abilities for the Abilities API in WordPress 6.9 and newer. All of them are offered to the default server of the [WordPress MCP adapter](https://github.com/WordPress/mcp-adapter) (`meta.mcp.public`), so an assistant connected over MCP can drive the plugin on its own:
 
 | Ability | What it does |
 |---|---|
@@ -45,8 +45,8 @@ No ability can mute a finding. Every ability requires `manage_options`.
 
 ## Requirements
 
-- WordPress 7.0 or newer
-- PHP 7.4 through 8.5
+- WordPress 6.4 or newer (the abilities need 6.9)
+- PHP 7.4 through 8.6
 
 ## Architecture
 
@@ -96,7 +96,7 @@ The test suite runs against single site and multisite. Multisite resolves regist
 WP_MULTISITE=1 vendor/bin/phpunit
 ```
 
-CI runs phplint on PHP 7.4 through 8.5, PHPUnit on four combinations, PHPCS, PHPStan and the WordPress.org Plugin Check. All of them block a release.
+CI runs phplint on PHP 7.4 through 8.6, PHPUnit on six combinations, PHPCS, PHPStan and the WordPress.org Plugin Check. All of them block a release.
 
 Releases are tagged `X.Y.Z` on `main`; a tag push deploys to the WordPress.org plugin directory via GitHub Actions.
 

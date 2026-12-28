@@ -7,6 +7,14 @@
 
 class Test_CASCR_Abilities extends WP_UnitTestCase {
 
+	public function set_up() {
+		parent::set_up();
+
+		if ( ! function_exists( 'wp_get_ability' ) ) {
+			$this->markTestSkipped( 'The Abilities API ships with WordPress 6.9.' );
+		}
+	}
+
 	public function tear_down() {
 		foreach ( CASCR_Store::option_names() as $option ) {
 			delete_option( $option );

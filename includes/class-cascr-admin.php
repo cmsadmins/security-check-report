@@ -230,6 +230,8 @@ class CASCR_Admin {
 				<a href="https://github.com/cmsadmins/security-check-report/issues" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Report a false positive', 'security-check-report' ); ?></a>
 				<span class="cascr-footer__sep">&middot;</span>
 				<a href="https://wordpress.org/support/plugin/security-check-report/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support', 'security-check-report' ); ?></a>
+				<span class="cascr-footer__sep">&middot;</span>
+				<a href="https://wordpress.org/support/plugin/security-check-report/reviews/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Write a review', 'security-check-report' ); ?></a>
 			</footer>
 		</div>
 		<?php

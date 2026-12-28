@@ -47,6 +47,30 @@ class CASCR_Nudges {
 		add_action( 'admin_notices', array( __CLASS__, 'stale_notice' ) );
 		add_action( 'admin_post_' . self::DISMISS_ACTION, array( __CLASS__, 'dismiss' ) );
 		add_filter( 'site_status_tests', array( __CLASS__, 'add_site_health_test' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( CASCR_PATH . 'security-check-report.php' ), array( __CLASS__, 'action_links' ) );
+	}
+
+	/**
+	 * Puts the way to the report in front of Deactivate on the Plugins screen,
+	 * which is where somebody stands right after the activation.
+	 *
+	 * @param array $links Links of the plugin row.
+	 * @return array
+	 */
+	public static function action_links( $links ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return $links;
+		}
+
+		$run   = CASCR_Store::last_run();
+		$label = empty( $run['tests'] )
+			? __( 'Run the first check', 'security-check-report' )
+			: __( 'Open the report', 'security-check-report' );
+
+		return array_merge(
+			array( 'cascr_report' => sprintf( '<a href="%1$s">%2$s</a>', esc_url( self::page_url() ), esc_html( $label ) ) ),
+			$links
+		);
 	}
 
 	/**

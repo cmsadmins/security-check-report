@@ -878,12 +878,13 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 
 			$object = new WP_User( $user->ID );
 			$object->set_role( 'subscriber' );
+		}
 
-			// On multisite a network administrator keeps every capability no
-			// matter which role the site gives them.
-			if ( is_multisite() && is_super_admin( $user->ID ) ) {
-				revoke_super_admin( $user->ID );
-			}
+		// On multisite a network administrator keeps every capability no matter
+		// which role the site gives them. Written directly, because before 7.0
+		// revoke_super_admin() refuses the account that owns admin_email.
+		if ( is_multisite() ) {
+			update_site_option( 'site_admins', array() );
 		}
 	}
 

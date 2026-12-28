@@ -206,4 +206,20 @@ class Test_CASCR_Nudges extends WP_UnitTestCase {
 
 		$this->assertSame( 'critical', CASCR_Nudges::site_health_result()['status'] );
 	}
+
+	public function test_the_plugin_row_links_to_the_report() {
+		$own = array( 'deactivate' => 'Deactivate' );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+		$this->assertSame( $own, CASCR_Nudges::action_links( $own ) );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$first = CASCR_Nudges::action_links( $own );
+		$this->assertSame( array( 'cascr_report', 'deactivate' ), array_keys( $first ) );
+		$this->assertStringContainsString( 'Run the first check', $first['cascr_report'] );
+		$this->assertStringContainsString( 'page=security-check-report', $first['cascr_report'] );
+
+		$this->store_run( array( 'fail' => 1 ) );
+		$this->assertStringContainsString( 'Open the report', CASCR_Nudges::action_links( $own )['cascr_report'] );
+	}
 }
