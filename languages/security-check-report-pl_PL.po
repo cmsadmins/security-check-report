@@ -6364,9 +6364,9 @@ msgid ""
 "does not affect the grade."
 msgstr ""
 "ReportedIP Malware Scanner, który tworzymy sami, jest darmowy w katalogu "
-"wtyczek. Działa na Twoim własnym serwerze i zatwierdza każdy plik zgodny ze "
-"swoim oryginałem na wordpress.org. To zalecenie, a nie ustalenie, i nie "
-"wpływa na ocenę."
+"wtyczek. Działa na twoim własnym serwerze i zatwierdza każdy plik zgodny ze "
+"swoim oryginałem na wordpress.org. To zalecenie, a nie ustalenie, i nie ma "
+"wpływu na ocenę."
 
 #: includes/checks/class-cascr-checks-config.php:657
 msgid "ReportedIP Malware Scanner in the plugin directory"
@@ -6390,13 +6390,16 @@ msgid ""
 "19 November 2026, but whether it also contains the critical PHP security "
 "release of 17 December 2026 cannot be read from the version number."
 msgstr ""
-"PHP %s zawiera poprawki PHP2Shell oraz wydania bezpieczeństwa PHP z 19 "
-"listopada 2026, ale z numeru wersji nie da się odczytać, czy zawiera też "
-"krytyczne wydanie bezpieczeństwa PHP z 17 grudnia 2026."
+"PHP %s zawiera poprawki PHP2Shell oraz wydanie z poprawkami błędów w "
+"zabezpieczeniach PHP z 19 listopada 2026, ale z numeru wersji nie da się "
+"odczytać, czy zawiera też krytyczne wydanie z poprawkami błędów w "
+"zabezpieczeniach PHP z 17 grudnia 2026."
 
 #: includes/class-cascr-registry.php:275
 msgid "PHP2Shell and the PHP security releases of November and December 2026"
-msgstr "PHP2Shell i wydania bezpieczeństwa PHP z listopada i grudnia 2026"
+msgstr ""
+"PHP2Shell i wydania z poprawkami błędów w zabezpieczeniach PHP z listopada i"
+" grudnia 2026"
 
 #: includes/checks/class-cascr-checks-accounts.php:576
 msgid ""
@@ -6406,11 +6409,11 @@ msgid ""
 "plugin directory and covers TOTP and email codes; passkeys come with Hive "
 "Pro."
 msgstr ""
-"Zainstaluj wtyczkę dwuskładnikową i wymagaj jej przynajmniej dla "
-"administratorów. Two Factor to szeroko używana darmowa wtyczka utrzymywana "
-"przez współtwórców WordPressa i jest solidnym wyborem. ReportedIP Hive, "
-"którą sami tworzymy, jest darmowa w katalogu wtyczek i obsługuje kody TOTP "
-"oraz e-mail; klucze dostępu są w Hive Pro."
+"Zainstaluj wtyczkę do uwierzytelniania dwuskładnikowego i wymagaj jej "
+"używania przynajmniej od administratorów. Two Factor to szeroko używana "
+"darmowa wtyczka utrzymywana przez współtwórców WordPressa i jest solidnym "
+"wyborem. ReportedIP Hive, którą sami tworzymy, jest darmowa w katalogu "
+"wtyczek i obsługuje kody TOTP oraz email; klucze dostępu są w Hive Pro."
 
 #: includes/checks/class-cascr-checks-accounts.php:622
 msgid ""
@@ -6418,15 +6421,15 @@ msgid ""
 "the role. ReportedIP Hive, which we build ourselves, enforces it per role in"
 " its free edition."
 msgstr ""
-"Zakończ konfigurację dla każdego administratora i wymagaj drugiego czynnika "
-"dla tej roli. ReportedIP Hive, którą sami tworzymy, wymusza to dla każdej "
-"roli już w darmowej wersji."
+"Zakończ konfigurację dla każdego administratora i wymagaj drugiego składnika"
+" dla tej roli. ReportedIP Hive, którą sami tworzymy, wymusza to osobno dla "
+"każdej roli już w darmowej wersji."
 
 #: includes/checks/class-cascr-checks-accounts.php:655
 msgid ""
 "ReportedIP Hive, our own plugin: TOTP and email codes free, passkeys in Pro"
 msgstr ""
-"ReportedIP Hive, nasza własna wtyczka: kody TOTP i e-mail za darmo, klucze "
+"ReportedIP Hive, nasza własna wtyczka: kody TOTP i email za darmo, klucze "
 "dostępu w Pro"
 
 #: config/docs.php:299
@@ -6464,18 +6467,19 @@ msgid ""
 " lists the PHP settings the November advisories name as preconditions."
 msgstr ""
 "Czy działające PHP zawiera poprawkę PHP2Shell, czyli dwóch krytycznych luk "
-"CVE-2026-109618 i CVE-2026-109619 z 21 października 2026, wydanie "
-"bezpieczeństwa z 19 listopada 2026 z 18 kolejnymi lukami, w tym siedmioma "
-"krytycznymi, oraz wydanie bezpieczeństwa z 17 grudnia 2026 dla wszystkich "
-"gałęzi od PHP 8.2 do 8.6 z 15 lukami, w tym pięcioma krytycznymi. "
-"Odczytywany jest tylko numer wersji, w Ubuntu razem z rewizją "
-"zainstalowanego pakietu: PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 i 8.2.37 lub "
-"nowsze przechodzą, podobnie jak poprawione pakiety Ubuntu 22.04, 24.04 i "
-"26.04. Wersja z poprawką z października, ale bez poprawki z listopada lub "
-"grudnia, daje mniejsze ostrzeżenie. Każda inna wersja daje ostrzeżenie, "
-"nigdy błąd, ponieważ Red Hat, Plesk, cPanel i inni dostawcy dostarczają "
-"poprawkę pod starym numerem wersji. Wynik wymienia też ustawienia PHP, które"
-" komunikaty z listopada podają jako warunki wstępne."
+"CVE-2026-109618 i CVE-2026-109619 z 21 października 2026, wydanie z "
+"poprawkami błędów w zabezpieczeniach z 19 listopada 2026 (18 kolejnych luk, "
+"w tym siedem krytycznych) oraz wydanie z poprawkami błędów w "
+"zabezpieczeniach z 17 grudnia 2026 dla wszystkich gałęzi od PHP 8.2 do 8.6 "
+"(15 luk, w tym pięć krytycznych). Odczytywany jest tylko numer wersji, w "
+"Ubuntu razem z rewizją zainstalowanego pakietu: PHP 8.6.1, 8.5.14, 8.4.29, "
+"8.3.38 i 8.2.37 lub nowsze zaliczają test, podobnie jak poprawione pakiety "
+"Ubuntu 22.04, 24.04 i 26.04. Wersja z poprawką z października, ale bez "
+"poprawki z listopada lub grudnia, daje mniejsze ostrzeżenie. Każda inna "
+"wersja daje ostrzeżenie, nigdy wynik niezaliczony, ponieważ Red Hat, Plesk, "
+"cPanel i inni dostawcy dostarczają poprawkę pod starym numerem wersji. Wynik"
+" wymienia też ustawienia PHP, które komunikaty z listopada podają jako "
+"warunki wstępne."
 
 #: config/docs.php:60
 msgid ""
@@ -6540,10 +6544,11 @@ msgid ""
 "CVE-2026-151070 in the MySQL driver and CVE-2026-151113 in mod_php). Update "
 "to %2$s or newer, unless your host confirms a backport."
 msgstr ""
-"PHP %1$s zawiera poprawki do listopada 2026, ale nie wydanie bezpieczeństwa "
-"PHP z 17 grudnia 2026 (15 luk, pięć krytycznych, wśród nich CVE-2026-151070 "
-"w sterowniku MySQL i CVE-2026-151113 w mod_php). Zaktualizuj do %2$s lub "
-"nowszej, chyba że firma hostingowa potwierdzi backport."
+"PHP %1$s zawiera poprawki do listopada 2026, ale nie wydanie z poprawkami "
+"błędów w zabezpieczeniach PHP z 17 grudnia 2026 (15 luk, pięć krytycznych, "
+"wśród nich CVE-2026-151070 w sterowniku MySQL i CVE-2026-151113 w mod_php). "
+"Zaktualizuj do %2$s lub nowszej, chyba że firma hostingowa potwierdzi "
+"backport."
 
 #: includes/checks/class-cascr-checks-core.php:385
 msgid ""
@@ -6555,7 +6560,7 @@ msgstr ""
 
 #: includes/checks/class-cascr-checks-core.php:388
 msgid "PHP changelog with the fixes of 17 December 2026"
-msgstr "Lista zmian PHP z poprawkami z 17 grudnia 2026"
+msgstr "Rejestr zmian PHP z poprawkami z 17 grudnia 2026"
 
 #: includes/checks/class-cascr-checks-core.php:423
 msgid ""
@@ -6633,7 +6638,7 @@ msgstr "Do czasu, aż"
 
 #: includes/class-cascr-admin.php:573
 msgid "the finding changes"
-msgstr "wynik się zmieni"
+msgstr "ustalenie się zmieni"
 
 #: includes/class-cascr-admin.php:574
 msgid "it changes, 30 days at most"
@@ -6655,7 +6660,8 @@ msgstr "Wycisz"
 #: includes/class-cascr-admin.php:608
 #, php-format
 msgid "Muted until the finding changes, but no longer than %s."
-msgstr "Wyciszono do czasu, aż wynik się zmieni, ale nie dłużej niż do %s."
+msgstr ""
+"Wyciszono do czasu, aż ustalenie się zmieni, ale nie dłużej niż do %s."
 
 #. translators: %s: reason the site owner entered.
 #: includes/class-cascr-admin.php:614
