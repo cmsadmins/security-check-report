@@ -70,6 +70,55 @@ class CASCR_CLI {
 	}
 
 	/**
+	 * Allows or stops the question to ReportedIP about the address of this server.
+	 *
+	 * Once allowed, every run sends the IP address of the server, the web
+	 * address of the site and the version of the plugin to reportedip.com, a
+	 * service of the plugin author. Privacy policy:
+	 * https://reportedip.com/datenschutzerklaerung/
+	 *
+	 * ## OPTIONS
+	 *
+	 * <action>
+	 * : What to do. Allow and deny run the check again right away.
+	 * ---
+	 * options:
+	 *   - allow
+	 *   - deny
+	 *   - status
+	 * ---
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp security-check reportedip allow
+	 *     wp security-check reportedip status
+	 *     wp security-check reportedip deny
+	 *
+	 * @param array $args Positional arguments.
+	 */
+	public function reportedip( $args ) {
+		if ( 'status' !== $args[0] ) {
+			CASCR_Store::set_lookup_consent( 'allow' === $args[0] );
+		}
+
+		if ( CASCR_Store::lookup_consent() ) {
+			WP_CLI::line( __( 'You allowed this. Every run sends the IP address of this server, the web address of your site and the version of the plugin to reportedip.com, our own service.', 'security-check-report' ) );
+
+			if ( 'status' === $args[0] ) {
+				return;
+			}
+		}
+
+		$result = CASCR_Runner::run( 'ip_reputation' );
+
+		if ( 'status' !== $args[0] ) {
+			CASCR_Store::patch_test( 'ip_reputation', $result );
+		}
+
+		WP_CLI::line( CASCR_Result::to_line( $result ) );
+	}
+
+	/**
 	 * Is the grade worse than the threshold? A is best, F is worst.
 	 *
 	 * @param string $grade     Grade of the run.

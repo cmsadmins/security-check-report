@@ -20,9 +20,9 @@ Read-only security audit for WordPress: 66 checks, a weighted A to F grade, a sh
 - A comparison with the previous run: newly failing, resolved, changed
 - Muting with a content fingerprint, so an accepted finding returns as soon as it changes
 - `inconclusive` as a real outcome, so a blocked request never becomes a finding
-- Exports as text, JSON and CSV, plus `wp security-check run`
+- Exports as text, JSON and CSV, plus `wp security-check run` and `wp security-check reportedip <allow|deny|status>`
 
-One check, IP address reputation, asks ReportedIP (our own service) about the address of the server. It is off until it is allowed in the report and sends the IP address of the server and the plugin version, never the site address.
+One check, IP address reputation, asks ReportedIP (our own service) about the address of the server. It is off until it is allowed in the report or over WP-CLI and sends the IP address of the server and, in the user agent, the site address and the plugin version.
 
 It changes nothing. The only write is a temporary file in the uploads folder for the PHP execution check, removed in the same request.
 
@@ -67,7 +67,7 @@ No ability can mute a finding. Every ability requires `manage_options`.
 | `class-cascr-prompt.php` | The fix prompt for AI coding assistants, without user names |
 | `class-cascr-abilities.php` | The four abilities for the Abilities API and the MCP adapter |
 | `class-cascr-admin.php`, `class-cascr-admin-dashboard.php` | Menu, assets, markup |
-| `class-cascr-cli.php` | `wp security-check run` |
+| `class-cascr-cli.php` | `wp security-check run` and `wp security-check reportedip` |
 | `checks/class-cascr-checks-*.php` | The checks, grouped by topic |
 
 Documentation lives in `config/docs.php`, keyed by the same identifier as the registry. A test enforces that both sides match.

@@ -655,6 +655,25 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_uninstall_reaches_every_site_of_a_network() {
+		if ( ! is_multisite() ) {
+			$this->markTestSkipped( 'Only a network has more than one site.' );
+		}
+
+		$site = self::factory()->blog->create();
+		update_blog_option( $site, 'cascr_lookup_consent', 1 );
+		CASCR_Store::set_lookup_consent( true );
+
+		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+			define( 'WP_UNINSTALL_PLUGIN', 'security-check-report/security-check-report.php' );
+		}
+
+		include dirname( __DIR__ ) . '/uninstall.php';
+
+		$this->assertFalse( get_blog_option( $site, 'cascr_lookup_consent' ) );
+		$this->assertFalse( CASCR_Store::lookup_consent() );
+	}
+
 	/**
 	 * A script tag in an option is what an analytics or consent plugin stores
 	 * on purpose, so it is worth a look and not a critical finding.
@@ -1549,16 +1568,16 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 		$this->assertSame( array(), $run['requests'], 'The agreement to the run does not cover ReportedIP.' );
 	}
 
-	public function test_the_reputation_check_sends_the_address_and_not_the_site() {
+	public function test_the_reputation_check_sends_the_address_and_says_who_asks() {
 		CASCR_Store::set_lookup_consent( true );
 
 		$run = $this->reputation( array( 'abuseConfidencePercentage' => 0 ) );
 
 		$this->assertCount( 1, $run['requests'] );
 		$this->assertStringEndsWith( '/check-public?ip=8.8.4.4', $run['requests'][0][0] );
-		$this->assertStringNotContainsString(
-			(string) wp_parse_url( home_url(), PHP_URL_HOST ),
-			$run['requests'][0][0] . wp_json_encode( $run['requests'][0][1] )
+		$this->assertSame(
+			'CMS ADMINS Security Check Report/' . CASCR_VERSION . '; ' . home_url( '/' ),
+			$run['requests'][0][1]['user-agent']
 		);
 	}
 
@@ -1596,13 +1615,47 @@ class Test_CASCR_Checks extends WP_UnitTestCase {
 		);
 	}
 
-	public function test_a_private_server_address_is_never_sent() {
+	public function test_an_ipv4_address_in_ipv6_notation_is_sent_as_ipv4() {
+		CASCR_Store::set_lookup_consent( true );
+
+		$run = $this->reputation( array( 'abuseConfidencePercentage' => 0 ), 200, '::ffff:8.8.4.4' );
+
+		$this->assertStringEndsWith( '?ip=8.8.4.4', $run['requests'][0][0] );
+	}
+
+	public function test_nothing_is_sent_when_the_site_does_not_answer() {
+		CASCR_Store::set_lookup_consent( true );
+
+		$fail = function ( $preempt, $args, $url ) {
+			return home_url( '/' ) === $url ? new WP_Error( 'timeout', 'timeout' ) : $preempt;
+		};
+		add_filter( 'pre_http_request', $fail, 20, 3 );
+
+		$run = $this->reputation( array( 'abuseConfidencePercentage' => 0 ), 200, '10.0.0.5' );
+
+		remove_filter( 'pre_http_request', $fail, 20 );
+
+		$this->assertSame( 'inconclusive', $run['result']['status'] );
+		$this->assertSame( array(), $run['requests'] );
+	}
+
+	/**
+	 * @testWith ["10.0.0.5"]
+	 *           ["::ffff:10.0.0.5"]
+	 *           ["100.64.3.4"]
+	 *           ["198.18.0.1"]
+	 *           ["fd00::5"]
+	 *           [""]
+	 *
+	 * @param string $address What the web server reports as its address.
+	 */
+	public function test_a_private_server_address_is_never_sent( $address ) {
 		CASCR_Store::set_lookup_consent( true );
 
 		// The edge header keeps the check from falling back to a real DNS lookup.
 		$this->answer( home_url( '/' ), array( 'headers' => array( 'cf-ray' => '8d1f0000abcd0001-FRA' ) ) );
 
-		$run = $this->reputation( array( 'abuseConfidencePercentage' => 0 ), 200, '10.0.0.5' );
+		$run = $this->reputation( array( 'abuseConfidencePercentage' => 0 ), 200, $address );
 
 		$this->assertSame( 'inconclusive', $run['result']['status'] );
 		$this->assertSame( array(), $run['requests'] );

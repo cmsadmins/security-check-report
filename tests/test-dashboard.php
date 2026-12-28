@@ -69,6 +69,17 @@ class Test_CASCR_Admin_Dashboard extends WP_UnitTestCase {
 		);
 	}
 
+	public function test_a_recheck_without_an_answer_is_not_called_open() {
+		$this->store();
+
+		CASCR_Store::patch_test( 'ip_reputation', CASCR_Result::inconclusive( 'switched off' ) );
+
+		$markup = $this->render();
+
+		$this->assertStringContainsString( $this->label( 'ip_reputation' ) . ': Not determined.', $markup );
+		$this->assertStringNotContainsString( 'is still open after the re-check', $markup );
+	}
+
 	/**
 	 * And the other way round the success has to survive the reload that
 	 * follows it, which the browser side confirmation never did.

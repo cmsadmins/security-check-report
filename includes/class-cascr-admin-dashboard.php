@@ -440,19 +440,24 @@ class CASCR_Admin_Dashboard {
 		}
 
 		$last   = end( $entries );
-		$passed = CASCR_Result::STATUS_PASS === $last['status'];
+		$notice = 'warning';
 		$test   = CASCR_Registry::get( $last['id'] );
 		$label  = $test ? $test['label'] : $last['id'];
 
-		if ( $passed ) {
+		if ( CASCR_Result::STATUS_PASS === $last['status'] ) {
+			$notice = 'success';
 			/* translators: %s: name of the check. */
 			$headline = sprintf( __( '%s passed the re-check.', 'security-check-report' ), $label );
+		} elseif ( CASCR_Result::STATUS_INCONCLUSIVE === $last['status'] ) {
+			// No answer is not an open finding, a withdrawn permission least of all.
+			$notice   = 'info';
+			$headline = $label . ': ' . __( 'Not determined', 'security-check-report' ) . '.';
 		} else {
 			/* translators: %s: name of the check. */
 			$headline = sprintf( __( '%s is still open after the re-check.', 'security-check-report' ), $label );
 		}
 		?>
-		<div class="notice notice-<?php echo $passed ? 'success' : 'warning'; ?> cascr-notice" id="cascr-recheck">
+		<div class="notice notice-<?php echo esc_attr( $notice ); ?> cascr-notice" id="cascr-recheck">
 			<p>
 				<strong><?php echo esc_html( $headline ); ?></strong>
 				<?php echo esc_html( $last['summary'] ); ?>

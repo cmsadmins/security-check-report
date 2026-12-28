@@ -378,7 +378,7 @@ return array(
 	),
 
 	'ip_reputation'                  => $cascr_doc(
-		__( 'Whether ReportedIP, our own service, has reports of attacks that came from the address of this server. The check is off until you allow it in its row of the report. From then on every run sends the IP address of the server and the version of the plugin to reportedip.com, never the address of the site, and you can withdraw the permission in the same place.', 'security-check-report' ),
+		__( 'Whether ReportedIP, our own service, has reports of attacks that came from the address of this server. The check is off until you allow it in its row of the report. From then on every run sends the IP address of the server, the web address of the site and the version of the plugin to reportedip.com, and you can withdraw the permission in the same place.', 'security-check-report' ),
 		__( 'A hacked site is often used to attack others, and its owner is the last to notice. Mail servers and firewalls that read such lists turn the server away. On shared hosting many sites use the same address, so the cause can be a neighbour.', 'security-check-report' ),
 		__( 'Look for malware and for scheduled tasks and accounts you do not know. If the site is clean and the hosting is shared, ask your host about the address. The rating falls by itself once the attacks stop, and the page of the address at ReportedIP shows the reports and lets you request a delisting.', 'security-check-report' )
 	),

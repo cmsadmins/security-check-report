@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: CMS ADMINS Security Check Report: Site Audit & Hardening Checklist 2.5.7\n"
+"Project-Id-Version: CMS ADMINS Security Check Report: Site Audit & Hardening Checklist 2.5.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security-check-report\n"
 "Last-Translator: Patrick Schlesinger <ps@cms-admins.de>\n"
 "Language-Team: pt_BR\n"
@@ -4588,7 +4588,7 @@ msgstr ""
 "REMOTE_ADDR. Se houver um proxy, garanta que ele sobrescreva esses "
 "cabeçalhos em vez de repassar o que chegou."
 
-#: includes/checks/class-cascr-checks-network.php:1302
+#: includes/checks/class-cascr-checks-network.php:1319
 msgid ""
 "Send the headers from the web server so they cover static files too. Start "
 "with X-Content-Type-Options and Referrer-Policy, they never break anything."
@@ -4687,76 +4687,76 @@ msgstr[1] ""
 " %2$s."
 
 #. translators: %s: name of the check.
-#: includes/class-cascr-admin-dashboard.php:449
+#: includes/class-cascr-admin-dashboard.php:450
 #, php-format
 msgid "%s passed the re-check."
 msgstr "%s foi aprovado na nova verificação."
 
 #. translators: %s: name of the check.
-#: includes/class-cascr-admin-dashboard.php:452
+#: includes/class-cascr-admin-dashboard.php:457
 #, php-format
 msgid "%s is still open after the re-check."
 msgstr "%s continua pendente após a nova verificação."
 
-#: includes/class-cascr-admin-dashboard.php:480
+#: includes/class-cascr-admin-dashboard.php:485
 msgid "Your progress"
 msgstr "Seu progresso"
 
 #. translators: 1: date of the run, 2: grade letter.
-#: includes/class-cascr-admin-dashboard.php:495
+#: includes/class-cascr-admin-dashboard.php:500
 #, php-format
 msgid "%1$s: grade %2$s"
 msgstr "%1$s: nota %2$s"
 
-#: includes/class-cascr-admin-dashboard.php:532
+#: includes/class-cascr-admin-dashboard.php:537
 msgid "Your next five"
 msgstr "Seus próximos cinco"
 
-#: includes/class-cascr-admin-dashboard.php:533
+#: includes/class-cascr-admin-dashboard.php:538
 msgid "Work through these in order. Everything else can wait."
 msgstr "Resolva estes na ordem. O resto pode esperar."
 
-#: includes/class-cascr-admin-dashboard.php:544
+#: includes/class-cascr-admin-dashboard.php:549
 #: includes/class-cascr-scoring.php:208
 msgid "Nothing needs your attention right now."
 msgstr "Nada precisa da sua atenção agora."
 
-#: includes/class-cascr-admin-dashboard.php:588
+#: includes/class-cascr-admin-dashboard.php:593
 msgid "Done, check it now"
 msgstr "Feito, verificar agora"
 
-#: includes/class-cascr-admin-dashboard.php:591
+#: includes/class-cascr-admin-dashboard.php:596
 msgid "later"
 msgstr "depois"
 
-#: includes/class-cascr-admin-dashboard.php:594
+#: includes/class-cascr-admin-dashboard.php:599
 #: includes/class-cascr-admin.php:563
 msgid "Read more about this check"
 msgstr "Saiba mais sobre esta verificação"
 
 #. translators: %d: number of findings that are not on the short list.
-#: includes/class-cascr-admin-dashboard.php:634
+#: includes/class-cascr-admin-dashboard.php:639
 #, php-format
 msgid "Still open (%d)"
 msgstr "Ainda pendentes (%d)"
 
 #. translators: %d: number of checks that were a finding once and pass now.
-#: includes/class-cascr-admin-dashboard.php:708
+#: includes/class-cascr-admin-dashboard.php:713
 #, php-format
 msgid "Resolved (%d)"
 msgstr "Resolvidos (%d)"
 
-#: includes/class-cascr-admin-dashboard.php:721
+#: includes/class-cascr-admin-dashboard.php:726
 msgid "after a re-check"
 msgstr "após uma nova verificação"
 
-#: includes/class-cascr-admin-dashboard.php:807
+#: includes/class-cascr-admin-dashboard.php:812
 msgid "By category"
 msgstr "Por categoria"
 
 #. translators: 1: number of passed checks, 2: number of checks in the
 #. category.
-#: includes/class-cascr-admin-dashboard.php:845
+#: includes/class-cascr-admin-dashboard.php:850
 #, php-format
 msgid "%1$d of %2$d passed"
 msgstr "%1$d de %2$d aprovadas"
@@ -4796,6 +4796,7 @@ msgstr "Aviso"
 msgid "Failed"
 msgstr "Reprovado"
 
+#: includes/class-cascr-admin-dashboard.php:454
 #: includes/class-cascr-admin.php:108 includes/class-cascr-admin.php:441
 #: includes/class-cascr-admin.php:738
 msgid "Not determined"
@@ -4821,7 +4822,7 @@ msgstr "Não foi possível copiar o relatório."
 msgid "Generated"
 msgstr "Gerado em"
 
-#: includes/class-cascr-admin.php:122 includes/class-cascr-cli.php:109
+#: includes/class-cascr-admin.php:122 includes/class-cascr-cli.php:158
 msgid "Grade"
 msgstr "Nota"
 
@@ -5026,11 +5027,11 @@ msgstr "Médio"
 msgid "Low"
 msgstr "Baixo"
 
-#: includes/class-cascr-cli.php:112
+#: includes/class-cascr-cli.php:161
 msgid "risk score"
 msgstr "pontuação de risco"
 
-#: includes/class-cascr-cli.php:150
+#: includes/class-cascr-cli.php:199
 msgid "Nothing needs your attention."
 msgstr "Nada precisa da sua atenção."
 
@@ -5468,7 +5469,7 @@ msgstr "Silenciado (%s)"
 
 #. translators: 1: passed, 2: warnings, 3: failed, 4: not determined, 5: muted
 #. (all counts).
-#: includes/class-cascr-cli.php:120
+#: includes/class-cascr-cli.php:169
 #, php-format
 msgid ""
 "%1$d passed, %2$d warnings, %3$d failed, %4$d not determined, %5$d muted"
@@ -5517,11 +5518,11 @@ msgstr "A última verificação de segurança tem mais de um mês"
 
 #. translators: short date under each bar of the progress chart, PHP date()
 #. format.
-#: includes/class-cascr-admin-dashboard.php:510
+#: includes/class-cascr-admin-dashboard.php:515
 msgid "M j"
 msgstr "j M"
 
-#: includes/class-cascr-admin-dashboard.php:481
+#: includes/class-cascr-admin-dashboard.php:486
 msgid ""
 "One bar per full run, the latest on the left. The taller the bar, the lower "
 "the risk."
@@ -5584,23 +5585,23 @@ msgstr[1] "Verificado todo mês há %d meses."
 msgid "Reached with this run: %s."
 msgstr "Alcançado com esta verificação: %s."
 
-#: includes/class-cascr-admin-dashboard.php:570
+#: includes/class-cascr-admin-dashboard.php:575
 msgid "Raises the grade"
 msgstr "Aumenta a nota"
 
 #. translators: 1: milestones reached, 2: milestones in total.
-#: includes/class-cascr-admin-dashboard.php:754
+#: includes/class-cascr-admin-dashboard.php:759
 #, php-format
 msgid "Milestones (%1$d of %2$d)"
 msgstr "Marcos (%1$d de %2$d)"
 
-#: includes/class-cascr-admin-dashboard.php:784
+#: includes/class-cascr-admin-dashboard.php:789
 msgid "not yet"
 msgstr "ainda não"
 
 #. translators: 1: progress so far, 2: goal.
 #. translators: 1: checks of this area finished, 2: checks in this area.
-#: includes/class-cascr-admin-dashboard.php:787
+#: includes/class-cascr-admin-dashboard.php:792
 #: includes/class-cascr-admin.php:146
 #, php-format
 msgid "%1$d of %2$d"
@@ -6177,14 +6178,14 @@ msgstr "Achado: %s"
 msgid "Fix: %s"
 msgstr "Correção: %s"
 
-#: includes/class-cascr-admin-dashboard.php:831
+#: includes/class-cascr-admin-dashboard.php:836
 #, php-format
 msgid "%d open"
 msgid_plural "%d open"
 msgstr[0] "%d aberto"
 msgstr[1] "%d abertos"
 
-#: includes/class-cascr-admin-dashboard.php:832
+#: includes/class-cascr-admin-dashboard.php:837
 msgid "All good"
 msgstr "Tudo certo"
 
@@ -6576,20 +6577,6 @@ msgstr ""
 msgid "Write a review"
 msgstr "Escrever uma avaliação"
 
-#: config/docs.php:381
-msgid ""
-"Whether ReportedIP, our own service, has reports of attacks that came from "
-"the address of this server. The check is off until you allow it in its row "
-"of the report. From then on every run sends the IP address of the server and"
-" the version of the plugin to reportedip.com, never the address of the site,"
-" and you can withdraw the permission in the same place."
-msgstr ""
-"Se o ReportedIP, nosso próprio serviço, tem relatos de ataques vindos do "
-"endereço deste servidor. A verificação fica desativada até você permiti-la "
-"na linha dela no relatório. A partir daí, cada execução envia o endereço IP "
-"do servidor e a versão do plugin para reportedip.com, nunca o endereço do "
-"site, e você pode retirar a permissão no mesmo lugar."
-
 #: config/docs.php:382
 msgid ""
 "A hacked site is often used to attack others, and its owner is the last to "
@@ -6649,7 +6636,7 @@ msgstr ""
 "Consulte o endereço manualmente em reportedip.com; seu provedor de "
 "hospedagem pode informar qual é."
 
-#: includes/checks/class-cascr-checks-network.php:1190
+#: includes/checks/class-cascr-checks-network.php:1187
 msgid ""
 "ReportedIP answers a limited number of questions per address and day, and "
 "today they are used up."
@@ -6657,7 +6644,7 @@ msgstr ""
 "O ReportedIP responde a um número limitado de consultas por endereço e por "
 "dia, e as de hoje se esgotaram."
 
-#: includes/checks/class-cascr-checks-network.php:1191
+#: includes/checks/class-cascr-checks-network.php:1188
 msgid ""
 "Check again tomorrow. On shared hosting other sites count towards the same "
 "limit."
@@ -6665,14 +6652,14 @@ msgstr ""
 "Verifique novamente amanhã. Em hospedagem compartilhada, outros sites contam"
 " para o mesmo limite."
 
-#: includes/checks/class-cascr-checks-network.php:1199
+#: includes/checks/class-cascr-checks-network.php:1196
 msgid "ReportedIP could not be reached or gave no usable answer."
 msgstr ""
 "Não foi possível acessar o ReportedIP ou ele não deu uma resposta "
 "utilizável."
 
 #. translators: 1: confidence from 0 to 100, 2: number of reports.
-#: includes/checks/class-cascr-checks-network.php:1208
+#: includes/checks/class-cascr-checks-network.php:1205
 #, php-format
 msgid ""
 "ReportedIP has no warning for the address of this server. Confidence: %1$d "
@@ -6681,7 +6668,7 @@ msgstr ""
 "O ReportedIP não tem nenhum aviso para o endereço deste servidor. Confiança:"
 " %1$d de 100, relatos: %2$d."
 
-#: includes/checks/class-cascr-checks-network.php:1213
+#: includes/checks/class-cascr-checks-network.php:1210
 msgid ""
 "Look for malware and for scheduled tasks and accounts you do not know. On "
 "shared hosting the cause can be another customer on the same address, so ask"
@@ -6691,14 +6678,14 @@ msgstr ""
 " hospedagem compartilhada, a causa pode ser outro cliente no mesmo endereço,"
 " então pergunte ao seu provedor de hospedagem."
 
-#: includes/checks/class-cascr-checks-network.php:1216
+#: includes/checks/class-cascr-checks-network.php:1213
 msgid "Reports and delisting for this address at ReportedIP, our own service"
 msgstr ""
 "Relatos e remoção da lista para este endereço no ReportedIP, nosso próprio "
 "serviço"
 
 #. translators: 1: confidence from 0 to 100, 2: number of reports.
-#: includes/checks/class-cascr-checks-network.php:1222
+#: includes/checks/class-cascr-checks-network.php:1219
 #, php-format
 msgid ""
 "ReportedIP has reports of suspicious traffic from the address of this "
@@ -6708,7 +6695,7 @@ msgstr ""
 "servidor. Confiança: %1$d de 100, relatos: %2$d."
 
 #. translators: 1: confidence from 0 to 100, 2: number of reports.
-#: includes/checks/class-cascr-checks-network.php:1232
+#: includes/checks/class-cascr-checks-network.php:1229
 #, php-format
 msgid ""
 "ReportedIP lists the address of this server as a source of attacks. "
@@ -6716,24 +6703,6 @@ msgid ""
 msgstr ""
 "O ReportedIP lista o endereço deste servidor como origem de ataques. "
 "Confiança: %1$d de 100, relatos: %2$d."
-
-#: includes/class-cascr-admin.php:608
-msgid ""
-"You allowed this. Every run sends the IP address of this server and the "
-"version of the plugin to reportedip.com, our own service."
-msgstr ""
-"Você permitiu isto. Cada execução envia o endereço IP deste servidor e a "
-"versão do plugin para reportedip.com, nosso próprio serviço."
-
-#: includes/class-cascr-admin.php:609
-msgid ""
-"If you allow this, every run sends the IP address of this server and the "
-"version of the plugin to reportedip.com, our own service. The address of "
-"your site is not sent."
-msgstr ""
-"Se você permitir, cada execução envia o endereço IP deste servidor e a "
-"versão do plugin para reportedip.com, nosso próprio serviço. O endereço do "
-"seu site não é enviado."
 
 #: includes/class-cascr-admin.php:611
 msgid "Privacy policy"
@@ -6754,3 +6723,37 @@ msgstr "Permitir e verificar agora"
 #: includes/class-cascr-registry.php:696
 msgid "IP address reputation"
 msgstr "Reputação do endereço IP"
+
+#: config/docs.php:381
+msgid ""
+"Whether ReportedIP, our own service, has reports of attacks that came from "
+"the address of this server. The check is off until you allow it in its row "
+"of the report. From then on every run sends the IP address of the server, "
+"the web address of the site and the version of the plugin to reportedip.com,"
+" and you can withdraw the permission in the same place."
+msgstr ""
+"Se o ReportedIP, nosso próprio serviço, tem relatos de ataques vindos do "
+"endereço deste servidor. A verificação fica desativada até você permiti-la "
+"na linha dela no relatório. A partir daí, cada execução envia o endereço IP "
+"do servidor, o endereço web do site e a versão do plugin para "
+"reportedip.com, e você pode retirar a permissão no mesmo lugar."
+
+#: includes/class-cascr-admin.php:608 includes/class-cascr-cli.php:105
+msgid ""
+"You allowed this. Every run sends the IP address of this server, the web "
+"address of your site and the version of the plugin to reportedip.com, our "
+"own service."
+msgstr ""
+"Você permitiu isto. Cada execução envia o endereço IP deste servidor, o "
+"endereço web do seu site e a versão do plugin para reportedip.com, nosso "
+"próprio serviço."
+
+#: includes/class-cascr-admin.php:609
+msgid ""
+"If you allow this, every run sends the IP address of this server, the web "
+"address of your site and the version of the plugin to reportedip.com, our "
+"own service."
+msgstr ""
+"Se você permitir, cada execução envia o endereço IP deste servidor, o "
+"endereço web do seu site e a versão do plugin para reportedip.com, nosso "
+"próprio serviço."

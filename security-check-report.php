@@ -3,7 +3,7 @@
 Plugin Name: CMS ADMINS Security Check Report: Site Audit & Hardening Checklist
 Plugin URI: https://wordpress.org/plugins/security-check-report
 Description: Runs a series of read-only security checks against your WordPress installation and turns the findings into a graded report with a short list of what to fix first.
-Version: 2.5.7
+Version: 2.5.8
 Requires at least: 6.4
 Requires PHP: 7.4
 Author: Patrick Schlesinger
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CASCR_VERSION', '2.5.7' );
+define( 'CASCR_VERSION', '2.5.8' );
 define( 'CASCR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CASCR_URL', plugin_dir_url( __FILE__ ) );
 

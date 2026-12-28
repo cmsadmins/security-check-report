@@ -1175,13 +1175,10 @@ class CASCR_Checks_Network extends CASCR_Checks_Base {
 			);
 		}
 
-		// The default user agent names the site, and the permission does not cover that.
+		// The default user agent names plugin, version and site, so the service sees who is asking.
 		$response = CASCR_Http::get(
 			'https://reportedip.com/wp-json/reportedip/v2/check-public?ip=' . rawurlencode( $ip ),
-			array(
-				'redirection' => 0,
-				'user-agent'  => 'CMS ADMINS Security Check Report/' . CASCR_VERSION,
-			)
+			array( 'redirection' => 0 )
 		);
 		$code     = (int) wp_remote_retrieve_response_code( $response );
 
@@ -1247,11 +1244,15 @@ class CASCR_Checks_Network extends CASCR_Checks_Base {
 	 * @return string
 	 */
 	private static function server_address() {
-		$flags  = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
-		$server = isset( $_SERVER['SERVER_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_ADDR'] ) ) : '';
+		$server = self::public_address( isset( $_SERVER['SERVER_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_ADDR'] ) ) : '' );
 
-		if ( filter_var( $server, FILTER_VALIDATE_IP, $flags ) ) {
+		if ( '' !== $server ) {
 			return $server;
+		}
+
+		// Without an answer from the site a network in front of it cannot be ruled out.
+		if ( is_wp_error( CASCR_Http::home() ) ) {
+			return '';
 		}
 
 		foreach ( array( 'cf-ray', 'x-amz-cf-id', 'x-sucuri-id', 'x-fastly-request-id', 'x-akamai-transformed', 'cdn-requestid' ) as $edge ) {
@@ -1260,9 +1261,25 @@ class CASCR_Checks_Network extends CASCR_Checks_Base {
 			}
 		}
 
-		$resolved = gethostbyname( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+		return self::public_address( gethostbyname( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) );
+	}
 
-		return filter_var( $resolved, FILTER_VALIDATE_IP, $flags ) ? $resolved : '';
+	/**
+	 * The address if it is a public one, otherwise an empty string.
+	 *
+	 * @param string $ip Address candidate.
+	 * @return string
+	 */
+	private static function public_address( $ip ) {
+		// A listener for IPv4 and IPv6 reports an IPv4 address as ::ffff:203.0.113.5.
+		$ip = (string) preg_replace( '/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/i', '', $ip );
+
+		if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+			return '';
+		}
+
+		// PHP lets carrier NAT, benchmarking and protocol assignment ranges through.
+		return preg_match( '/^(100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])|198\.1[89]|192\.0\.0)\./', $ip ) ? '' : $ip;
 	}
 
 	/**

@@ -5,7 +5,7 @@ Tags: security audit, hardening, php2shell, audit, vibe coding
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.7
+Stable tag: 2.5.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,7 +90,7 @@ Start a run on the Security Check screen or with `wp security-check run`. Both c
 
 = Data and connections =
 
-The plugin talks to `api.wordpress.org` and to your own site. If you allow it, one check also sends the IP address of your server to `reportedip.com`, our own service. There is no telemetry. See the questions below for exactly which endpoints and what is stored locally.
+The plugin talks to `api.wordpress.org` and to your own site. If you allow it, one check also sends the IP address of your server and the web address of your site to `reportedip.com`, our own service. There is no telemetry. See the questions below for exactly which endpoints and what is stored locally.
 
 = Who builds it =
 
@@ -155,9 +155,9 @@ To `api.wordpress.org`, to the same endpoints WordPress itself uses for its upda
 
 WordPress.org [privacy policy](https://wordpress.org/about/privacy/) and [terms of service](https://wordpress.org/about/terms-of-service/).
 
-One check asks ReportedIP, a service we run ourselves, and only after you have allowed it in the row "IP address reputation" of the report:
+One check asks ReportedIP, a service we run ourselves, and only after you have allowed it, in the row "IP address reputation" of the report or with `wp security-check reportedip allow`:
 
-* `https://reportedip.com/wp-json/reportedip/v2/check-public` to see whether attacks from the address of your server have been reported. Every run sends the public IP address of the server and the version of the plugin, not the address or the name of your site. As with any request, the service also sees the address the request comes from, and it counts requests per address, because 100 a day are free. You can withdraw the permission in the same row, and from then on nothing is sent.
+* `https://reportedip.com/wp-json/reportedip/v2/check-public` to see whether attacks from the address of your server have been reported. Every run sends the public IP address of the server and, in the user agent, the web address of your site and the version of the plugin, so that the service can see where the request comes from. As with any request, the service also sees the address the request comes from, and it counts requests per address, because 100 a day are free. You can withdraw the permission in the same row or with `wp security-check reportedip deny`, and from then on nothing is sent.
 
 ReportedIP [privacy policy](https://reportedip.com/datenschutzerklaerung/) and [terms of use](https://reportedip.com/nutzungsbedingungen/).
 
@@ -223,7 +223,7 @@ Monthly is a reasonable baseline, plus a run after any larger change: a migratio
 
 = What happens when I re-check a single task? =
 
-That one check runs again, its result replaces the old one in the stored run, and the grade is recalculated from what is then stored. It takes a few seconds, so you can fix something and see the result without sitting through all 65 checks.
+That one check runs again, its result replaces the old one in the stored run, and the grade is recalculated from what is then stored. It takes a few seconds, so you can fix something and see the result without sitting through all 66 checks.
 
 The history is left alone, because one check is not a run. As long as the stored run carries results from more than one pass, the page says how many checks were re-checked on their own and when the last full pass was, so the grade is never presented as something it is not.
 
@@ -238,6 +238,8 @@ If you already used an earlier version, the two runs it had stored become the fi
 Yes, and it produces the same grade as the screen because the scoring happens in PHP either way.
 
 `wp security-check run` for a table, `wp security-check run --format=json` for the full result, `wp security-check run --failed-only` for just what needs attention. Add `--fail-below=B` and the command exits with status 1 when the grade is worse than B, which is what a deployment pipeline or a monitoring job needs.
+
+`wp security-check reportedip allow` gives the permission for the question to ReportedIP, `deny` withdraws it and `status` shows how it stands.
 
 A command line run is stored like a run from the screen, so the history, the checklist and the count on the menu entry include it.
 
@@ -305,6 +307,11 @@ Releases before 2.2.0 are listed in changelog.txt.
 
 **Added**
 * A check for the reputation of the server address: it asks ReportedIP, our own service, whether attacks from this address have been reported. It is off until you allow it in its row of the report. Until then nothing is sent and the grade does not move.
+* `wp security-check reportedip allow`, `deny` and `status` do the same on the command line.
+
+**Fixed**
+* Deleting the plugin on a network now removes its options on every site, not only on the main one.
+* A re-check that got no answer is shown as "Not determined" and no longer as still open.
 
 = 2.5.7 =
 

@@ -605,8 +605,8 @@ class CASCR_Admin {
 			<p id="cascr-lookup-note">
 				<?php
 				echo $allowed
-					? esc_html__( 'You allowed this. Every run sends the IP address of this server and the version of the plugin to reportedip.com, our own service.', 'security-check-report' )
-					: esc_html__( 'If you allow this, every run sends the IP address of this server and the version of the plugin to reportedip.com, our own service. The address of your site is not sent.', 'security-check-report' );
+					? esc_html__( 'You allowed this. Every run sends the IP address of this server, the web address of your site and the version of the plugin to reportedip.com, our own service.', 'security-check-report' )
+					: esc_html__( 'If you allow this, every run sends the IP address of this server, the web address of your site and the version of the plugin to reportedip.com, our own service.', 'security-check-report' );
 				?>
 				<a href="https://reportedip.com/datenschutzerklaerung/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy policy', 'security-check-report' ); ?></a>,
 				<a href="https://reportedip.com/nutzungsbedingungen/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms of use', 'security-check-report' ); ?></a>
